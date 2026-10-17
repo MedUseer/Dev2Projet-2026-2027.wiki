@@ -1,4 +1,3 @@
-
 # Données
 
 D-01 | Dimensions de la grille.
