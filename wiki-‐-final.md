@@ -22,7 +22,7 @@
 | Exigence non fonctionnelle | ENF-xx | ENF-04 |
 
 
-1. # Contexte
+# 1. Contexte
 ## 1.1. Présentation du client / de l'entreprise
 * **Client** : Hélène Vandamme, responsable du « Club des Petits Codeurs » situé à la bibliothèque des Tilleuls.
 * **Contexte métier et enjeux** : Le club accueille chaque mercredi après-midi douze enfants âgés de 8 à 12 ans pour leur enseigner les bases de la programmation de manière ludo-pédagogique. Actuellement, les activités se font sans ordinateur (sur grille en papier avec un robot dessiné). Cette méthode traditionnelle est très formatrice mais chronophage, et le nombre d'essais par séance est limité.
