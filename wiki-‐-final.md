@@ -36,7 +36,7 @@
 * **Plus-value** : Offrir à la formatrice un outil de création et de validation de niveaux sur mesure pour s'adapter au rythme de chaque enfant.
 
 
-# 2. Description Générale
+# Description Générale
 ## 2.1 vue d’ensemble du projet et de son environnement
 * L'application est sur les ordinateurs de la bibliothèque qui sont sous système linux.
 * La connexion n’est pas fiable.
