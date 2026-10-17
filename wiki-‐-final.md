@@ -90,9 +90,9 @@ Origine : Saisie dans le système. <br>
 |Joueur|EF-01, EF-02, EF-03, EF-04|
 
 
-# 6. Livrables et planning
+# 5. Livrables et planning
 
-## 6.1. Livrables
+## 5.1. Livrables
 
 | ID | Livrable |
 |---|---|
@@ -100,7 +100,7 @@ Origine : Saisie dans le système. <br>
 | L-02 | Le niveau du MVP (grille, positions du robot, de la gemme et de l'arrivée), qui a été validé par la cliente. |
 | L-03 | Le code source sur GitHub, avec un README qui explique comment lancer le jeu. |
 
-## 6.2. Échéances
+## 5.2. Échéances
 
 | Date | Échéance |
 |---|---|
@@ -113,7 +113,7 @@ Origine : Saisie dans le système. <br>
 ...
 
 
-## 6.3. Organisation du travail
+## 5.3. Organisation du travail
 
 Chaque fonctionnalité à un responsable :
 
