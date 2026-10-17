@@ -29,4 +29,4 @@
 
 ## 1.3. Objectifs du projet
 * Résolution concrète : Permettre aux enfants de multiples tentatives et de tester leurs programmes informatiques rapidement et de manière autonome.
-* # Plus-value : Offrir à la formatrice un outil de création et de validation de niveaux sur mesure pour s'adapter au rythme de chaque enfant.
+* Plus-value : Offrir à la formatrice un outil de création et de validation de niveaux sur mesure pour s'adapter au rythme de chaque enfant.
