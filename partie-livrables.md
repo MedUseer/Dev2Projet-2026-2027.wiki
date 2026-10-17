@@ -13,7 +13,7 @@
 | Date | Échéance |
 |---|---|
 | 18/10 | Remise du cahier des charges |
-| 19/10 | Maquette de l'écran de jeu, schéma UML(use case,diagramme de classe)|
+| 19/10 au 22/10| Maquette de l'écran de jeu, schéma UML(use case,diagramme de classe)|
 | 26/10 au 02/11 | Développement des F-01 à F-04 |
 | 02/11 au 03/11 | Test unitaires : on teste chaque critère d'acceptation |
 | 04/11 | Corrections des anomalies bloquantes et majeures, mise en ligne |
