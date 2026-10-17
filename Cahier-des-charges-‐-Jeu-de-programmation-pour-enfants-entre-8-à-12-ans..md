@@ -11,6 +11,7 @@ D-06 | Liste des instructions autorisées.
 ## F-01 - Affichage du niveau
 **Acteur(s) :** Élèves\
 **Priorité :** Indispensable
+
 Description : 
 
 ### Exigences fonctionnelles :
@@ -131,3 +132,4 @@ CA-04.1 : Si un robot est situé devant un mur lorsque l'élève exécute une in
 CA-04.2 : Un robot qui est situé sur le bord de la grille et orienté vers l'extérieur lorsque l'élève exécute une instruction par exemple "Avancer" alors l'exécution s'arrête et un message indique que le robot a tenté de sortir de la grille et précisent qu'il faut modifier l'instruction à l'étape 5 par exemple.
 
 CA-04.3 : Si un programme provoquent une collision lorsque l'élève supprime le bloc responsable et relance son programme alors le jeu exécute le programme modifié.
+
