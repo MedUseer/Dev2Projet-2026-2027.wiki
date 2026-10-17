@@ -7,7 +7,7 @@
 * **Auteurs :** Groupe 2TL2-1 -> Mehdi(MedUseer),Hongkun(Dambo6),Robin(RobinCh),Maxime(maximebauduin2301-tech)
 * **Date de validation par le client :** En attente de la validation de la version 1.0 par le responsable du club
 
-| Verision | Date | Modification |
+| Version | Date | Modification |
 | ------ | ------ | ------ |
 | 1.0 | 17/10/2026 | Première version, après l’entretien avec le responsable |
 
