@@ -23,7 +23,7 @@
 
 ## 6.3. Organisation du travail
 
-Chaque fonctionnalité a un responsable :
+Chaque fonctionnalité à un responsable :
 
 | Fonctionnalité | Responsable |
 |---|---|
