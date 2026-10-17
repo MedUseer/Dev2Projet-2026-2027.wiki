@@ -4,7 +4,7 @@
 
 # Informations sur le document
 * **Titre :** Cahier des charges - Jeux de programmation pour enfant entre 8 et 12 ans
-* **Auteurs :** Groupe 2TL2-1 
+* **Auteurs :** Groupe 2TL2-1 -> Mehdi(MedUseer),Hongkun(Dambo6),Robin(RobinCh),Maxime(maximebauduin2301-tech)
 * **Date de validation par le client :** En attente de la validation de la version 1.0 par le responsable du club
 
 | Verision | Date | Modification |
