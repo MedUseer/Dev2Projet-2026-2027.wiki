@@ -27,7 +27,7 @@ Chaque fonctionnalité a un responsable :
 
 | Fonctionnalité | Responsable |
 |---|---|
-| F-01 Affichage duniveau | ...|
+| F-01 Affichage du niveau | ...|
 | F-02 Composer son programme | ...|
 | F-03 Exécuter son programme | ...|
 | F-04 Gestion des essais et recommencer | ...|
