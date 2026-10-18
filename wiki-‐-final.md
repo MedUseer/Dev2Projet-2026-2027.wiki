@@ -89,6 +89,12 @@ Origine : Saisie dans le système. <br>
 |---|---|
 |Joueur|EF-01, EF-02, EF-03, EF-04|
 
+# 3. Fonctionnalité
+
+## 3.2 Exigences non fonctionnelles 
+
+# 4. Contrainte
+
 
 # 5. Livrables et planning
 
