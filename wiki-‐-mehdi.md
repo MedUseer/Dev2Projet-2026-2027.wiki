@@ -14,6 +14,8 @@ D-06 | Liste des instructions autorisées.
 
 Description : 
 
+Cette fonctionnalité permet à l’élève, lorsqu’il démarre le niveau, de visualiser l’ensemble des éléments graphiques et interactifs de ce niveau. Cela comprend, la grille aux dimensions configurées, la position de départ du robot, la case d’arrivée, les murs, les gemmes ainsi que les instructions et les instructions autorisés par l’élève. 
+
 ### Exigences fonctionnelles :
 
 1. **EF-01.1 :** Le jeu doit être afficher sur une grille respectant les dimensions du niveau.
@@ -48,6 +50,9 @@ Priorité : Indispensable
 
 Description : 
 
+Cette fonctionnalité permet à l’élève d’assembler, organiser et modifier sa suite d’instruction nécessaire aux déplacements du robot sur la grille ( son programme). L’interface permet à l’élève de construire son programme via des blocs d’instructions, il pourra les ajouter, supprimer, les déplacer et configurer les répétitions au besoin et ce dans la limite des règles imposée par le niveau. 
+
+
 Exigences fonctionnelles
 
 EF-02.1 : Le jeu doit permettre à l'élève de pouvoir ajouter un bloc d'instruction à son programme.
@@ -77,6 +82,8 @@ F-03 — Exécution du programme
 Acteur(s) : Élèves
 Priorité : Indispensable
 Description  : 
+
+Cette fonctionnalité permet à l’élève de lancer son programme afin d’observer les déplacements du robot sur la grille. Le jeu permet deux modes de lecture du programme, soit continue soit pas à pas. Le bloc qui est joué est visuellement mis en avant, qui sera synchronisé avec les mouvements du robot. Ce qui permet à l’élève d’ajuster son programme, si nécessaire, en fonction du résultat
 
 Exigences fonctionnelles
 
@@ -110,6 +117,8 @@ F-04 — Gestion des essais et des retours au joueur
 Acteur(s) : Élèves
 Priorité : Indispensable
 Description : 
+
+Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors des erreurs de l’élève. Si une collision est détectée ou que le robot sort de la grille, le jeu interrompt l'exécution du programme sans sanction culpabilisante et fournit un message explicatif à l’élève de l’erreur afin que l’élève se corrige lui-même. 
 
 Exigences fonctionnelles
 
