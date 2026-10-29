@@ -1,116 +1,141 @@
-###  Informations sur le document
-* **Titre :** Cahier des charges - Jeux de programmation pour enfant entre 8 et 12 ans
-* **Auteurs :** Groupe 2TL2-1 -> Mehdi(MedUseer),Hongkun(Dambo6),Robin(RobinCh),Maxime(maximebauduin2301-tech)
-* **Date de validation par le client :** En attente de la validation de la version 1.0 par le responsable du club
+# Cahier des charges - Jeux de programmation pour enfant entre 8 et 12 ans
+
 > **Note sur l'utilisation de l'IA :** l'IA a été utilisé uniquement pour la formulation et la correction des phrases.
 
-| Version | Date | Modification |
-| ------ | ------ | ------ |
-| 1.0 | 17/10/2026 | Première version, après l’entretien avec le responsable |
+##  Informations générales
 
-## Conventions d’identification
+**Auteurs du document :** Groupe 2TL2-1 -> Mehdi(MedUseer),Hongkun(Dambo6),Robin(RobinCh),Maxime(maximebauduin2301-tech)
+
+**Historique :**
+
+| Version | Date | Modification | Usage IA |
+| ------ | ------ | ------ | ------ |
+| v0.1 | 17/10/2026 | Version initiale, après l’entretien avec le responsable | Aucun |
+| v0.2 | 29/10/2026 | Ajustement de la mise en forme, corrections et ajouts de précisions | Relecture par Gemini 3.1 Pro |
+
+**Date de validation par le client :** En attente de la validation de la version 1.0 par le responsable du club
+
+### Table des matières
+1. [Contexte](#1-contexte)
+2. [Description générale](#2-description-générale) (dont [règles métier](#24-règles-métier) et [données](#25-données-))
+3. Exigences [fonctionnelles](#31-exigences-fonctionnelles) et [non fonctionnelles](#32-exigences-non-fonctionnelles)
+4. [Contraintes](#4-contrainte)
+5. [Livrables et planning](#5-planification-et-livrables)
+
+
+
+###  Conventions d’identification
 
 | Élément| Format| Exemple|
 | ------ | ------ | ------ |
 | Règle métier | RM-xx | RM-01 |
 | Donnée | D-xx  | D-02 |
 | Fonctionnalité  | F-xx  | F-03 |
-| Exigence fonctionnelle  | EF-xx.y  | EF-03.2 |
+| Exigence fonctionnelle  | EF-xx.y(xx = numéro de la fonctionnalité associée) | EF-03.2 |
 | Exigence non fonctionnelle | ENF-xx | ENF-04 |
 
 
-# 1. Contexte
-## 1.1. Présentation du client / de l'entreprise
+##  1. Contexte
+### 1.1. Présentation du client / de l'entreprise
 * **Client** : Hélène Vandamme, responsable du « Club des Petits Codeurs » situé à la bibliothèque des Tilleuls.
 * **Contexte métier et enjeux** : Le club accueille chaque mercredi après-midi douze enfants âgés de 8 à 12 ans pour leur enseigner les bases de la programmation de manière ludo-pédagogique. Actuellement, les activités se font sans ordinateur (sur grille en papier avec un robot dessiné). Cette méthode traditionnelle est très formatrice mais chronophage, et le nombre d'essais par séance est limité.
 
-## 1.2. Présentation du projet
+### 1.2. Présentation du projet
 * **Problématique** : L'apprentissage papier actuel limite les essais des enfants en raison du temps de préparation et de correction manuelle.
 * **Grandes lignes du projet** : Développement d'un jeu pédagogique sur ordinateur reproduisant la mécanique de la grille et du robot, incluant un outil de création de niveaux intégré pour la formatrice.
 
-## 1.3. Objectifs du projet
+### 1.3. Objectifs du projet
 * **Résolution concrète** : Permettre aux enfants de multiples tentatives et de tester leurs programmes informatiques rapidement et de manière autonome.
 * **Plus-value** : Offrir à la formatrice un outil de création et de validation de niveaux sur mesure pour s'adapter au rythme de chaque enfant.
 
 
-# 2. Description Générale
-## 2.1 vue d’ensemble du projet et de son environnement
+## 2. Description Générale
+### 2.1 vue d’ensemble du projet et de son environnement
 * L'application est sur les ordinateurs de la bibliothèque qui sont sous système linux.
 * La connexion n’est pas fiable.
 * La sauvegarde de la progression est associée à un nom dans une liste d’élèves.
 * 6 ordinateurs pour 12 enfants donc 2 par PC.
 
-## 2.2 Profils utilisateurs (acteurs)
+### 2.2 Profils utilisateurs
 |Acteur|Description|
 |---|---|
 |Formatrice|Animatrice du club qui crée les niveaux. <br> Niveau informatique : bureautique, notions de programmation.|
 |Joueurs| Enfant accueilli au club, jouant au jeu. <br> Niveau informatique : débutant. <br> lecture difficile pour certains d’entre eux.|
 
-## 2.3 Périmètre
-### Inclus : 
+### 2.3 Périmètre
+**Inclus :** 
+
 * Un robot
 * Une grille
 * Des instructions de base
-### Exclus : 
+
+**Exclus :**  
+
 * Des comptes en ligne
 * Un système d'indices
 * Un classement
 * Des mécaniques de type "Game Over" punitives
 
-## 2.4 Règles Métier
-RM-01 : La dimensions de la grille de taille 5x5 minimum et 10x10 maximum. <br>
-RM-02 : cotation du niveau en fonction du nombre d’instructions : 
-* aussi court que la formatrice : 3 étoiles
-* jusqu’à 2 instructions de plus : 2 étoiles
-* au delà : 1 étoile <br>
-RM-03 : Le robot exécute de manière séquentielle les instructions fournies. <br>
-RM-04 : Les instructions disponibles sont limitées (avancer, tourner à gauche et à droite, ramasser une gemme, répéter un groupe d’instruction un nombre fixe de fois)
+### 2.4 Règles Métier
+* **RM-01** : La dimensions de la grille de taille 5x5 minimum et 10x10 maximum. <br>
+* **RM-02** : cotation du niveau en fonction du nombre d’instructions : 
+    * aussi court que la formatrice : 3 étoiles
+    * jusqu’à 2 instructions de plus : 2 étoiles
+    * au delà : 1 étoile <br>
+* **RM-03** : Le robot exécute de manière séquentielle les instructions fournies. <br>
+* **RM-04** : Les instructions disponibles sont limitées (avancer, tourner à gauche et à droite, ramasser une gemme, répéter un groupe d’instruction un nombre fixe de fois)
 
-## 2.5 Données :
-### D-01 Niveaux :
-**D-01.1 :** Dimensions de la grille.<br>
+### 2.5 Données :
+* **D-01 Niveaux** : Un niveau est défini par ses dimensions (grille), la position de départ du robot, la position d'arrivée, ainsi que les positions des murs, des gemmes et la liste des instructions autorisées.
+    * _Contenu détaillé_ :
+        * D-01.1 : Dimensions de la grille.
+        * D-01.2 : Position de départ.
+        * D-01.3 : Position d’arrivée.
+        * D-01.4 : Positions des murs.
+        * D-01.5 : Positions des gemmes.
+        * D-01.6 : Liste des instructions autorisées pour le niveau.
+    * _Volume_ : Variable, défini et enrichi au fil du temps par la formatrice selon la progression des enfants.  
+    * _Conservation_ : Stockage permanent par défaut dans l'application, avec possibilité de modification ou de suppression à tout moment par la formatrice.
+    * _Opérations_ : Création, modification, consultation et suppression d'un niveau par la formatrice.
 
-**D-01.2 :** Position de départ. <br>
-
-**D-01.3 :** Position d’arrivée. <br>
-
-**D-01.4 :** Positions des murs. <br>
-
-**D-01.5 :** Positions des gemmes. <br>
-
-**D-01.6 :** Liste des instructions autorisées. <br>
-
-**Volume :** Le nombre de niveaux créés par la formatrice. <br>
-**Origine :** Saisie dans le système. 
-
-### D-02 Joueurs :
-* **Contenu :** pseudo, avancement dans les niveaux. <br>
-* **Volume :**  maximum 12 joueurs (6 ordinateurs) <br>
-* **Origine :** Saisie dans le système. <br>
+* D-02 Joueurs : Un joueur est défini par son pseudonyme et sa progression dans les niveaux.
+    * _Contenu_ : Pseudonyme du joueur, avancement dans les niveaux(niveaux réussis, étoiles obtenues).
+    * _Volume_ :  maximum 12 joueurs par séance (6 ordinateurs).
+    * _Conservation_ : Sauvegarde locale conservée pendant toute la durée des ateliers du club.
+    * _Opérations_ : Saisie/sélection du profil au démarrage, mise à jour de la progression après la réussite d'un niveau, suppression ou réinitialisation par la formatrice.
 
 |Acteur|Fonctionnalités|
 |---|---|
 |Joueur|EF-01, EF-02, EF-03, EF-04|
 
-# 3. Fonctionnalité
+## 3. Exigences
 
-# 3.1 Fonctionnalités
+### 3.1 Exigences fonctionnelles
 
----
+**Vue d'ensemble et MVP**
 
-## F-01 — Affichage du niveau
+| ID | Fonctionnalité | Acteur(s) | Priorité |
+| ------ | ------ | ------ | ------ |
+| F-01 | Affichage du niveau | Joueurs | Indispensable |
+| F-02 | Construction du programme | Joueurs | Indispensable |
+| F-03 | Exécution du programme | Joueurs | Indispensable |
+| F-04 | Gestion des essais et des retours au joueur | Joueurs | Indispensable |
+
+Le MVP sera basé sur une version allégée des fonctionnalités...**(à remplir)**
+
+### F-01 — Affichage du niveau
 
 | | |
 |---|---|
 | **Auteur** | Hongkun |
-| **Acteur(s)** | Élèves |
+| **Acteur(s)** | Joueurs |
 | **Priorité** | Indispensable |
 
-### Description
+**Description**
 
 Cette fonctionnalité permet à l'élève, lorsqu'il démarre le niveau, de visualiser l'ensemble des éléments graphiques et interactifs de ce niveau. Cela comprend la grille aux dimensions configurées (RM-01), la position de départ du robot, la case d'arrivée, les murs, les gemmes ainsi que les instructions autorisées pour l'élève (RM-04).
 
-### Exigences fonctionnelles
+**Exigences**
 
 | ID | Exigence |
 |---|---|
@@ -121,7 +146,7 @@ Cette fonctionnalité permet à l'élève, lorsqu'il démarre le niveau, de visu
 | **EF-01.5** | Le jeu doit afficher uniquement les blocs d'instructions autorisées pour le niveau (RM-04, D-01.6). |
 | **EF-01.6** | Le jeu indique via un compteur le nombre d'instructions utilisées par l'élève. |
 
-### Critères d'acceptation
+**Critères d'acceptation**
 
 - **CA-01.1 :** Lorsque l'élève ouvre un jeu avec un niveau n'autorisant que certaines instructions (RM-04), par exemple : avancer, tourner à gauche et tourner à droite, alors seuls ces blocs d'instructions peuvent être utilisés et sont proposés parmi les instructions disponibles.
 - **CA-01.2 :** Lorsqu'un élève réalise un programme contenant trois instructions et que le programme a une limite de, par exemple, 10 instructions maximum, alors un compteur affiche « 3 / 10 instructions ».
@@ -129,21 +154,23 @@ Cette fonctionnalité permet à l'élève, lorsqu'il démarre le niveau, de visu
 - **CA-01.4 :** Un niveau comportant un robot (D-01.2), une case d'arrivée (D-01.3), des gemmes (D-01.5), plusieurs murs (D-01.4) ainsi que le bouton « Pas suivant » et le bouton d'exécution complète (RM-03) fait apparaître tous ces éléments aux positions définies pour ce niveau.
 - **CA-01.5 :** Lorsque l'élève ouvre un niveau, le titre du niveau est visible à l'écran.
 
+**Données impliquées** : D-01 (données de niveaux)
+
 ---
 
-## F-02 — Construction du programme
+### F-02 — Construction du programme
 
 | | |
 |---|---|
 | **Auteur** | Maxime |
-| **Acteur(s)** | Élèves |
+| **Acteur(s)** | Joueurs |
 | **Priorité** | Indispensable |
 
-### Description
+**Description**
 
 Cette fonctionnalité permet à l'élève d'assembler, organiser et modifier sa suite d'instructions nécessaire aux déplacements du robot sur la grille (son programme). L'interface permet à l'élève de construire son programme via des blocs d'instructions (RM-04) : il pourra les ajouter, les supprimer, les déplacer et configurer les répétitions au besoin, et ce dans la limite des règles imposées par le niveau.
 
-### Exigences fonctionnelles
+**Exigences**
 
 | ID | Exigence |
 |---|---|
@@ -153,28 +180,30 @@ Cette fonctionnalité permet à l'élève d'assembler, organiser et modifier sa 
 | **EF-02.4** | Le jeu doit conserver l'ordre séquentiel des blocs d'instructions défini par l'élève (RM-03). |
 | **EF-02.5** | Le jeu doit permettre à l'élève de définir le nombre de répétitions si c'est un bloc d'instruction de type « Répéter » (RM-04) et de pouvoir insérer des instructions dans ce bloc. |
 
-### Critères d'acceptation
+**Critères d'acceptation**
 
 - **CA-02.1 :** Dans un niveau autorisant les instructions Avancer, Tourner à gauche et Tourner à droite (RM-04), lorsque l'élève ajoute les blocs Avancer, Tourner à droite et Avancer, les trois blocs d'instructions apparaissent dans cet ordre dans son programme (RM-03).
 - **CA-02.2 :** Dans un niveau où il y a trois blocs d'instructions, lorsque l'élève supprime le deuxième bloc, celui-ci disparaît du programme et les deux autres blocs conservent leur position.
 - **CA-02.3 :** Si un niveau autorise le bloc « Répéter » (RM-04), lorsque l'élève configure une répétition de 3 et que ce bloc contient deux instructions « Avancer », le programme répète 3 fois la séquence des 2 instructions « Avancer ».
 - **CA-02.4 :** Si un élève clique sur une instruction non disponible pour le niveau, l'instruction cliquée est bloquée et l'élève ne peut donc pas l'utiliser.
 
+**Données impliquées** : D-01.6 (liste des instructions autorisées)
+
 ---
 
-## F-03 — Exécution du programme
+### F-03 — Exécution du programme
 
 | | |
 |---|---|
 | **Auteur** | Mehdi |
-| **Acteur(s)** | Élèves |
+| **Acteur(s)** | Joueurs |
 | **Priorité** | Indispensable |
 
-### Description
+**Description**
 
 Cette fonctionnalité permet à l'élève de lancer son programme afin d'observer les déplacements du robot sur la grille. Le jeu permet deux modes de lecture du programme : continue ou pas à pas (RM-03). Le bloc qui est joué est visuellement mis en avant et synchronisé avec les mouvements du robot, ce qui permet à l'élève d'ajuster son programme, si nécessaire, en fonction du résultat.
 
-### Exigences fonctionnelles
+**Exigences**
 
 | ID | Exigence |
 |---|---|
@@ -186,16 +215,18 @@ Cette fonctionnalité permet à l'élève de lancer son programme afin d'observe
 | **EF-03.6** | Le jeu doit montrer visuellement le bloc en cours d'exécution. |
 | **EF-03.7** | Le jeu doit permettre à l'élève de pouvoir modifier un bloc d'instruction à une étape précisée. |
 
-### Critères d'acceptation
+**Critères d'acceptation**
 
 - **CA-03.1 :** Si le robot est orienté vers le haut et que le programme contient une instruction « Avancer » (RM-04), lorsque l'élève lance l'exécution via le bouton « Pas suivant » (RM-03), le robot se déplace d'une case vers le haut.
 - **CA-03.2 :** Pour un robot orienté vers le haut, lorsque l'élève exécute l'instruction « Tourner à droite » (RM-04), le robot reste sur la même case et s'oriente vers la droite.
 - **CA-03.3 :** Pour un programme contenant trois instructions, lorsque l'élève utilise le bouton « Pas suivant » (RM-03) trois fois, une seule instruction est exécutée à chaque pression et les trois instructions sont complétées après la troisième pression.
 - **CA-03.4 :** Si un programme ne contient aucune instruction (programme vide), lorsque l'élève tente de lancer son exécution (RM-03), aucun déplacement du robot n'est effectué.
 
+**Données impliquées** : D-01.1, D-01.2 (dimensions et position de départ du robot)
+
 ---
 
-## F-04 — Gestion des essais et des retours au joueur
+### F-04 — Gestion des essais et des retours au joueur
 
 | | |
 |---|---|
@@ -203,11 +234,11 @@ Cette fonctionnalité permet à l'élève de lancer son programme afin d'observe
 | **Acteur(s)** | Élèves |
 | **Priorité** | Indispensable |
 
-### Description
+**Description**
 
 Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors des erreurs de l'élève. Si une collision est détectée ou que le robot sort de la grille (RM-01), le jeu interrompt l'exécution du programme sans sanction culpabilisante et fournit un message expliquant l'erreur, afin que l'élève se corrige lui-même.
 
-### Exigences fonctionnelles
+**Exigences**
 
 | ID | Exigence |
 |---|---|
@@ -218,13 +249,17 @@ Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors 
 | **EF-04.5** | Le jeu doit permettre à l'élève de modifier son programme après un essai non réussi. |
 | **EF-04.6** | Le jeu doit permettre à l'élève de relancer l'exécution après avoir modifié son programme (RM-03). |
 
-### Critères d'acceptation
+**Critères d'acceptation**
 
 - **CA-04.1 :** Si le robot est situé devant un mur (D-01.4) et que l'élève exécute une instruction « Avancer » (RM-04) entraînant une collision, l'exécution s'arrête et un message indique par exemple : « Le robot s'est cogné dans un mur à l'étape 4 », permettant à l'élève de modifier ses blocs d'instructions et de corriger l'essai.
 - **CA-04.2 :** Lorsqu'un robot situé sur le bord de la grille (RM-01) et orienté vers l'extérieur exécute une instruction « Avancer » (RM-04), l'exécution s'arrête et un message indique que le robot a tenté de sortir de la grille, en précisant qu'il faut modifier l'instruction à l'étape 5, par exemple.
 - **CA-04.3 :** Lorsqu'un programme provoque une collision, si l'élève supprime le bloc responsable et relance son programme (RM-03), le jeu exécute le programme modifié.
 
-## 3.2 Exigences non fonctionnelles 
+**Données impliquées** : D-01.1, D-01.4 (dimensions de la grille et positions des murs)
+
+
+
+### 3.2 Exigences non fonctionnelles 
 
 | Code | Exigences |
 |:---:|---|
@@ -238,9 +273,8 @@ Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors 
 | **ENF-08** | L'application doit s'exécuter de façon stable sous le système d'exploitation Linux équipant le parc d'ordinateurs de la bibliothèque. |
 | **ENF-09** | L'intégralité de l'interface et des messages de retour doit être rédigée en français. |
 
----
 
-# 4. Contrainte
+## 4. Contrainte
 
 ### Jeu d'instructions & Règles d'exécution
 
@@ -274,9 +308,9 @@ Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors 
 - Aucun système de compte en ligne ni de mot de passe n'est requis ; la sauvegarde de la progression est associée à la sélection d'un pseudo/nom dans une liste locale (D-02).
 
 
-# 5. Livrables et planning
+## 5. Planification et livrables
 
-## 5.1. Livrables
+### 5.1. Livrables
 
 | ID | Livrable |
 |---|---|
@@ -284,7 +318,7 @@ Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors 
 | L-02 | Le niveau du MVP (grille, positions du robot, de la gemme et de l'arrivée), qui a été validé par la cliente. |
 | L-03 | Le code source sur GitHub, avec un README qui explique comment lancer le jeu. |
 
-## 5.2. Échéances
+### 5.2. Échéances
 
 | Date | Échéance |
 |---|---|
@@ -297,7 +331,7 @@ Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors 
 ...
 
 
-## 5.3. Organisation du travail
+### 5.3. Organisation du travail
 
 Chaque fonctionnalité à un responsable :
 
