@@ -323,13 +323,9 @@ Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors 
 | Date | Échéance |
 |---|---|
 | 18/10 | Remise du cahier des charges |
+| 26/10 au 02/11 | Développement du MVP |
 | 03/11 | Remise de la modélisation (Diagramme Use Case et fiches, Diagramme de classes, MVP, Diagramme de séquence) |
-
-<!--| 19/10 au 22/10| Maquette de l'écran de jeu, schéma UML(use case,diagramme de classe)|
-| 26/10 au 02/11 | Développement des F-01 à F-04 |
-| 02/11 au 03/11 | Test unitaires : on teste chaque critère d'acceptation |
-| 04/11 | Corrections des anomalies bloquantes et majeures, mise en ligne |
-| 05/11 | Livraison du MVP et démo |-->
+| 05/11 | Présentation du MVP + démo|
 ...
 
 
@@ -339,7 +335,7 @@ Chaque fonctionnalité à un responsable :
 
 | Fonctionnalité | Responsable |
 |---|---|
-| F-01 Affichage du niveau | ...|
-| F-02 Composer son programme | ...|
-| F-03 Exécuter son programme | ...|
-| F-04 Gestion des essais et recommencer | ...|
+| F-01 Affichage du niveau | Mehdi |
+| F-02 Composer son programme | Robin |
+| F-03 Exécuter son programme | Hongkun|
+| F-04 Gestion des essais et recommencer | Maxime |
