@@ -1,3 +1,5 @@
+# Attention ce diagramme de classe peut-être changer tout au long du projet !!!
+
 ```mermaid
 classDiagram
 
@@ -124,3 +126,14 @@ classDiagram
     Instruction "1..*" ..> "0..*" Program : contient dans l'ordre
     Instruction "0..1" *-- "0..*" Instruction : sous instruction dans un repeat
 ```
+
+## Conventions
+ 
+- Noms de classes(**PascalCase**), Noms des attributs et méthodes en anglais (**snake_case**) -> textes des relations et justifications en français.
+- Visibilité : `-` privé (tous les attributs), `+` public (toutes les méthodes).
+- Types notés à la façon de Python : `str`, `int`, `bool`, `list` etc...
+- `<<enumeration>>` : ensemble de valeurs. 
+
+## Vue d'ensemble
+ 
+Le diagramme s'organise autour de deux ensembles. Le premier décrit le **niveau** : un `Level` possède une `Grid`, qui contient des `Cell`, chacune repérée par une `Position`  le niveau définit aussi la position de départ et la position d'arrivée du robot. Le second décrit la construction du program : l'enfant construit un `Program`, composé d'`Instruction`, qui commande le `Robot` sur le niveau , le `Joueur` sauvegarde un `LevelResult` pour chaque niveau joué. `GameInterface` affiche le niveau (en console pour le MVP).
