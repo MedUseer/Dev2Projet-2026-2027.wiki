@@ -121,7 +121,29 @@
 | F-03 | Exécution du programme | Joueurs | Indispensable |
 | F-04 | Gestion des essais et des retours au joueur | Joueurs | Indispensable |
 
-Le MVP sera basé sur une version allégée des fonctionnalités...**(à remplir)**
+### Objectif
+
+La première version du jeu permet à la cliente d'**afficher un niveau sur le plateau de jeu, de l'imprimer et de le distribuer à ses élèves**. Les enfants peuvent ainsi découvrir un niveau sur papier avant que le jeu complet ne soit disponible. Le reste du jeu sera ajouté petit à petit, en s'appuyant sur cette base.
+
+### Ce que le MVP livre
+
+Le MVP affiche un plateau de jeu (en console) qui contient :
+
+| Élément | Description |
+|---|---|
+| Le titre | Le nom du niveau |
+| Les instructions disponibles | Les instructions que l'enfant pourra utiliser dans ce niveau |
+| Les murs | Les cases que le robot ne peut pas traverser |
+| Le robot | Sa position et sa direction sur le plateau |
+| La case de départ | L'endroit d'où le robot part |
+| La case d'arrivée | L'endroit que le robot doit atteindre |
+
+Le MVP contient un seul niveau, créé par l'équipe. Il n'y a pas d'outil de création de niveaux.
+
+### Ce qui viendra ensuite
+
+- Le jeu côté enfant : écrire un programme avec les instructions et voir le robot l'exécuter.
+- Le reste des fonctionnalités, ajouté progressivement après le MVP.
 
 ### F-01 — Affichage du niveau
 
