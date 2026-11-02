@@ -249,7 +249,6 @@ Isoler l'affichage dans `GameInterface` garde le domaine indépendant de l'écra
 | `dico_direction` | `up` (⬆), `down` (⬇), `right` (➡), `left` (⬅) | `Robot.direction` |
 | `dico_type_cells` | `wall` (🪨), `gem` (▪), `robot` (🤖), `arrival` (📍), `empty` (_) | `Cell.type`, `Robot.collect_gems()` |
 
-**nb:** peut changer !!!
 ---
 
 
