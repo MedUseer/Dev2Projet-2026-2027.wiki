@@ -147,7 +147,7 @@ classDiagram
 
 ## Vue d'ensemble
  
-Le diagramme s'organise autour de deux ensembles. Le premier décrit le **niveau** : un `Level` possède une `Grid`, qui contient des `Cell`, chacune repérée par une `Position`  le niveau définit aussi la position de départ et la position d'arrivée du robot. Le second décrit la construction du program : l'enfant construit un `Program`, composé d'`Instruction`, qui commande le `Robot` sur le niveau , le `Joueur` sauvegarde un `LevelResult` pour chaque niveau joué. `GameInterface` affiche le niveau (en console pour le MVP).
+Le diagramme s'organise autour de deux ensembles. Le premier décrit le **niveau** : un `Level` possède une `Grid`, qui contient des `Cell`, chacune repérée par une `Position`  le niveau définit aussi la position de départ et la position d'arrivée du robot. Le second décrit la construction du programme : l'enfant construit un `Program`, composé d'`Instruction`, qui commande le `Robot` sur le niveau , le `Joueur` sauvegarde un `LevelResult` pour chaque niveau joué. `GameInterface` affiche le niveau (en console pour le MVP).
 
 
 ## Description des classes
