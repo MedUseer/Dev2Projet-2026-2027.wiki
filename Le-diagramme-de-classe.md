@@ -16,34 +16,34 @@ classDiagram
         - reference_solution_instructions : int
         - gems_count : int
         - walls_count : int
-        + is_position_valid(position : Position) : bool
+        + is_position_valid(position : Position)  bool
     }
  
     class Position {
         - row : int
         - column : int
-        + get_row() : int
-        + get_column() : int
+        + get_row()  int
+        + get_column()  int
     }
  
     class Grid {
         - width : int
         - height : int
-        + get_init_grid() : list
-        + set_element_position() : str
+        + get_init_grid()  list
+        + set_element_position()  str
     }
  
     class Cell {
         - position : Position
         - type : dico[dico_type_cells]
-        + get_type() : dico_type_cells
+        + get_type()  dico_type_cells
     }
  
     class GameInterface {
         - level_name : Level
-        + display_grid() : void
-        + display_level() : void
-        + get_grid() : void
+        + display_grid()  void
+        + display_level()  void
+        + get_grid()  void
     }
  
     class LevelResult {
@@ -51,14 +51,14 @@ classDiagram
         - completed : bool
         - instructions_count : int
         - stars_count : int
-        + calculate_stars(reference_solution_instructions : Level)
+        + calculate_stars(reference_solution_instructions : Level) bool
     }
  
     class Player {
         - pseudonyme : str
         - results : list
-        + record_result(result : LevelResult) : bool
-        + get_result_for_level(level : Level) : LevelResult
+        + record_result(result : LevelResult)  bool
+        + get_result_for_level(level : Level)  LevelResult
     }
  
     class Program {
@@ -66,13 +66,13 @@ classDiagram
         - failed_step : int
         - current_step : int
         - error_message : str
-        + add_instruction(instruction_name : instructions_type, level_name : Level) : bool
-        + remove_instruction(instruction_name, level_name : Level) : bool
-        + move_instruction(from_instruction_name : str, to_instruction_name : str) : bool
-        + count_instruction() : int
-        + run_all() : bool
-        + run_step_by_step() : bool
-        + reached() : bool
+        + add_instruction(instruction_name : instructions_type, level_name : Level)  bool
+        + remove_instruction(instruction_name, level_name : Level)  bool
+        + move_instruction(from_instruction_name : str, to_instruction_name : str)  bool
+        + count_instruction()  int
+        + run_all()  bool
+        + run_step_by_step()  bool
+        + reached()  bool
     }
  
     class Instruction {
@@ -84,9 +84,9 @@ classDiagram
     class Robot {
         - current_position : Position
         - direction : dico[dico_direction]
-        + move_forward() : void
-        + turn_left() : void
-        + turn_right() : void
+        + move_forward()  bool
+        + turn_left()   bool
+        + turn_right()   bool
         + collect_gems(type_cells : dico_type_cells)
     }
  
