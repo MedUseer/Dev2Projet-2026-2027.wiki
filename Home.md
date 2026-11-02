@@ -4,3 +4,4 @@
 * Le diagramme de use-case et fiches use-case [Diagramme Use-Case et fiches](https://github.com/MedUseer/Dev2Projet-2026-2027/wiki/Diagramme-Use-Case-et-fiches)
 * Le diagramme de classe [diagramme de classe](https://github.com/MedUseer/Dev2Projet-2026-2027/wiki/Le-diagramme-de-classe)
 * Annexes conversations chatbot sur des chats externes [annexes conversation chatbot](https://github.com/MedUseer/Dev2Projet-2026-2027/wiki/Annexes-%E2%80%90-conversation-externes-avec-le-chatbot)
+* Les diagrammes de séquences [diagramme de séquence](https://github.com/MedUseer/Dev2Projet-2026-2027/wiki/Diagrammes-de-S%C3%A9quence)
