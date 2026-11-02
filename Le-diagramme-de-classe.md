@@ -1,5 +1,6 @@
 # Attention ce diagramme de classe peut-être changer tout au long du projet !!!
 
+> **Note sur l'utilisation de l'IA :** l'IA a été utilisé uniquement pour la formulation et la correction des phrases.
 
 ```mermaid
 classDiagram
@@ -158,7 +159,7 @@ Le diagramme s'organise autour de deux ensembles. Le premier décrit le **niveau
 | `Grid` | Gère les dimensions du plateau de jeu et permet de retrouver les cases. | `width`, `height` | `get_init_grid()` : construit la grille initiale ; `set_element_position()` : place un élément (mur, gemme, robot, arrivée) |
 | `Cell` | Représente une case et son type(contenu) : gemmes,murs,arrivée,départ ou vide | `position`, `type` | `get_type()` |
  
-**Descripton :** `Level` regroupe tout ce qu'il faut pour jouer. Il connaît les **limites de l'exercice** : les instructions autorisées (`allowed_instructions`), le nombre maximal d'instructions (`max_instructions`) et le nombre d'instructions de la solution de référence de la prof (`reference_solution_instructions`). Les compteurs `gems_count` et `walls_count` donnent directement le nombre de gemmes à ramasser et de murs présents et cela permet par la suite de permettre à celui ou celle qui créer le jeu de placer ex. 4 gemmes ou 3 murs.
+**Descripton :** `Level` regroupe tout ce qu'il faut pour jouer.Les instructions autorisées (`allowed_instructions`), le nombre maximal d'instructions (`max_instructions`) et le nombre d'instructions de la solution de référence de la prof (`reference_solution_instructions`). Les compteurs `gems_count` et `walls_count` donnent directement le nombre de gemmes à ramasser et de murs présents et cela permet par la suite de permettre à celui ou celle qui créer le jeu de placer ex. 4 gemmes ou 3 murs.
  
 ### Le programme de l'enfant
  
