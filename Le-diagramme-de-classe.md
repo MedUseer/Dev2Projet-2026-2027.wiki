@@ -245,7 +245,7 @@ Isoler l'affichage dans `GameInterface` garde le domaine indépendant de l'écra
   
 | Énumération | Valeurs | Utilisée par |
 |---|---|---|
-| `instructions_type` | `forward`, `turn_right` (➡️), `turn_left` (⬅️), `collect` (🖐🏼), `repeat` (🔄) | `Instruction.type`, `Level.allowed_instructions`, `Program` |
+| `instructions_type` | `forward`, `turn_right` (➡️), `turn_left` (⬅️), `collect` (🖐🏼), `repeat` (🔄) | `Level.allowed_instructions`, `Program` |
 | `dico_direction` | `up` (⬆), `down` (⬇), `right` (➡), `left` (⬅) | `Robot.direction` |
 | `dico_type_cells` | `wall` (🪨), `gem` (▪), `robot` (🤖), `arrival` (📍), `empty` (_) | `Cell.type`, `Robot.collect_gems()` |
 
