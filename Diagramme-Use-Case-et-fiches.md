@@ -111,7 +111,7 @@ Le joueur assemble, organise et modifie une suite d’instructions destinée à 
 
 | Version | Auteur | Date | Modification | Usage IA |
 | ------ | ------ | ------ | ------ | ------ |
-| v0.1 | Mehdi |25/10/2026 | Version initiale F-03 | Aide à la redaction: Reformulation des phrases par Gemini 3 |
+| v0.1 | Mehdi |26/10/2026 | Version initiale F-03 | Aide à la redaction: Reformulation des phrases par Gemini 3 |
 
 ### Résumé
 
