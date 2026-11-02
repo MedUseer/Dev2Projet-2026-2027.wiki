@@ -149,7 +149,7 @@ Le MVP contient un seul niveau, créé par l'équipe. Il n'y a pas d'outil de cr
 
 | | |
 |---|---|
-| **Auteur** | Hongkun |
+| **Auteur** | Mehdi |
 | **Acteur(s)** | Joueurs |
 | **Priorité** | Indispensable |
 
@@ -217,7 +217,7 @@ Cette fonctionnalité permet à l'élève d'assembler, organiser et modifier sa 
 
 | | |
 |---|---|
-| **Auteur** | Mehdi |
+| **Auteur** | Hongkun |
 | **Acteur(s)** | Joueurs |
 | **Priorité** | Indispensable |
 
