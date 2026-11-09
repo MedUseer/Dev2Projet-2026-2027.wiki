@@ -235,7 +235,7 @@ Cette fonctionnalité permet à l'élève de lancer son programme afin d'observe
 | **EF-03.4** | Le jeu doit modifier l'orientation du robot vers la gauche lors de l'exécution d'une instruction « Tourner à gauche » (RM-03, RM-04). |
 | **EF-03.5** | Le jeu doit modifier l'orientation du robot vers la droite lors de l'exécution d'une instruction « Tourner à droite » (RM-03, RM-04). |
 | **EF-03.6** | Le jeu doit montrer visuellement le bloc en cours d'exécution. |
-| **EF-03.7** | Le jeu doit permettre à l'élève de pouvoir modifier un bloc d'instruction à une étape précisée. |
+| **EF-03.7** | Le jeu doit permettre d'interrompre l'exécution en cours à tout moment pour permettre à l'élève de modifier son programme. |
 
 **Critères d'acceptation**
 
