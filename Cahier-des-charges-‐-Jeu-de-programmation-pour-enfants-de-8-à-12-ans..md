@@ -289,10 +289,10 @@ Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors 
 | **ENF-02** | Le robot exécute de manière séquentielle les instructions fournies (RM-03), à la lettre et sans aucune correction automatique. L'enfant doit pouvoir observer l'exécution pas-à-pas ou continue pour identifier et comprendre ses erreurs par lui-même. |
 | **ENF-03** | L'interface bannit tout ton culpabilisant, tout score négatif, tout classement inter-élèves et tout écran de défaite de type « Game over » ou « Perdu ». En cas d'obstacle ou d'oubli, le système affiche un message explicatif neutre (ex. « Le robot s'est cogné dans un mur à l'étape 4 »). |
 | **ENF-04** | L'interface doit permettre d'assembler et de modifier un programme immédiatement (via des blocs d'instructions), sans nécessiter de formation préalable pour les élèves au niveau informatique débutant. |
-| **ENF-05** | L'interface de jeu doit réagir immédiatement aux interactions de l'utilisateur et le niveau doit se charger rapidement. |
+| **ENF-05** | L'interface de jeu doit afficher un retour visuel aux interactions de l'utilisateur (clics, sélection de blocs) en moins de 100 millisecondes, et le chargement complet d'un niveau ne doit pas excéder 2 secondes. |
 | **ENF-06** | L'application doit fonctionner de manière 100 % autonome et hors-ligne, sans aucune dépendance à une connexion Internet, afin de répondre aux contraintes d'instabilité du réseau de la bibliothèque. |
 | **ENF-07** | S'agissant d'un public mineur, aucune donnée personnelle en dehors de l'identifiant joueur (D-02) ne doit être collectée, et aucun système de compte en ligne ne doit être utilisé. |
-| **ENF-08** | L'application doit s'exécuter de façon stable sous le système d'exploitation Linux équipant le parc d'ordinateurs de la bibliothèque. |
+| **ENF-08** | L'application doit compatible avec le système d'exploitation Linux équipant le parc d'ordinateurs de la bibliothèque. |
 | **ENF-09** | L'intégralité de l'interface et des messages de retour doit être rédigée en français. |
 
 
@@ -339,6 +339,14 @@ Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors 
 | L-01 | Le jeu, accessible via un fichier, avec le niveau du MVP jouable du début à la fin. |
 | L-02 | Le niveau du MVP (grille, positions du robot, de la gemme et de l'arrivée), qui a été validé par la cliente. |
 | L-03 | Le code source sur GitHub, avec un README qui explique comment lancer le jeu. |
+
+## 5.1. Livrables
+
+| ID | Livrable | Format | Modalité de remise |
+|:---:|---|---|---|
+| **L-01** | Le jeu, accessible via un fichier, avec le niveau du MVP jouable du début à la fin. | Fichiers exécutables / code source zippé (`.zip`, `.tar.gz`) ou lien de téléchargement direct. | Dépôt sur le repository GitHub du groupe (release ou dossier racine) pour le 05/11. |
+| **L-02** | Le niveau du MVP (grille, positions du robot, de la gemme et de l'arrivée), validé par la cliente. | Fichier de configuration ou de données structurées (ex. `.json`, `.csv` ou fichier de script de niveau) et aperçu graphique validé. | Intégré dans le code source sur le repository GitHub et validé par la cliente Hélène Vandamme. |
+| **L-03** | Le code source sur GitHub, avec un README qui explique comment lancer le jeu. | Repository GitHub public/privé contenant les fichiers sources du projet et un fichier `README.md` formaté. | URL du repository GitHub du groupe soumise pour la date limite. |
 
 ### 5.2. Échéances
 
