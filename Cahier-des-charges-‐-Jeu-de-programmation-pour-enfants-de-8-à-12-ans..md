@@ -300,7 +300,7 @@ Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors 
 
 ### Jeu d'instructions & Règles d'exécution
 
-- Le jeu d'instructions disponible est strictly limité aux blocs autorisés pour le niveau joué (D-01.6 / D-06), parmi : avancer, tourner à gauche, tourner à droite, ramasser une gemme et répéter un groupe d'instructions un nombre fixe de fois (RM-04).
+- Le jeu d'instructions disponible est strictement limité aux blocs autorisés pour le niveau joué (D-01.6 / D-06), parmi : avancer, tourner à gauche, tourner à droite, ramasser une gemme et répéter un groupe d'instructions un nombre fixe de fois (RM-04).
 
 - Les répétitions s'effectuent sur un nombre de tours fixe (ex. 3 ou 5 fois) (RM-04), sans condition d'arrêt (type « tant que ») ni possibilité d'imbriquer une boucle dans une autre.
 
