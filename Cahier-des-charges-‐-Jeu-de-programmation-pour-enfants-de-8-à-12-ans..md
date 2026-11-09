@@ -130,10 +130,12 @@
 
 | ID | Fonctionnalité | Acteur(s) | Priorité |
 | ------ | ------ | ------ | ------ |
-| F-01 | Affichage du niveau | Joueurs | Indispensable |
-| F-02 | Construction du programme | Joueurs | Indispensable |
-| F-03 | Exécution du programme | Joueurs | Indispensable |
-| F-04 | Gestion des essais et des retours au joueur | Joueurs | Indispensable |
+| F-01 | Affichage du niveau (grille, robot, obstacles, gemmes) | Joueur | Indispensable (MVP) |
+| F-02 | Construction du programme (assemblage de blocs d'instructions) | Joueur | Indispensable (MVP) |
+| F-03 | Exécution du programme (continu ou pas-à-pas) | Joueur | Indispensable (MVP) |
+| F-04 | Gestion des essais, des erreurs et des retours neutres | Joueur | Indispensable (MVP) |
+| F-05 | Outil de création et de paramétrage des niveaux (grille, murs, gemmes, arrivée) | Formatrice | Indispensable |
+| F-06 | Validation et test de la solution de référence d'un niveau | Formatrice | Secondaire |
 
 ### Objectif
 
