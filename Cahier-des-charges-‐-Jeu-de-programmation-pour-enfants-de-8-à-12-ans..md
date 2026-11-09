@@ -109,14 +109,14 @@
     * _Opérations_ : Saisie/sélection du profil au démarrage, mise à jour de la progression après la réussite d'un niveau, suppression ou réinitialisation par la formatrice.
 
 * **D-03 Programmes** :
-* Contenu : Suite ordonnée de blocs d'instructions assemblés par l'élève (incluant les blocs simples et les blocs de répétition avec leur nombre de tours).
-* Volume : Un programme actif par joueur et par niveau en cours.
-* Origine : Généré par les actions de l'élève dans l'interface de construction.
+* _Contenu_ : Suite ordonnée de blocs d'instructions assemblés par l'élève (incluant les blocs simples et les blocs de répétition avec leur nombre de tours).
+* _Volume_ : Un programme actif par joueur et par niveau en cours.
+* _Origine_ : Généré par les actions de l'élève dans l'interface de construction.
 
-* **D-04 Tentatives / Essais__ :
-* Contenu : Historique des exécutions (nombre d'essais effectués, état de réussite ou d'échec, étape de l'erreur en cas de collision ou de sortie de grille, nombre d'instructions utilisées pour le calcul des étoiles).
-* Volume : Plusieurs tentatives par niveau et par joueur.
-* Origine : Enregistré dynamiquement par le système lors des lancements d'exécution ("Exécution complète" ou "Pas suivant").
+* **D-04 Tentatives / Essais**:
+* _Contenu_ : Historique des exécutions (nombre d'essais effectués, état de réussite ou d'échec, étape de l'erreur en cas de collision ou de sortie de grille, nombre d'instructions utilisées pour le calcul des étoiles).
+* _Volume_ : Plusieurs tentatives par niveau et par joueur.
+* _Origine_ : Enregistré dynamiquement par le système lors des lancements d'exécution ("Exécution complète" ou "Pas suivant").
 
 |Acteur|Fonctionnalités|
 |---|---|
