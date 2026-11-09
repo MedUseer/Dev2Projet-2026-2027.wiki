@@ -344,8 +344,8 @@ Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors 
 
 | ID | Livrable | Format | Modalité de remise |
 |:---:|---|---|---|
-| **L-01** | Le jeu, accessible via un fichier, avec le niveau du MVP jouable du début à la fin. | Fichiers exécutables / code source zippé (`.zip`, `.tar.gz`) ou lien de téléchargement direct. | Dépôt sur le repository GitHub du groupe (release ou dossier racine) pour le 05/11. |
-| **L-02** | Le niveau du MVP (grille, positions du robot, de la gemme et de l'arrivée), validé par la cliente. | Fichier de configuration ou de données structurées (ex. `.json`, `.csv` ou fichier de script de niveau) et aperçu graphique validé. | Intégré dans le code source sur le repository GitHub et validé par la cliente Hélène Vandamme. |
+| **L-01** | Le jeu, accessible via un fichier, avec le niveau du MVP jouable du début à la fin. | Fichiers exécutables / code source zippé (`.zip`, `.tar.gz`) ou lien de téléchargement direct. | Dépôt sur le repository GitHub du groupe (release ou dossier racine). |
+| **L-02** | Le niveau du MVP (grille, positions du robot, de la gemme et de l'arrivée), validé par la cliente. | Fichier de configuration ou de données structurées et aperçu graphique validé. | Intégré dans le code source sur le repository GitHub et validé par la cliente Hélène Vandamme. |
 | **L-03** | Le code source sur GitHub, avec un README qui explique comment lancer le jeu. | Repository GitHub public/privé contenant les fichiers sources du projet et un fichier `README.md` formaté. | URL du repository GitHub du groupe soumise pour la date limite. |
 
 ### 5.2. Échéances
