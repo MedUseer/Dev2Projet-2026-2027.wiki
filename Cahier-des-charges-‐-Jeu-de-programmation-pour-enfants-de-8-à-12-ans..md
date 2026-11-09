@@ -84,10 +84,10 @@
     * au delà : 1 étoile <br>
 * **RM-03** : Le robot exécute de manière séquentielle les instructions fournies. <br>
 * **RM-04** : Les instructions disponibles sont limitées (avancer, tourner à gauche et à droite, ramasser une gemme, répéter un groupe d’instruction un nombre fixe de fois) <br>
-**RM-05** : Chaque case de la grille est exclusive : elle ne peut contenir qu'un seul élément à la fois parmi le vide (sol), un mur, une gemme, la case de départ ou la case d'arrivée. <br>
-**RM-06** : Les murs constituent des obstacles infranchissables, toute tentative du robot de traverser un mur entraîne un échec de l'essai. <br>
-**RM-07** : Les gemmes sont des objets optionnels ou obligatoires placés sur la grille que le robot doit collecter via l'instruction dédiée. <br>
-**RM-08** : La case d'arrivée matérialise l'objectif final que le robot doit atteindre pour valider et terminer le niveau. <br>
+* **RM-05** : Chaque case de la grille est exclusive : elle ne peut contenir qu'un seul élément à la fois parmi le vide (sol), un mur, une gemme, la case de départ ou la case d'arrivée. <br>
+* **RM-06** : Les murs constituent des obstacles infranchissables, toute tentative du robot de traverser un mur entraîne un échec de l'essai. <br>
+* **RM-07** : Les gemmes sont des objets optionnels ou obligatoires placés sur la grille que le robot doit collecter via l'instruction dédiée. <br>
+* **RM-08** : La case d'arrivée matérialise l'objectif final que le robot doit atteindre pour valider et terminer le niveau. <br>
 
 ### 2.5 Données :
 * **D-01 Niveaux** : Un niveau est défini par ses dimensions (grille), la position de départ du robot, la position d'arrivée, ainsi que les positions des murs, des gemmes et la liste des instructions autorisées.
