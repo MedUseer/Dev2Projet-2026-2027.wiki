@@ -102,11 +102,21 @@
     * _Conservation_ : Stockage permanent par défaut dans l'application, avec possibilité de modification ou de suppression à tout moment par la formatrice.
     * _Opérations_ : Création, modification, consultation et suppression d'un niveau par la formatrice.
 
-* D-02 Joueurs : Un joueur est défini par son pseudonyme et sa progression dans les niveaux.
-    * _Contenu_ : Pseudonyme du joueur, avancement dans les niveaux(niveaux réussis, étoiles obtenues).
-    * _Volume_ :  maximum 12 joueurs par séance (6 ordinateurs).
+* **D-02 Joueurs** : Un joueur est défini par son pseudonyme et sa progression dans les niveaux.
+    * _Contenu_ : Pseudonyme/identifiant du joueur, avancement dans les niveaux(niveaux réussis, étoiles obtenues).
+    * _Volume_ :  maximum 12 joueurs par séance (répartis sur 6 ordinateurs).
     * _Conservation_ : Sauvegarde locale conservée pendant toute la durée des ateliers du club.
     * _Opérations_ : Saisie/sélection du profil au démarrage, mise à jour de la progression après la réussite d'un niveau, suppression ou réinitialisation par la formatrice.
+
+* **D-03 Programmes** :
+* Contenu : Suite ordonnée de blocs d'instructions assemblés par l'élève (incluant les blocs simples et les blocs de répétition avec leur nombre de tours).
+* Volume : Un programme actif par joueur et par niveau en cours.
+* Origine : Généré par les actions de l'élève dans l'interface de construction.
+
+* **D-04 Tentatives / Essais__ :
+* Contenu : Historique des exécutions (nombre d'essais effectués, état de réussite ou d'échec, étape de l'erreur en cas de collision ou de sortie de grille, nombre d'instructions utilisées pour le calcul des étoiles).
+* Volume : Plusieurs tentatives par niveau et par joueur.
+* Origine : Enregistré dynamiquement par le système lors des lancements d'exécution ("Exécution complète" ou "Pas suivant").
 
 |Acteur|Fonctionnalités|
 |---|---|
