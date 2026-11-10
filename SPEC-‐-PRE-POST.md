@@ -74,8 +74,7 @@ def set_element_position(self, row: int, col: int, new_type: str = "empty") -> s
 
 ### 1.3. Tests de la méthode `set_element_position()`
 
-**Auteur : Mehdi Ennaciri**
-**Précondition :** la grille est initialisée, les coordonnées sont valides et la cellule ciblée est vide.
+**contexte :** la grille est initialisée, les coordonnées sont valides et la cellule ciblée est vide.
 
 | N° | `row` | `col` | `new_type` | Output (Résultat attendu) |
 |---:|---:|---:|---|---|
@@ -151,7 +150,6 @@ def get_init_grid(self) -> Grid:
 
 ### 2.2. Vérification du contenu de la grille
 
-**Auteur : Mehdi Ennaciri**
 
 | N° | Situation testée | Output (Résultat attendu) |
 |---:|---|---|
