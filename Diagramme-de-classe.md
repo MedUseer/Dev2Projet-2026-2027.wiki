@@ -19,13 +19,6 @@ classDiagram
         + is_position_valid(position : Position)  bool
     }
  
-    class Position {
-        - row : int
-        - column : int
-        + get_row()  int
-        + get_column()  int
-    }
- 
     class Grid {
         - width : int
         - height : int
