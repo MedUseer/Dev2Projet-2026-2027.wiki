@@ -12,6 +12,7 @@
 | ------ | ------ | ------ | ------ |
 | v0.1 | 17/10/2026 | Version initiale, après l’entretien avec le responsable | Aucun |
 | v0.2 | 29/10/2026 | Ajustement de la mise en forme, corrections et ajouts de précisions | Relecture par Gemini 3.1 Pro |
+| v0.3 | 9/11/2026 | Ajustement en fonction du feedback | Relecture par Gemini 3.1 Pro |
 
 **Date de validation par le client :** En attente de la validation de la version 1.0 par le responsable du club
 
