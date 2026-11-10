@@ -201,7 +201,7 @@ Cette fonctionnalité permet à l'élève, lorsqu'il démarre le niveau, de visu
 
 | | |
 |---|---|
-| **Auteur** | Maxime |
+| **Auteur** | Robin |
 | **Acteur(s)** | Joueurs |
 | **Priorité** | Indispensable |
 
@@ -234,7 +234,7 @@ Cette fonctionnalité permet à l'élève d'assembler, organiser et modifier sa 
 
 | | |
 |---|---|
-| **Auteur** | Mehdi |
+| **Auteur** | Hongkun |
 | **Acteur(s)** | Joueurs |
 | **Priorité** | Indispensable |
 
@@ -269,7 +269,7 @@ Cette fonctionnalité permet à l'élève de lancer son programme afin d'observe
 
 | | |
 |---|---|
-| **Auteur** | Robin |
+| **Auteur** | Maxime |
 | **Acteur(s)** | Élèves |
 | **Priorité** | Indispensable |
 
