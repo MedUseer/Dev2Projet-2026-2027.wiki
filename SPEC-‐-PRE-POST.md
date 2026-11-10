@@ -203,7 +203,7 @@ def display_level(self) -> None:
 
 **Contexte :** un objet `Level`.
 
-| N° | Input / Situation testée | Output (Résultat attendu) |
+| N° | Input | Output (Résultat attendu) |
 |---:|---|---|
 | 1 | Niveau correctement initialisé | Affichage du titre du niveau |
 | 2 | `instructions_count = 3` et `max_instructions = 10` | Affichage de `3/10` |
