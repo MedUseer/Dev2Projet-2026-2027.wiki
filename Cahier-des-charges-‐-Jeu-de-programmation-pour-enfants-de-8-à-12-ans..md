@@ -387,4 +387,4 @@ Chaque fonctionnalité à un responsable :
 | F-03 Exécuter son programme | Hongkun|
 | F-04 Gestion des essais et recommencer | Maxime |
 | F-05 Création d'un niveau | Mehdi |
-| F-06 Validation et faisabilité du niveau créer | Mehdi |
+| F-06 Validation et faisabilité du niveau créer | Mehdi - Robin - HongKun - Maxime |
