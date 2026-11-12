@@ -60,7 +60,7 @@ classDiagram
         - current_step : int
         - error_message : str
         + add_instruction(instruction_name : instructions_type, level_name : Level)  bool
-        + remove_instruction(instruction_name, level_name : Level)  bool
+        + remove_instruction(instruction_number, level_name : Level)  bool
         + move_instruction(from_instruction_name : str, to_instruction_name : str)  bool
         + count_instruction()  int
         + run_all()  bool
