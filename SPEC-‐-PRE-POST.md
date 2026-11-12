@@ -565,3 +565,129 @@ def count_instruction(level_name: level)
 |3|4|TypeError ou False|
 |4|7.9| TypeError ou False|
 |5|None|TypeError ou False|
+
+
+***
+
+# 1. Méthode `run_all()`
+
+**Auteur : Hongkun Yu**
+
+**Classe :** `Program`
+
+**Code source :** [run_all()](https://github.com/MedUseer/Dev2Projet-2026-2027/blob/5bb14f0dd010347382c4c5ed25aee55205220f1b/src/main.py#L12)
+
+## Spécification PRE/POST
+
+```python
+def run_all(self) -> bool:
+    """
+    Exécute toutes les instructions du programme dans l'ordre jusqu'à la fin ou jusqu'à une erreur.
+
+    PRE:
+        - Le programme a au moins un instruction (self.instructions non vide).
+        - Le robot associé et le niveau (grid, murs, gemmes, arrivée) sont correctement initialisés.
+    POST:
+        - Exécute séquentiellement l'intégralité des instructions du programme (RM-03).
+        - Met à jour l'état du robot (position, direction) et l'état d'exécution (current_step, failed_step, error_message).
+        - S'arrête si le robot tape un mur (RM-06) ou sort de la grille (RM-01).
+        - Retourne True si tout réussit, False si une erreur survient.
+    """
+```
+
+## tests unitaires
+
+### 1.1. validation de l'exécution globale
+
+**Auteur : Hongkun Yu**
+
+**Contexte :** exécution complète d'une liste d'instructions valides ou comportant des obstacles.
+
+|N°|État du Programme et du Niveau (Input)|Output attendu|
+|---|---|---|
+|1|Liste d'instructions valides menant au succès|`True`|
+|2|Liste contenant un mouvement vers un mur (`RM-06`)|`False`|
+|3|Liste entraînant une sortie de grille (`RM-01`)|`False`|
+|4|Liste d'instructions vide|`False`|
+|5|Robot ou niveau non initialisé (`None`)|`TypeError`|
+
+# 2. Méthode `run_step_by_step()`
+
+**Auteur : Hongkun Yu**
+
+**Classe :** `Program`
+
+**Code source :** [run_step_by_step()](https://github.com/MedUseer/Dev2Projet-2026-2027/blob/5bb14f0dd010347382c4c5ed25aee55205220f1b/src/main.py#L16)
+
+## Spécification PRE/POST
+
+```python
+def run_step_by_step(self) -> bool:
+    """
+    Exécute une seule instruction du programme à l'étape actuelle (current_step).
+
+    PRE:
+        - current_step doit être un entier valide compris entre 0 et len(self.instructions) - 1.
+        - Le robot et le niveau sont initialisés.
+    POST:
+        - Exécute l'instruction pointée par self.current_step (RM-03).
+        - Incrémente self.current_step de 1 si l'exécution de l'instruction réussit.
+        - Met à jour failed_step et error_message si une collision (RM-06) ou une sortie de grille se produit.
+        - Retourne True si l'étape passe, False en cas de blocage ou en cas d'échec.
+    """
+```
+
+## tests unitaires
+
+### 2.1. validation de l'exécution pas à pas
+
+**Auteur : Hongkun Yu**
+
+**Contexte :** exécution instruction par instruction via le commande ou le bouton « Pas suivant ».
+
+|N°|État de `current_step` et Programme(Input)|Output attendu|
+|---|---|---|
+|1|`current_step` pointe vers une instruction valide non encore exécutée|`True`|
+|2|`current_step` pointe vers une instruction qui provoque un échec|`False`|
+|3|`current_step` dépasse la longueur de la liste d'instructions `(current_step >= len)`|`False`|
+|4|`current_step` de type non entier (ex: "0", 6.7 et None)|`TypeError`|
+
+# 3. Méthode `reached()`
+
+**Auteur : Hongkun Yu**
+
+**Classe :** `Program`
+
+**Code source :** [reached()](https://github.com/MedUseer/Dev2Projet-2026-2027/blob/5bb14f0dd010347382c4c5ed25aee55205220f1b/src/main.py#L20)
+
+## Spécification PRE/POST
+
+```python
+def reached(self) -> bool:
+    """
+    Vérifie si le robot a atteint la position d'arrivée (arrival_position) du niveau.
+
+    PRE:
+        - Le niveau possède une case d'arrivée définie (arrival_position / RM-08).
+        - La position actuelle du robot (robot.current_position) doit être initialisée.
+    POST:
+        - Compare la position actuelle du robot avec la case d'arrivée du niveau (D-01.3).
+        - Retourne True si les coordonnées correspondent exactement, False dans le cas contraire.
+    """
+```
+
+## tests unitaires
+
+### 3.1. validation de la condition d'arrivée
+
+**Auteur : Hongkun Yu**
+
+**Contexte :** vérification de la position du robot par rapport à l'arrivée (`arrival_position`).
+
+|N°|Position du Robot vs Arrivée (Input)|Output attendu|
+|---|---|---|
+|1|`robot.current_position == level.arrival_position`|`True`|
+|2|`robot.current_position != level.arrival_position`|`False`|
+|3|Position du robot non définie|`TypeError`|
+|4|Niveau sans `arrival_position` configurée|`ValueError`|
+
