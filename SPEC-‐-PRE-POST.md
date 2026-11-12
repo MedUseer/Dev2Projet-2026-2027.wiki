@@ -218,4 +218,220 @@ def display_level(self) -> None:
 | 13 | Attribut `max_instructions` inexistant | `AttributeError` |
 | 14 | Grille non initialisée | Erreur lors de l'appel à `display_grid()` |
 
-
+# Maxime Bauduin
+ 
+---
+ 
+## 1. Méthode `is_position_valid()`
+ 
+**Auteur : Maxime Bauduin**
+ 
+**Classe :** `Level`
+ 
+**Code source :
+ 
+### Spécification PRE/POST
+ 
+```python
+def is_position_valid(self, position: Position) -> bool:
+    """
+    Vérifie si le robot peut se rendre sur la case indiquée par position.
+ 
+    PRE:
+        - L'objet Level doit être correctement initialisé et sa grille
+          doit être créée et initialisée (get_init_grid()).
+        - position est un objet Position dont les attributs row et column
+          sont des entiers. Ils peuvent être en dehors des limites de la
+          grille : c'est justement ce que la méthode vérifie.
+ 
+    POST:
+        - Retourne False si la position est en dehors de la grille
+          (RM-01, EF-04.2) : une position est dans la grille uniquement
+          si 0 <= row < height et 0 <= column < width.
+        - Retourne False si la cellule contient un mur, de type "wall"
+          (RM-06, EF-04.1).
+        - Retourne True dans tous les autres cas : cellule de type "empty",
+          "gem", "robot" ou "arrival".
+        - La grille et le niveau ne sont pas modifiés.
+        - Lève une TypeError si position n'est pas un objet Position ou si
+          row / column ne sont pas des entiers.
+    """
+```
+ 
+### Tests unitaires
+ 
+**Auteur : Maxime Bauduin**
+ 
+**Contexte :** le niveau de démonstration du MVP, sur une grille de 5 × 5 (coordonnées valides de `(0,0)` à `(4,4)`). Le robot est en `(4,0)`, l'arrivée en `(0,4)` et les gemmes en `(1,3)` et `(2,0)`. On ajoute un mur en `(2,2)`. Les positions se lisent d'abord ligne et ensuite colonne : `Position(ligne, colonne)`.
+ 
+| N° | `position` (Input) | Output (Résultat attendu) |
+|---:|---|---|
+| 1 | `Position(3, 0)` | `True` (case vide) |
+| 2 | `Position(1, 3)` | `True` (une gemme n'est pas un obstacle) |
+| 3 | `Position(0, 4)` | `True` (case d'arrivée) |
+| 4 | `Position(4, 0)` | `True` (case de départ du robot) |
+| 5 | `Position(2, 2)` | `False` (mur) |
+| 6 | `Position(-1, 0)` | `False` (hors grille, en haut) |
+| 7 | `Position(0, -1)` | `False` (hors grille, à gauche) |
+| 8 | `Position(5, 0)` | `False` (hors grille, en bas) |
+| 9 | `Position(0, 5)` | `False` (hors grille, à droite) |
+| 10 | `Position(12, 30)` | `False` (hors grille) |
+| 11 | `Position("1", 2)` | `TypeError` : mauvais type |
+| 12 | `Position(2.0, 1)` | `TypeError` : nombre décimal |
+| 13 | `(2, 1)` (tuple au lieu de `Position`) | `TypeError` : mauvais type |
+| 14 | `None` | `TypeError` : valeur invalide |
+ 
+**Remarque :** les tests n°6 et n°7 sont importants, car en Python `grid[-1]` renvoie la dernière ligne au lieu de lever une erreur. Les limites doivent donc être vérifiées **avant** d'accéder à la cellule.
+ 
+---
+ 
+## 2. Méthode `report_failure()`
+ 
+**Auteur : Maxime Bauduin**
+ 
+**Classe :** `Program`
+ 
+**Code source :** à faire
+ 
+### Spécification PRE/POST
+ 
+```python
+def report_failure(self, position: Position, level: Level) -> str:
+    """
+    Enregistre l'échec de l'essai en cours et construit le message
+    explicatif neutre à afficher à l'élève.
+    Appelée par run_all() ou run_step_by_step() lorsque le robot
+    tente d'aller sur une case refusée par level.is_position_valid().
+ 
+    PRE:
+        - L'objet Program doit être correctement initialisé.
+        - Une exécution est en cours : current_step est un entier compris
+          entre 1 et le nombre d'instructions du programme inclus.
+        - level est un objet Level correctement initialisé.
+        - position est un objet Position correspondant à la case que le
+          robot a tenté d'atteindre, et level.is_position_valid(position)
+          vaut False.
+ 
+    POST:
+        - failed_step prend la valeur de current_step (EF-04.4).
+        - error_message contient le message de l'erreur (EF-04.3) :
+            - position hors grille ->
+              "Le robot a essayé de sortir de la grille à l'étape {failed_step}."
+            - position sur un mur ->
+              "Le robot s'est cogné dans un mur à l'étape {failed_step}."
+        - Retourne error_message.
+        - La liste instructions n'est pas modifiée : l'élève peut corriger
+          son programme et le relancer (EF-04.5, EF-04.6).
+        - La position du robot n'est pas modifiée.
+        - Le message est neutre et ne contient aucun terme culpabilisant
+          comme « Perdu » ou « Game over » (ENF-03, ENF-09).
+        - Lève une ValueError si position est valide (aucune erreur à
+          signaler), une TypeError si position n'est pas un objet Position
+          ou level n'est pas un objet Level.
+    """
+```
+ 
+### Tests unitaires
+ 
+**Auteur : Maxime Bauduin**
+ 
+#### 2.1. Vérification des messages retournés
+ 
+**Contexte :** le même niveau qu'au point 1 (grille 5 × 5, mur en `(2,2)`). Le programme contient 6 instructions et une exécution est en cours.
+ 
+| N° | `current_step` | `position` (Input) | Output (Résultat attendu) |
+|---:|---:|---|---|
+| 1 | `4` | `Position(2, 2)` | `"Le robot s'est cogné dans un mur à l'étape 4."` |
+| 2 | `1` | `Position(2, 2)` | `"Le robot s'est cogné dans un mur à l'étape 1."` |
+| 3 | `5` | `Position(-1, 0)` | `"Le robot a essayé de sortir de la grille à l'étape 5."` |
+| 4 | `6` | `Position(4, 5)` | `"Le robot a essayé de sortir de la grille à l'étape 6."` |
+| 5 | `3` | `Position(3, 0)` | `ValueError` : la case est valide, aucune erreur à signaler |
+| 6 | `3` | `Position(1, 3)` | `ValueError` : une gemme n'est pas une erreur |
+| 7 | `3` | `(2, 2)` (tuple) | `TypeError` : mauvais type |
+| 8 | `3` | `None` | `TypeError` : valeur invalide |
+ 
+#### 2.2. Vérification de l'état après un échec
+ 
+**Contexte :** même programme qu'au point 2.1, appel de `report_failure(Position(2, 2), level)` avec `current_step = 4`.
+ 
+| N° | Situation testée | Output (Résultat attendu) |
+|---:|---|---|
+| 1 | Étape de l'erreur | `failed_step == 4` |
+| 2 | Message enregistré | `error_message == "Le robot s'est cogné dans un mur à l'étape 4."` |
+| 3 | Programme de l'élève | `instructions` contient toujours les 6 mêmes instructions, dans le même ordre |
+| 4 | Position du robot | Le robot reste sur la case qu'il occupait avant l'instruction fautive |
+| 5 | Contenu du message | Le message ne contient ni « Perdu » ni « Game over » |
+| 6 | Deuxième échec après correction (`current_step = 2`, sortie de grille) | `failed_step == 2` et `error_message` est remplacé par le nouveau message |
+ 
+---
+ 
+## 3. Méthode `calculate_stars()`
+ 
+**Auteur : Maxime Bauduin**
+ 
+**Classe :** `LevelResult`
+ 
+**Code source :** à faire
+ 
+### Spécification PRE/POST
+ 
+```python
+def calculate_stars(self, level: Level) -> int:
+    """
+    Calcule et enregistre le nombre d'étoiles obtenues par l'élève
+    à la réussite d'un niveau, selon la règle RM-02.
+ 
+    PRE:
+        - L'objet LevelResult doit être correctement initialisé.
+        - Le niveau a été réussi : completed vaut True (RM-08).
+        - level est un objet Level correctement initialisé, avec
+          reference_solution_instructions entier >= 1 et
+          max_instructions entier >= reference_solution_instructions.
+        - instructions_count est un entier compris entre 1 et
+          level.max_instructions inclus.
+ 
+    POST:
+        - Retourne 3 si instructions_count <= reference_solution_instructions
+          (aussi court que la formatrice, ou plus court).
+        - Retourne 2 si reference_solution_instructions < instructions_count
+          <= reference_solution_instructions + 2.
+        - Retourne 1 si instructions_count > reference_solution_instructions + 2.
+        - stars_count prend la valeur retournée.
+        - La valeur est toujours 1, 2 ou 3 : on ne peut jamais obtenir
+          0 étoile sur un niveau réussi (ENF-03).
+        - L'objet level n'est pas modifié.
+        - Lève une ValueError si completed vaut False ou si
+          instructions_count est hors bornes, une TypeError si level
+          n'est pas un objet Level ou si instructions_count n'est pas
+          un entier.
+    """
+```
+ 
+### Tests unitaires
+ 
+**Auteur : Maxime Bauduin**
+ 
+**Contexte :** un objet `Level` avec `reference_solution_instructions = 5` et `max_instructions = 10`, et un objet `LevelResult` avec `completed = True`.
+ 
+| N° | `instructions_count` | Output (Résultat attendu) |
+|---:|---:|---|
+| 1 | `5` | `3` (aussi court que la formatrice) |
+| 2 | `4` | `3` (plus court que la formatrice) |
+| 3 | `1` | `3` (borne minimale) |
+| 4 | `6` | `2` (1 instruction de plus) |
+| 5 | `7` | `2` (2 instructions de plus, limite) |
+| 6 | `8` | `1` (3 instructions de plus) |
+| 7 | `10` | `1` (borne maximale) |
+| 8 | `0` | `ValueError` : programme vide |
+| 9 | `-2` | `ValueError` : valeur négative |
+| 10 | `11` | `ValueError` : dépasse `max_instructions` |
+| 11 | `"5"` | `TypeError` : mauvais type |
+| 12 | `5.0` | `TypeError` : nombre décimal |
+ 
+| N° | Autre situation testée | Output (Résultat attendu) |
+|---:|---|---|
+| 13 | `completed = False`, `instructions_count = 5` | `ValueError` : niveau non réussi |
+| 14 | `level = None` | `TypeError` : valeur invalide |
+| 15 | Appel avec `instructions_count = 6` | `stars_count == 2` après l'appel |
+ 
+**Remarque :** les tests n°5 et n°6 vérifient précisément la limite entre 2 et 1 étoile définie par RM-02 (« jusqu'à 2 instructions de plus »).
