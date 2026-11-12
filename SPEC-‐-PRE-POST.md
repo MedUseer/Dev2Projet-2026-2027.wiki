@@ -444,7 +444,7 @@ def calculate_stars(self, level: Level) -> int:
 ## Spécification PRE/POST
 
 ```python
-def add_instruction(self, instruction_name: str, level_name: str)
+def add_instruction(self, instruction_name: str, level_name: level)
     """
     Ajoute une instruction a la fin du programme
 
@@ -497,7 +497,7 @@ def add_instruction(self, instruction_name: str, level_name: str)
 ## Spécification PRE/POST
 
 ```python
-def remove_instruction(instruction_number: int, level_name: str)
+def remove_instruction(instruction_number: int, level_name: level)
     """
     PRE:
         -instruction_number est un entier compris entre 1 et la longueur de la liste d'instruction du niveau
@@ -544,7 +544,7 @@ def remove_instruction(instruction_number: int, level_name: str)
 ## Spécification PRE/POST
 
 ```python
-def count_instruction(level_name: str)
+def count_instruction(level_name: level)
     """
     PRE:
         - la liste d'instruction doit exister pour le niveau sélectioné
