@@ -434,3 +434,135 @@ def calculate_stars(self, level: Level) -> int:
 | 15 | Appel avec `instructions_count = 6` | `stars_count == 2` après l'appel |
  
 **Remarque :** les tests n°5 et n°6 vérifient précisément la limite entre 2 et 1 étoile définie par RM-02 (« jusqu'à 2 instructions de plus »).
+
+
+# 1. Méthode `add_instruction()`
+
+**Auteur : Robin Chaumont**
+
+**Classe :** `Program`
+
+## Spécification PRE/POST
+
+```python
+def add_instruction(self, instruction_name: str, level_name: str)
+    """
+    Ajoute une instruction a la fin du programme
+
+    PRE:
+        - instruction_name doit être une instruction autorisée pour ce niveau
+        - level_name désigne le niveau auquel le programme correspond
+    POST:
+        - l'instruction est ajoutée à une liste nomée level_name si l'instruction est bien dans la liste des instructions autorisées
+    """
+```
+
+## tests unitaires
+
+### 1.1. validation instruction_name
+
+**Auteur : Robin Chaumont**
+
+**Contexte :** les seules instructions autorisées sont avancer, tourner à droite/gauche et ramasser une gemme.
+
+|N°|instruction_name (Input)|Output|
+|---|---|---|
+|1|"avancer"|True|
+|2|"tourner à gauche"|True|
+|3|"tourcner à droite"|True|
+|4|"ramasser une gemme"|True|
+|5|"reculer"|ValueError|
+|6|""|ValueError|
+|7|1|TypeError ou False|
+|8|5.7|TypeError ou False|
+|9|None|TypeError ou False|
+
+
+### 1.2 validation level_name
+
+|N°|level_name (Input)|Output|
+|---|---|---|
+|1|(le nom d'un niveau enregistré)|True|
+|2|(n'importe quelle autre string)|False|
+|3|4|TypeError ou False|
+|4|7.9| TypeError ou False|
+|5|None|TypeError ou False|
+
+
+# 2. Méthode remove_instruction()
+
+**Auteur : Robin Chaumont**
+
+**Classe :** `Program`
+
+## Spécification PRE/POST
+
+```python
+def remove_instruction(instruction_number: int, level_name: str)
+    """
+    PRE:
+        -instruction_number est un entier compris entre 1 et la longueur de la liste d'instruction du niveau
+        - level_name désigne le niveau auquel le programme correspond
+    POST:
+        -l'instruction désignée par son numéro de ligne est retiré de la liste si son numéro corespond bien à une valeur dans la liste d'instruction du programme
+    """
+```
+
+## tests unitaires
+
+### 2.1 validation instruction_number
+
+**Auteur : Robin Chaumont**
+
+**Contexte :** les valeurs doivent être inférieure au nombre d'instruction dans la liste
+
+|N°|instruction_number(Input)|Output|
+|---|---|---|
+|1|(une valeur disponible dans la liste)|True|
+|2|(une valeur non disponible dans la liste)|False|
+|3|"1"|TypeError ou False|
+|4|2.8|TypeError ou False|
+|5|None|TypeError ou False|
+
+
+### 2.2 validation level_name
+
+|N°|level_name (Input)|Output|
+|---|---|---|
+|1|(le nom d'un niveau enregistré)|True|
+|2|(n'importe quelle autre string)|False|
+|3|4|TypeError ou False|
+|4|7.9| TypeError ou False|
+|5|None|TypeError ou False|
+
+
+# 3. Méthode count_instruction()
+
+**Auteur : Robin Chaumont**
+
+**Classe :** `Program`
+
+## Spécification PRE/POST
+
+```python
+def count_instruction(level_name: str)
+    """
+    PRE:
+        - la liste d'instruction doit exister pour le niveau sélectioné
+        - level_name désigne le niveau auquel la liste appartien
+    POST:
+        - retourne le nombre d'instructions dans la liste du niveau
+    """
+```
+
+## tests unitaires
+
+### 3.1 validation level_name
+
+|N°|level_name (Input)|Output|
+|---|---|---|
+|1|(le nom d'un niveau enregistré)|True|
+|2|(n'importe quelle autre string)|False|
+|3|4|TypeError ou False|
+|4|7.9| TypeError ou False|
+|5|None|TypeError ou False|
