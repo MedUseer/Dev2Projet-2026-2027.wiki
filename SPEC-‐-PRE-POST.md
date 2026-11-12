@@ -1,4 +1,3 @@
-
 # Spécifications et tests unitaires
 
 Cette page présente les différentes spécifications **PRE/POST** des méthodes sélectionnées, ainsi que les tests unitaires associés. Elle permet de définir les conditions d'utilisation de chaque méthode et de vérifier leur bon fonctionnement, y compris dans les cas d'erreur.
