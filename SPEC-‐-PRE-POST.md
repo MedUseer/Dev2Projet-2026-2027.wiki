@@ -246,8 +246,7 @@ def is_position_valid(self, position: Position) -> bool:
  
     POST:
         - Retourne False si la position est en dehors de la grille
-          (RM-01, EF-04.2) : une position est dans la grille uniquement
-          si 0 <= row < height et 0 <= column < width.
+          (RM-01, EF-04.2).
         - Retourne False si la cellule contient un mur, de type "wall"
           (RM-06, EF-04.1).
         - Retourne True dans tous les autres cas : cellule de type "empty",
