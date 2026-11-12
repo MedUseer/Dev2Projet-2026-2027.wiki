@@ -228,7 +228,7 @@ def display_level(self) -> None:
  
 **Classe :** `Level`
  
-**Code source :
+[**Code source**](https://github.com/MedUseer/Dev2Projet-2026-2027/blob/929656ab18ae8d35f4390dc547c52a6dc84e0e1e/src/main.py#L104)
  
 ### Spécification PRE/POST
  
