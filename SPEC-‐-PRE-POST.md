@@ -304,7 +304,7 @@ def report_failure(self, position: Position, level: Level) -> str:
     PRE:
         - L'objet Program doit être correctement initialisé.
         - Une exécution est en cours : current_step est un entier compris
-          entre 1 et le nombre d'instructions du programme inclus.
+          entre 0 et len(instructions) -1 inclus.
         - level est un objet Level correctement initialisé.
         - position est un objet Position correspondant à la case que le
           robot a tenté d'atteindre, et level.is_position_valid(position)
@@ -339,14 +339,14 @@ def report_failure(self, position: Position, level: Level) -> str:
  
 | N° | `current_step` | `position` (Input) | Output (Résultat attendu) |
 |---:|---:|---|---|
-| 1 | `4` | `Position(2, 2)` | `"Le robot s'est cogné dans un mur à l'étape 4."` |
-| 2 | `1` | `Position(2, 2)` | `"Le robot s'est cogné dans un mur à l'étape 1."` |
-| 3 | `5` | `Position(-1, 0)` | `"Le robot a essayé de sortir de la grille à l'étape 5."` |
-| 4 | `6` | `Position(4, 5)` | `"Le robot a essayé de sortir de la grille à l'étape 6."` |
-| 5 | `3` | `Position(3, 0)` | `ValueError` : la case est valide, aucune erreur à signaler |
-| 6 | `3` | `Position(1, 3)` | `ValueError` : une gemme n'est pas une erreur |
-| 7 | `3` | `(2, 2)` (tuple) | `TypeError` : mauvais type |
-| 8 | `3` | `None` | `TypeError` : valeur invalide |
+| 1 | `3` | `Position(2, 2)` | `"Le robot s'est cogné dans un mur à l'étape 4."` |
+| 2 | `0` | `Position(2, 2)` | `"Le robot s'est cogné dans un mur à l'étape 1."` |
+| 3 | `4` | `Position(-1, 0)` | `"Le robot a essayé de sortir de la grille à l'étape 5."` |
+| 4 | `5` | `Position(4, 5)` | `"Le robot a essayé de sortir de la grille à l'étape 6."` |
+| 5 | `2` | `Position(3, 0)` | `ValueError` : la case est valide, aucune erreur à signaler |
+| 6 | `2` | `Position(1, 3)` | `ValueError` : une gemme n'est pas une erreur |
+| 7 | `2` | `(2, 2)` (tuple) | `TypeError` : mauvais type |
+| 8 | `2` | `None` | `TypeError` : valeur invalide |
  
 #### 2.2. Vérification de l'état après un échec
  
