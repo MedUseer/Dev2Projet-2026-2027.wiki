@@ -239,6 +239,8 @@ def is_position_valid(self, position: Position) -> bool:
     PRE:
         - L'objet Level doit être correctement initialisé et sa grille
           doit être créée et initialisée (get_init_grid()).
+        - self.grid est une liste de lignes non vide, dont chaque ligne
+          est une liste de cases (Cell) de même longueur.
         - position est un objet Position dont les attributs row et column
           sont des entiers. Ils peuvent être en dehors des limites de la
           grille : c'est justement ce que la méthode vérifie.
