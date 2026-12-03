@@ -237,24 +237,24 @@ def is_position_valid(self, position: Position) -> bool:
     Vérifie si le robot peut se rendre sur la case indiquée par position.
  
     PRE:
-        - L'objet Level doit être correctement initialisé et sa grille
-          doit être créée et initialisée (get_init_grid()).
+        - L'objet Level est correctement initialisé et sa grille
+          est créée et initialisée.
         - self.grid est une liste de lignes non vide, dont chaque ligne
           est une liste de cases (Cell) de même longueur.
-        - position est un objet Position dont les attributs row et column
-          sont des entiers. Ils peuvent être en dehors des limites de la
-          grille : c'est justement ce que la méthode vérifie.
- 
+        - position est un tuple (ligne, colonne) de deux entiers. Ils
+          peuvent être en dehors des limites de la grille : c'est
+          justement ce que la méthode vérifie.
+
     POST:
         - Retourne False si la position est en dehors de la grille
-          (RM-01, EF-04.2).
+          (RM-01, EF-04.2) : une position est dans la grille uniquement
+          si 0 <= row < height et 0 <= column < width.
         - Retourne False si la cellule contient un mur, de type "wall"
           (RM-06, EF-04.1).
-        - Retourne True dans tous les autres cas : cellule de type "empty",
-          "gem", "robot" ou "arrival".
+        - Retourne True dans tous les autres cas.
         - La grille et le niveau ne sont pas modifiés.
-        - Lève une TypeError si position n'est pas un objet Position ou si
-          row / column ne sont pas des entiers.
+        - Lève une TypeError si position n'est pas un tuple de deux
+          éléments ou si la ligne / la colonne ne sont pas des entiers.
     """
 ```
  
@@ -304,30 +304,31 @@ def report_failure(self, position: Position, level: Level) -> str:
     tente d'aller sur une case refusée par level.is_position_valid().
  
     PRE:
-        - L'objet Program doit être correctement initialisé.
-        - Une exécution est en cours : current_step est un entier compris
-          entre 0 et len(instructions) -1 inclus.
+        - L'objet Program est correctement initialisé.
+        - Une exécution est en cours : current_step est l'indice de
+          l'instruction en cours, compris entre 0 et len(instructions) - 1.
         - level est un objet Level correctement initialisé.
-        - position est un objet Position correspondant à la case que le
-          robot a tenté d'atteindre, et level.is_position_valid(position)
+        - position est un tuple (ligne, colonne) correspondant à la case
+          que le robot a tenté d'atteindre,, et level.is_position_valid(position)
           vaut False.
- 
+
     POST:
-        - failed_step prend la valeur de current_step (EF-04.4).
+        - failed_step prend la valeur current_step + 1 : l'étape est
+          numérotée à partir de 1 pour l'élève (EF-04.4).
         - error_message contient le message de l'erreur (EF-04.3) :
             - position hors grille ->
               "Le robot a essayé de sortir de la grille à l'étape {failed_step}."
             - position sur un mur ->
               "Le robot s'est cogné dans un mur à l'étape {failed_step}."
         - Retourne error_message.
-        - La liste instructions n'est pas modifiée : l'élève peut corriger
-          son programme et le relancer (EF-04.5, EF-04.6).
-        - La position du robot n'est pas modifiée.
+        - La liste instructions et la position du robot ne sont pas
+          modifiées : l'élève peut corriger son programme et le relancer
+          (EF-04.5, EF-04.6).
         - Le message est neutre et ne contient aucun terme culpabilisant
           comme « Perdu » ou « Game over » (ENF-03, ENF-09).
-        - Lève une ValueError si position est valide (aucune erreur à
-          signaler), une TypeError si position n'est pas un objet Position
-          ou level n'est pas un objet Level.
+        - Lève une TypeError si position n'est pas un tuple de deux
+          éléments ou si level n'est pas un objet Level, une ValueError si position est
+          valide (aucune erreur à signaler).
     """
 ```
  
