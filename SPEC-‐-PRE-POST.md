@@ -266,20 +266,21 @@ def is_position_valid(self, position: Position) -> bool:
  
 | N° | `position` (Input) | Output (Résultat attendu) |
 |---:|---|---|
-| 1 | `Position(3, 0)` | `True` (case vide) |
-| 2 | `Position(1, 3)` | `True` (une gemme n'est pas un obstacle) |
-| 3 | `Position(0, 4)` | `True` (case d'arrivée) |
-| 4 | `Position(4, 0)` | `True` (case de départ du robot) |
-| 5 | `Position(2, 2)` | `False` (mur) |
-| 6 | `Position(-1, 0)` | `False` (hors grille, en haut) |
-| 7 | `Position(0, -1)` | `False` (hors grille, à gauche) |
-| 8 | `Position(5, 0)` | `False` (hors grille, en bas) |
-| 9 | `Position(0, 5)` | `False` (hors grille, à droite) |
-| 10 | `Position(12, 30)` | `False` (hors grille) |
-| 11 | `Position("1", 2)` | `TypeError` : mauvais type |
-| 12 | `Position(2.0, 1)` | `TypeError` : nombre décimal |
-| 13 | `(2, 1)` (tuple au lieu de `Position`) | `TypeError` : mauvais type |
+| 1 | `(3, 0)` | `True` (case vide) |
+| 2 | `(1, 3)` | `True` (une gemme n'est pas un obstacle) |
+| 3 | `(0, 4)` | `True` (case d'arrivée) |
+| 4 | `(4, 0)` | `True` (case de départ du robot) |
+| 5 | `(2, 2)` | `False` (mur) |
+| 6 | `(-1, 0)` | `False` (hors grille, en haut) |
+| 7 | `(0, -1)` | `False` (hors grille, à gauche) |
+| 8 | `(5, 0)` | `False` (hors grille, en bas) |
+| 9 | `(0, 5)` | `False` (hors grille, à droite) |
+| 10 | `(12, 30)` | `False` (hors grille) |
+| 11 | `("1", 2)` | `TypeError` : mauvais type |
+| 12 | `(2.0, 1)` | `TypeError` : nombre décimal |
+| 13 | `[2, 1]` (liste au lieu de tuple) | `TypeError` : mauvais type |
 | 14 | `None` | `TypeError` : valeur invalide |
+| 15 | `(1, 2, 3)` | `TypeError` : le tuple n'a pas 2 éléments |
  
 **Remarque :** les tests n°6 et n°7 sont importants, car en Python `grid[-1]` renvoie la dernière ligne au lieu de lever une erreur. Les limites doivent donc être vérifiées **avant** d'accéder à la cellule.
  
