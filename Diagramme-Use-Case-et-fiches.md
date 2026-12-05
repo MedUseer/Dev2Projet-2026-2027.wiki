@@ -67,6 +67,7 @@ Le joueur souhaite démarrer un niveau et visualiser les éléments graphiques e
 | Version | Auteur | Date | Modification | Usage IA |
 | ------ | ------ | ------ | ------ | ------ |
 | v0.1 | Maxime |28/10/2026 | Version initiale F-02 | Aide à la redaction: Reformulation des phrases par Gemini 3 |
+| v0.2 | Maxime |05/12/2026| Modification suivant le feedback | Aide à la redaction: Reformulation des phrases par Gemini 3 |
 
 ### Résumé
 
@@ -88,22 +89,26 @@ Le joueur assemble, organise et modifie une suite d’instructions destinée à 
 
 ### Scénario nominal
 
-1. Le joueur sélectionne un bloc d’instruction parmi ceux autorisés pour le niveau.
-2. Le joueur ajoute le bloc à son programme.
-3. Le système conserve l’ordre séquentiel défini par le joueur (RM-03, EF-02.4).
-4. Le joueur peut déplacer ou supprimer un bloc et configurer un bloc « Répéter » en indiquant un nombre fixe de répétitions et les instructions à répéter.
+1. Le système affiche les blocs d'instructions disponible pour le niveau (RM-04, EF-01.5).
+2. Le joueur sélectionne et fait glisser un bloc d’instruction parmi ceux autorisés pour le niveau (RM-04, EF-01.5).
+3. Le joueur ajoute le bloc ou il le souhaite à son programme. (EF-02.1).
+4. Le système conserve l’ordre séquentiel défini par le joueur (RM-03, EF-02.4).
 5. Le système actualise l’affichage du programme et le compteur d’instructions.
+6. Le joueur lance l'exécution (F-03): le système lit les blocs de la zone "programme" dans l'ordre choisit par le joueur. 
 
 ### Scénarios alternatifs
 
-* **1.a. Instruction non autorisée** : le système bloque l’ajout d’un bloc qui n’est pas disponible pour le niveau (CA-02.4).
-* **1.b. Le nombre maximal d’instructions du niveau est atteint** : le système doit empêcher le joueur de pouvoir ajouter autant d’instructions qu’il le souhaite.
+* **2.a. Le nombre maximal d’instructions du niveau est atteint** : le système doit empêcher le joueur de pouvoir ajouter autant d’instructions qu’il le souhaite.
+* **3.a. Bloc relâché en dehors d'une zone de dépôt : à l'étape 3, le joueur relâche le bloc ailleurs que sur la zone « programme » ou sur l'intérieur d'un bloc « Répéter ». Le système supprime la copie du bloc et n'ajoute rien : le programme reste inchangé. Retour à l'étape 2.
+* **5.a. Supprimer un bloc : à l'étape 5, le joueur fait un clic droit sur un bloc du programme. Le système supprime ce bloc, avec tout son contenu s'il s'agit d'un bloc « Répéter » ou « Si ». Les autres blocs conservent leur ordre (EF-02.3, CA-02.2). Reprise à l'étape 5.
+* **6.a. Programme vide : à l'étape 6, la zone « programme » ne contient aucun bloc. Program.set_instructions() renvoie False et aucune instruction n'est exécutée (CA-03.4). Retour à l'étape 2.
+* **6.b. Bloc « Répéter » vide : à l'étape 6, un bloc « Répéter » ne contient aucune instruction. Il est transmis sous la forme [nombre_de_répétitions], puis refusé à l'exécution avec le message « Invalid block » (F-03, F-04). Retour à l'étape 2 pour compléter le bloc.
 
 ### Traçabilité
 
-* **Exigences couvertes** : EF-02.1 à EF-02.5.
+* **Exigences couvertes** : EF-02.1, EF-02.3, EF-02.4
 * **Règles métier appliquées** : RM-03 et RM-04.
-* **Données impliquées** : D-01.6 (lecture).
+* **Données impliquées** : D-01.6 (lecture), D-03 Programmes (écriture).
 
 
 
