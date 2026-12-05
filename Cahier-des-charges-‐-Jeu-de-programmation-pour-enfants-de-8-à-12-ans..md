@@ -87,7 +87,7 @@
 * **RM-04** : Les instructions disponibles sont limitées (avancer, tourner à gauche et à droite, ramasser une gemme, répéter un groupe d’instruction un nombre fixe de fois) <br>
 * **RM-05** : Chaque case de la grille est exclusive : elle ne peut contenir qu'un seul élément à la fois parmi le vide (sol), un mur, une gemme, la case de départ ou la case d'arrivée. <br>
 * **RM-06** : Les murs constituent des obstacles infranchissables, toute tentative du robot de traverser un mur entraîne un échec de l'essai. <br>
-* **RM-07** : Les gemmes sont des objets optionnels ou obligatoires placés sur la grille que le robot doit collecter via l'instruction dédiée. <br>
+* **RM-07** : Les gemmes sont des objets optionnels placés sur la grille que le robot doit collecter via l'instruction dédiée. <br>
 * **RM-08** : La case d'arrivée matérialise l'objectif final que le robot doit atteindre pour valider et terminer le niveau. <br>
 
 ### 2.5 Données :
@@ -265,7 +265,7 @@ Cette fonctionnalité permet à l'élève de lancer son programme afin d'observe
 
 ---
 
-### F-04 — Gestion des essais et des retours au joueur
+### F-04 — Gestion des essais et attribution des étoiles
 
 | | |
 |---|---|
@@ -275,7 +275,7 @@ Cette fonctionnalité permet à l'élève de lancer son programme afin d'observe
 
 **Description**
 
-Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors des erreurs de l'élève. Si une collision est détectée ou que le robot sort de la grille (RM-01), le jeu interrompt l'exécution du programme sans sanction culpabilisante et fournit un message expliquant l'erreur, afin que l'élève se corrige lui-même.
+Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors des erreurs de l'élève. Si une collision est détectée ou que le robot sort de la grille (RM-01), le jeu interrompt l'exécution du programme sans sanction culpabilisante et fournit un message expliquant l'erreur, afin que l'élève se corrige lui-même. Un suivi de réussite, en système d'étoiles. L'élève se verra attribuer des étoiles allant de 1 à 3 suivant le nombre d'instructions qu'il a.
 
 **Exigences**
 
@@ -287,7 +287,7 @@ Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors 
 | **EF-04.4** | Le jeu doit indiquer l'étape à laquelle l'exécution a été interrompue lorsqu'une collision ou une sortie de grille se produit. |
 | **EF-04.5** | Le jeu doit permettre à l'élève de modifier son programme après un essai non réussi. |
 | **EF-04.6** | Le jeu doit permettre à l'élève de relancer l'exécution après avoir modifié son programme (RM-03). |
-
+| **EF-04.7** | Attribution des étoiles suivant (RM-02). |
 **Critères d'acceptation**
 
 - **CA-04.1 :** Si le robot est situé devant un mur (D-01.4) et que l'élève exécute une instruction « Avancer » (RM-04) entraînant une collision, l'exécution s'arrête et un message indique par exemple : « Le robot s'est cogné dans un mur à l'étape 4 », permettant à l'élève de modifier ses blocs d'instructions et de corriger l'essai.
@@ -385,6 +385,6 @@ Chaque fonctionnalité à un responsable :
 | F-01 Affichage du niveau | Mehdi |
 | F-02 Composer son programme | Robin |
 | F-03 Exécuter son programme | Hongkun|
-| F-04 Gestion des essais et recommencer | Maxime |
+| F-04 Gestion des essais | Maxime |
 | F-05 Création d'un niveau | Mehdi |
 | F-06 Validation et faisabilité du niveau créer | Mehdi - Robin - HongKun - Maxime |
