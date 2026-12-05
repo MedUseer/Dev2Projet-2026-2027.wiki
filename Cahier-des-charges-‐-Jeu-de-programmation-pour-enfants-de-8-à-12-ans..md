@@ -14,6 +14,8 @@
 | v0.2 | 29/10/2026 | Ajustement de la mise en forme, corrections et ajouts de précisions | Relecture par Gemini 3.1 Pro |
 | v0.3 | 9/11/2026 | Ajustement en fonction du feedback | Relecture par Gemini 3.1 Pro |
 | v0.4 | 5/12/2026 | Modification du cahier suivant le feedback et le développement du projet | Relecture par Claude (Athropic) Opus 5.5 |
+| v0.5 | 5/12/2026 | Modification du cahier en ajoutant ce qu'il faut pour le bloc conditionnel | Relecture par Claude (Athropic) Opus 5.5 |
+
 
 **Date de validation par le client :** En attente de la validation de la version 1.0 par le responsable du club
 
@@ -85,7 +87,7 @@
     * jusqu’à 2 instructions de plus : 2 étoiles
     * au delà : 1 étoile <br>
 * **RM-03** : Le robot exécute de manière séquentielle les instructions fournies. <br>
-* **RM-04** : Les instructions disponibles sont limitées (avancer, tourner à gauche et à droite, ramasser une gemme, répéter un groupe d’instruction un nombre fixe de fois) <br>
+* **RM-04** : Les instructions disponibles sont limitées (avancer, tourner à gauche et à droite, ramasser une gemme, répéter un groupe d’instruction un nombre fixe de fois, exécuter un groupe d'instructions selon qu'une gemme ou un mur se trouve devant le robot « Si … devant / Sinon » ) <br>
 * **RM-05** : Chaque case de la grille est exclusive : elle ne peut contenir qu'un seul élément à la fois parmi le vide (sol), un mur, une gemme, la case de départ ou la case d'arrivée. <br>
 * **RM-06** : Les murs constituent des obstacles infranchissables, toute tentative du robot de traverser un mur entraîne un échec de l'essai. <br>
 * **RM-07** : Les gemmes sont des objets optionnels placés sur la grille que le robot doit collecter via l'instruction dédiée. <br>
@@ -111,7 +113,7 @@
     * _Opérations_ : Saisie/sélection du profil au démarrage, mise à jour de la progression après la réussite d'un niveau, suppression ou réinitialisation par la formatrice.
 
 * **D-03 Programmes** :
-* _Contenu_ : Suite ordonnée de blocs d'instructions assemblés par l'élève (incluant les blocs simples et les blocs de répétition avec leur nombre de tours).
+* _Contenu_ : Suite ordonnée de blocs d'instructions assemblés par l'élève (incluant les blocs simples et les blocs de répétition avec leur nombre de tours et les blocs conditionnels avec leur condition).
 * _Volume_ : Un programme actif par joueur et par niveau en cours.
 * _Origine_ : Généré par les actions de l'élève dans l'interface de construction.
 
@@ -219,6 +221,7 @@ Cette fonctionnalité permet à l'élève d'assembler, organiser et modifier sa 
 | **EF-02.3** | Le jeu doit permettre à l'élève de supprimer un bloc d'instruction de son programme. |
 | **EF-02.4** | Le jeu doit conserver l'ordre séquentiel des blocs d'instructions défini par l'élève (RM-03). |
 | **EF-02.5** | Le jeu doit permettre à l'élève de définir le nombre de répétitions si c'est un bloc d'instruction de type « Répéter » (RM-04) et de pouvoir insérer des instructions dans ce bloc. |
+| **EF-02.6** | Le jeu doit permettre à l'élève d'ajouter un bloc « Si … devant / Sinon », de choisir sa condition (gemme ou mur) et d'insérer des instructions dans ses parties « Si » et « Sinon » (RM-04). |
 
 **Critères d'acceptation**
 
@@ -254,6 +257,7 @@ Cette fonctionnalité permet à l'élève de lancer son programme afin d'observe
 | **EF-03.5** | Le jeu doit modifier l'orientation du robot vers la droite lors de l'exécution d'une instruction « Tourner à droite » (RM-03, RM-04). |
 | **EF-03.6** | Le jeu doit montrer visuellement le bloc en cours d'exécution. |
 | **EF-03.7** | Le jeu doit permettre d'interrompre l'exécution en cours à tout moment pour permettre à l'élève de modifier son programme. |
+| **EF-03.8** | Le jeu doit exécuter les instructions de la partie « Si » lorsque la condition est vraie devant le robot (gemme ou mur), et celles de la partie « Sinon » dans le cas contraire (RM-03, RM-04). |
 
 **Critères d'acceptation**
 
@@ -261,6 +265,7 @@ Cette fonctionnalité permet à l'élève de lancer son programme afin d'observe
 - **CA-03.2 :** Pour un robot orienté vers le haut, lorsque l'élève exécute l'instruction « Tourner à droite » (RM-04), le robot reste sur la même case et s'oriente vers la droite.
 - **CA-03.3 :** Pour un programme contenant trois instructions, lorsque l'élève utilise le bouton « Pas suivant » (RM-03) trois fois, une seule instruction est exécutée à chaque pression et les trois instructions sont complétées après la troisième pression.
 - **CA-03.4 :** Si un programme ne contient aucune instruction (programme vide), lorsque l'élève tente de lancer son exécution (RM-03), aucun déplacement du robot n'est effectué.
+- **CA-03.5 :** Si un mur se trouve devant le robot et que le programme contient « Si mur devant : Tourner à droite / Sinon : Avancer », le robot tourne à droite sans avancer.
 
 **Données impliquées** : D-01.1, D-01.2 (dimensions et position de départ du robot)
 
@@ -318,7 +323,7 @@ Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors 
 
 ### Jeu d'instructions & Règles d'exécution
 
-- Le jeu d'instructions disponible est strictement limité aux blocs autorisés pour le niveau joué (D-01.6 / D-06), parmi : avancer, tourner à gauche, tourner à droite, ramasser une gemme et répéter un groupe d'instructions un nombre fixe de fois (RM-04).
+- Le jeu d'instructions disponible est strictement limité aux blocs autorisés pour le niveau joué (D-01.6 / D-06), parmi : avancer, tourner à gauche, tourner à droite, ramasser une gemme et répéter un groupe d'instructions un nombre fixe de fois, exécuter un groupe d'instructions selon qu'une gemme ou un mur se trouve devant le robot « Si … devant / Sinon » (RM-04).
 
 - Les répétitions s'effectuent sur un nombre de tours fixe (ex. 3 ou 5 fois) (RM-04), sans condition d'arrêt (type « tant que ») ni possibilité d'imbriquer une boucle dans une autre.
 
