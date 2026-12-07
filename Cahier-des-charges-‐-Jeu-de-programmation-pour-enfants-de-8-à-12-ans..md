@@ -294,6 +294,7 @@ Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors 
 | **EF-04.5** | Le jeu doit permettre à l'élève de modifier son programme après un essai non réussi. |
 | **EF-04.6** | Le jeu doit permettre à l'élève de relancer l'exécution après avoir modifié son programme (RM-03). |
 | **EF-04.7** | Attribution des étoiles suivant (RM-02). |
+
 **Critères d'acceptation**
 
 - **CA-04.1 :** Si le robot est situé devant un mur (D-01.4) et que l'élève exécute une instruction « Avancer » (RM-04) entraînant une collision, l'exécution s'arrête et un message indique par exemple : « Le robot s'est cogné dans un mur à l'étape 4 », permettant à l'élève de modifier ses blocs d'instructions et de corriger l'essai.
