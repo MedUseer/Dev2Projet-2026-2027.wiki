@@ -67,7 +67,7 @@ Le joueur souhaite démarrer un niveau et visualiser les éléments graphiques e
 | Version | Auteur | Date | Modification | Usage IA |
 | ------ | ------ | ------ | ------ | ------ |
 | v0.1 | Maxime |28/10/2026 | Version initiale F-02 | Aide à la redaction: Reformulation des phrases par Gemini 3 |
-| v0.2 | Maxime |05/12/2026| Modification suivant le feedback | Aide à la redaction: Reformulation des phrases par Gemini 3 |
+| v0.2 | Maxime |05/12/2026| Modification suivant le feedback | Aide à la redaction: Reformulation des phrases par Claude (Antrhopic) Opus 5.5 |
 
 ### Résumé
 
