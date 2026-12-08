@@ -1,6 +1,6 @@
 # Cahier des charges - Jeux de programmation pour enfant entre 8 et 12 ans
 
-> **Note sur l'utilisation de l'IA :** L'IA a été utilisé uniquement pour la formulation et la correction des phrases. ( modèle utilisé : Gemini 3 )
+> **Note sur l'utilisation de l'IA :** L'IA a été utilisé uniquement pour la formulation et la correction des phrases. ( modèle utilisé : Gemini 3 et Claude (Anthropic) Opus 5.5 )
 
 ##  Informations générales
 
