@@ -1,255 +1,374 @@
-# Attention ce diagramme de classe peut-être changer tout au long du projet !!!
+# Diagramme de classes
 
-> **Note sur l'utilisation de l'IA :** l'IA a été utilisé uniquement pour la formulation et la correction des phrases.
+> **Diagramme adapté avec l'IA.** Ce diagramme a été adapté au format mermaid par l'IA Claude (Anthropic), modèle Opus 5.5, le 15 décembre 2026.
 
 ```mermaid
+%%{init: {'themeVariables': {'noteBkgColor': '#ffffff', 'noteBorderColor': '#888888', 'noteTextColor': '#333333'}}}%%
 classDiagram
- 
+    direction TB
+
+    %% ===== Model =====
     class Level {
-        - title : str
-        - grid : Grid
-        - start_position : Position
-        - arrival_position : Position
-        - allowed_instructions : dico[instructions_type]
-        - instructions_count : int
-        - max_instructions : int
-        - reference_solution_instructions : int
-        - gems_count : int
-        - walls_count : int
-        + is_position_valid(position : Position)  bool
+        -__title: str
+        -__allowed_instructions: list
+        -__max_instructions: int
+        -__reference_solution_instructions_count: int
+        +start_position: tuple[int, int]
+        +arrival_position: tuple[int, int]
+        +__init__(title: str = "", grid: list[list] = [[]], allowed_instructions: list = [], max_instructions: int = 1, reference_solution_instructions_count: int = 1) None
+        +title() str
+        +title(value) None
+        +grid() list[list]
+        +grid(value: list[list]) None
+        +allowed_instructions() list
+        +allowed_instructions(value: list) None
+        +max_instructions() int
+        +max_instructions(value: int) None
+        +reference_solution_instructions_count() int
+        +reference_solution_instructions_count(value: int) None
+        +__repr__() str
     }
- 
     class Grid {
-        - width : int
-        - height : int
-        + get_init_grid()  list
-        + set_element_position()  str
+        -__height: int
+        -__width: int
+        +__init__(height: int = 5, width: int = 5) None
+        +height() int
+        +width() int
+        +grid() list
+        +init_grid() None
+        +set_element_grid(row: int, col: int, type_cell: str) None
+        +get_count_cell_available(cell_type: str) int
     }
- 
     class Cell {
-        - position : Position
-        - type : dico[dico_type_cells]
-        + get_type()  dico_type_cells
+        -__type_cell: str
+        +__init__(type_cell: str = "empty") None
+        +type_cell() str
+        +type_cell(new_type_of_cell: str) None
     }
- 
-    class GameInterface {
-        - level_name : Level
-        + display_grid()  void
-        + display_level()  void
-        + get_grid()  void
-    }
- 
-    class LevelResult {
-        - title : str
-        - completed : bool
-        - instructions_count : int
-        - stars_count : int
-        + calculate_stars(reference_solution_instructions : Level) bool
-    }
- 
-    class Player {
-        - pseudonyme : str
-        - results : list
-        + record_result(result : LevelResult)  bool
-        + get_result_for_level(level : Level)  LevelResult
-    }
- 
     class Program {
-        - instructions : list[Instruction]
-        - failed_step : int
-        - current_step : int
-        - error_message : str
-        + add_instruction(instruction_name : instructions_type, level_name : Level)  bool
-        + remove_instruction(instruction_number, level_name : Level)  bool
-        + move_instruction(from_instruction_name : str, to_instruction_name : str)  bool
-        + count_instruction()  int
-        + run_all()  bool
-        + run_step_by_step()  bool
-        + reached()  bool
+        -__instructions: list
+        -__failed_step: int | None
+        -__current_step: int
+        -__error_message: str
+        -__cell_under_robot: str
+        -__pending_actions: list
+        +count: int
+        +__init__(robot: Robot, level: Level)
+        +robot() Robot
+        +level() Level
+        +instructions() list
+        +instructions(new_instructions: list)
+        +failed_step()
+        +current_step() int
+        +current_step(step: int)
+        +error_message() str
+        +error_message(message: str)
+        +set_instructions(game_instructions: list)
+        +count_instructions(game_instructions: list) int
+        +check_condition(condition: str) bool
+        +do_action(action: str) bool
+        +run_step_by_step() bool
+        +run_all() bool
+        +reached() bool
+        +reset(new_Level: Level) None
     }
- 
-    class Instruction {
-        - type : dico[instructions_type]
-        - repeat_count : int
-        - children_instructions : list
-    }
- 
     class Robot {
-        - current_position : Position
-        - direction : dico[dico_direction]
-        + move_forward()  bool
-        + turn_left()   bool
-        + turn_right()   bool
-        + collect_gems(type_cells : dico_type_cells)
+        -__current_position: tuple[int, int]
+        -__direction: str
+        -__collected_gems: int
+        +__init__(current_position: tuple[int, int], direction: str = "up") None
+        +current_position() tuple[int, int]
+        +current_position(new_position: tuple[int, int]) None
+        +direction() str
+        +direction(new_direction: str) None
+        +collected_gems() int
+        +get_direction_symbol() str
+        +get_next_position() tuple[int, int]
+        +move_forward() bool
+        +turn_left() bool
+        +turn_right() bool
+        +collect_gems(type_cells: str) bool
+        +reset_gems() None
     }
- 
-    class instructions_type["dico{instructions_type}"] {
+    class Instruction {
+        -__allowed_instructions: list
+        +__init__() None
+        +allowed_instructions() list
+        +add_instructions(instruction: str)
+    }
+    class LevelResult {
+        -__title: str
+        -__completed: bool
+        -__instructions_count: int
+        -__stars_count: int
+        +__init__(title: str = "", completed: bool = False, instructions_count: int = 0, stars_count: int = 0) None
+        +title() str
+        +completed() bool
+        +completed(value: bool) None
+        +instructions_count() int
+        +instructions_count(value: int) None
+        +stars_count() int
+        +calculate_stars(level: Level) int
+        +is_better_than(other: LevelResult) bool
+        +to_dict() dict
+        +from_dict(data: dict)$ LevelResult
+    }
+    class result_storage {
+        <<module>>
+        +PLAYER_FILE: str
+        -_load_all() dict
+        +load_result(pseudo: str, title: str) LevelResult | None
+        +save_result(pseudo: str, result: LevelResult) None
+    }
+
+    %% ===== View =====
+    class GameInterface {
+        +window: Tk | Toplevel
+        +run_callback: Callable | None
+        +font_block: Font
+        +font_cell: Font
+        +type_cells: dict
+        +instructions_match: dict
+        +buttons_icons: dict
+        +frame_header: Frame
+        +frame_main: Frame
+        +frame_footer: Frame
+        +frame_instructions_allowed: Frame
+        +frame_instructions: Frame
+        +label_follow_mouse: Label | None
+        +__init__() None
+        +load_img(name: str) PhotoImage
+        +drag_start(event)
+        +drag_motion(event)
+        +drag_and_drop(event)
+        +get_drop_zone(x, y)
+        +create_instruction_emplacement(container) None
+        +create_instruction_simple(zone, selection: str, text: str) None
+        +create_repeat(zone, text: str) None
+        +create_if(zone) None
+        +create_header(title: str, mode: bool, record_level: str | None = None, max_instructions: int | None = None, count_instructions: int = 0) None
+        +create_grid_main(grid: Grid, mode: bool = True) None
+        +create_instructions_allowed_main(instructions_allowed: list[str]) None
+        +send(mode: str)
+        +create_start_program_footer() None
+        +get_instructions(zone=None) list
+        +show_level_complete(stars: int | None = None) None
+        +show_wall_hit(step: int | None = None) None
+        +show_out_of_bounds(step: int | None = None) None
+        +show_not_arrived() None
+        +show_too_many_instructions(maximum: int) None
+    }
+
+    %% ===== Presenter =====
+    class player_presenter {
+        <<module>>
+        +ROBOT_CELLS: tuple
+        +build_level(level_data: dict) tuple[Level, Grid]
+        +start_game(level_data: dict, pseudo: str) None
+    }
+    class level_presenter {
+        <<module>>
+        +initial_grid: list[list[str]] | None
+        +finished: bool
+        +reference_count: int | None
+        +record_level() None
+        +create_level(interface: GameInterface, level: Level) None
+        +restart_level() None
+        +send_and_run(mode: str) None
+    }
+
+    %% ===== Racine =====
+    class utils {
+        <<module>>
+        +create_thread(reference_function, param1, param2) None
+        +parsing(element: str, spliter: str) tuple
+        +format_name_mangling_to_export_data(ch: str) str
+        +construct_dico(name_mangling_format: dict) dict
+    }
+    class game {
+        <<module>>
+        +select_level() None
+    }
+
+    %% ===== Compositions =====
+    Grid "1" *--> "25..100 -__grid" Cell : contient
+
+    %% ===== Associations =====
+    Level "0..1" --> "0..* -__grid" Cell : utilise
+    Program "0..1" --> "1 -__robot" Robot : commande
+    Program "0..1" --> "1 -__level" Level : s'exécute sur
+    level_presenter "1" --> "0..1 current_level" Level : crée
+    level_presenter "1" --> "0..1 current_interface" GameInterface : met à jour
+    level_presenter "1" --> "0..1 grid" Grid : construit
+    level_presenter "1" --> "0..1 robot" Robot : place
+    level_presenter "1" --> "0..1 prog" Program : teste
+
+    %% ===== Dépendances =====
+    Program ..> Cell : modifie
+    Program ..> dico_instructions : traduit avec
+    Instruction ..> dico_instructions : vérifie
+    Robot ..> DIRECTION_SYMBOLS : consulte
+    Cell ..> TYPE_FOR_CELL : vérifie
+    LevelResult ..> Level : utilise
+    result_storage ..> LevelResult : crée / enregistre
+    GameInterface ..> Cell : affiche
+    GameInterface ..> level_presenter : appelle
+    player_presenter ..> GameInterface : crée
+    player_presenter ..> Level : crée
+    player_presenter ..> Grid : crée
+    player_presenter ..> Robot : crée
+    player_presenter ..> Program : crée
+    player_presenter ..> LevelResult : crée
+    player_presenter ..> result_storage : utilise
+    level_presenter ..> player_presenter : utilise
+    level_presenter ..> utils : utilise
+    level_presenter ..> Instruction : crée
+    game ..> player_presenter : lance
+
+    %% ===== Exceptions levées =====
+    Level ..> NegativeValueError : lève
+    Grid ..> NegativeValueError : lève
+    Grid ..> HeightGridDimensionsError : lève
+    Grid ..> WidthGridDimensionsError : lève
+    Grid ..> RowPositionError : lève
+    Grid ..> ColPositionError : lève
+    Grid ..> NotAllowedPosition : lève
+    Cell ..> NotAllowedDomainError : lève
+    Instruction ..> NotAllowedDomainError : lève
+    level_presenter ..> NotAvailableCell : lève
+
+    %% ===== Héritage =====
+    class Exception
+    Exception <|-- NotAllowedDomainError
+    Exception <|-- NotAllowedPosition
+    Exception <|-- NotAvailableCell
+    Exception <|-- NegativeValueError
+    Exception <|-- HeightGridDimensionsError
+    Exception <|-- WidthGridDimensionsError
+    Exception <|-- RowGridDimensionsError
+    Exception <|-- ColGridDimensionsError
+    Exception <|-- RowPositionError
+    Exception <|-- ColPositionError
+
+    %% ===== Énumérations =====
+    class dico_instructions {
         <<enumeration>>
-        - forward : soon ...
-        - turn_right : ➡️
-        - turn_left : ⬅️
-        - collect : 🖐🏼
-        - repeat : 🔄
+        a: forward
+        d: turn_right
+        g: turn_left
+        c: collect
+        r: repeat
+        s: condition
     }
- 
-    class dico_direction["dico{dico_direction}"] {
+    class DIRECTION_SYMBOLS {
         <<enumeration>>
-        - up : ⬆
-        - down : ⬇
-        - right : ➡
-        - left : ⬅
+        up: ⬆︎
+        down: ⬇︎
+        right: ➡︎
+        left: ⬅︎
     }
- 
-    class dico_type_cells["dico{dico_type_cells}"] {
+    class TYPE_FOR_CELL {
         <<enumeration>>
-        - wall : 🪨
-        - gem : ▪
-        - robot : 🤖
-        - arrival : 📍
-        - empty : _
+        empty
+        gem
+        wall
+        arrival
+        up
+        down
+        right
+        left
     }
- 
-    %% Composition (losange plein)
-    Instruction "0..1" *-- "1..*" Instruction : sous instruction dans un repeat
- 
-    %% Agrégation (losange vide)
-    Player "0..1" o-- "0..*" LevelResult : sauvegarde
- 
-    %% Associations (trait plein)
-    Level "1" --> "1" Grid : possède
-    Level "1" --> "1" Position : départ / arrivée
-    Cell "1" --> "1" Position : possède
-    Robot "1" --> "1" Position : position actuelle
-    GameInterface "1" --> "1" Level : affichage du niveau
-    Level "1" -- "1" Program
-    Program "1" -- "1" Robot : commande le robot
-    Program "0..*" --> "1..*" Instruction : contient dans l'ordre
- 
-    %% Dépendances (pointillés, sans multiplicité)
-    Grid ..> Cell : contient
-    LevelResult ..> Level : attribuer
+
+    style Level fill:#dbe7ff,stroke:#2f5bb7,stroke-width:2px
+    style Grid fill:#dbe7ff,stroke:#2f5bb7,stroke-width:2px
+    style Cell fill:#dbe7ff,stroke:#2f5bb7,stroke-width:2px
+    style Program fill:#dbe7ff,stroke:#2f5bb7,stroke-width:2px
+    style Robot fill:#dbe7ff,stroke:#2f5bb7,stroke-width:2px
 ```
 
+## Légende des éléments non UML :
+- Fond bleu : classes centrales du modèle.
+- `<<module>>` : fichier Python qui contient des fonctions et des variables globales, sans classe.
+- `<<enumeration>>` : ensemble fermé de valeurs. Dans le code, ce sont des dictionnaires ou des listes constantes : `dico_instructions` (`model/Instruction.py`), `Robot.DIRECTION_SYMBOLS` et `TYPE_FOR_CELL` (`model/Cell.py`).
+- `-` : attribut privé (`self.__attribut`), `+` : public.
+- Méthode sans paramètre (`title()`, `grid()`…) : propriété en lecture (`@property`). La même méthode avec un paramètre (`title(value)`) : son setter.
+- Méthode suivie de `$` : méthode statique (`@staticmethod`).
+- Types notés en Python : `str`, `int`, `bool`, `list[X]`, `tuple[X, Y]`, `X | None`, `Callable`.
+- Rôle d'une association : le nom à côté de la multiplicité est l'attribut de la classe source (`-__robot` = attribut privé `self.__robot`). Il n'est donc pas répété dans la classe.
+- Dépendances (pointillés) : sans multiplicité ni rôle, car aucun attribut n'est conservé.
+- `Exception` : classe de base des exceptions de Python.
 
-## Conventions
- 
-- Noms de classes(**PascalCase**), Noms des attributs et méthodes en anglais (**snake_case**) -> textes des relations et justifications en français.
-- Visibilité : `-` privé (tous les attributs), `+` public (toutes les méthodes).
-- Types notés à la façon de Python : `str`, `int`, `bool`, `list` etc...
-- `<<enumeration>>` : ensemble de valeurs. 
+## Explications et justification des choix de modélisation
 
-## Vue d'ensemble
- 
-Le diagramme s'organise autour de deux ensembles. Le premier décrit le **niveau** : un `Level` possède une `Grid`, qui contient des `Cell`, chacune repérée par une `Position`  le niveau définit aussi la position de départ et la position d'arrivée du robot. Le second décrit la construction du programme : l'enfant construit un `Program`, composé d'`Instruction`, qui commande le `Robot` sur le niveau , le `Joueur` sauvegarde un `LevelResult` pour chaque niveau joué. `GameInterface` affiche le niveau (en console pour le MVP).
+### Vue d'ensemble
 
+Le code suit une architecture **MVP** (Model – View – Presenter). Le **modèle** s'organise autour du **niveau** : un `Level` contient une grille de `Cell`, construite par `Grid`. Le **programme** de l'enfant (`Program`) s'exécute sur ce niveau et commande le **robot** (`Robot`). Une fois le niveau réussi, un `LevelResult` calcule les étoiles (RM-02) et le module `result_storage` le sauvegarde pour le joueur.
 
-## Description des classes
- 
-| Classe | Rôle | Attributs principaux | Méthodes principales |
-|---|---|---|---|
-| `Level` | Regroupe les informations propres à un niveau : son titre,sa grille,le départ,l'arrivée, les instructions autorisée, le nombre de gemmes et de murs etc... | `title`, `grid`, `start_position`, `arrival_position`, `allowed_instructions`, `instructions_count`, `max_instructions`, `reference_solution_instructions`, `gems_count`, `walls_count` | `is_position_valid(position)` : indique si une position est utilisable (dans la grille et sans mur) |
-| `Position` | Représente une coordonnées avec une ligne et une colonne | `row`, `column` | `get_row()`, `get_column()` |
-| `Grid` | Gère les dimensions du plateau de jeu et permet de retrouver les cases. | `width`, `height` | `get_init_grid()` : construit la grille initiale ; `set_element_position()` : place un élément (mur, gemme, robot, arrivée) |
-| `Cell` | Représente une case et son type(contenu) : gemmes,murs,arrivée,départ ou vide | `position`, `type` | `get_type()` |
- 
-**Descripton :** `Level` regroupe tout ce qu'il faut pour jouer.Les instructions autorisées (`allowed_instructions`), le nombre maximal d'instructions (`max_instructions`) et le nombre d'instructions de la solution de référence de la prof (`reference_solution_instructions`). Les compteurs `gems_count` et `walls_count` donnent directement le nombre de gemmes à ramasser et de murs présents et cela permet par la suite de permettre à celui ou celle qui créer le jeu de placer ex. 4 gemmes ou 3 murs.
- 
-### Le programme de l'enfant
- 
-| Classe | Rôle | Attributs principaux | Méthodes principales |
-|---|---|---|---|
-| `Program` | Stocke les instructions du programme dans leur ordre d'éxécution et contrôle le nombre d'instruction | `instructions` (liste d'objets `Instruction`), `current_step`, `failed_step`, `error_message` | `add_instruction()`, `remove_instruction()`, `move_instruction()`, `count_instruction()`, `run_all()`, `run_step_by_step()`, `reached()` |
-| `Instruction` | Une instruction du programme. Elle peut en contenir d'autres si il s'agit d'un `repeat`. | `type`, `repeat_count`, `children_instructions` | **NON** |
+La **vue** (`GameInterface`) affiche la grille et les blocs d'instructions. Elle ne connaît pas le modèle : elle reçoit seulement les cases à afficher. Les **presenters** font le lien : `player_presenter` pour le mode joueur, `level_presenter` pour le mode création de niveau.
 
-**Descripton :** `Program` gère à la fois la **construction** du programme (ajout, suppression, déplacement, comptage) et son **exécution**, soit en une fois (`run_all`), soit pas à pas (`run_step_by_step`). Les attributs `current_step`, `failed_step` et `error_message` permettent d'indiquer à l'enfant où l'exécution s'est arrêtée et pourquoi. La méthode `reached()` indique si le robot a atteint l'arrivée.
- 
-### Le robot
- 
-| Classe | Rôle | Attributs principaux | Méthodes principales |
-|---|---|---|---|
-| `Robot` | Représente le robot pendant l'exécution, avec sa positon.| `current_position`, `direction` | `move_forward()`, `turn_left()`, `turn_right()`, `collect_gems(type_cells)` |
- 
-**Descripton :** Le robot ne connaît pas le programme : il se contente d'exécuter les actions qu'on lui demande. C'est `Program` qui le commande.
- 
-### La progression du joueur
- 
-| Classe | Rôle | Attributs principaux | Méthodes principales |
-|---|---|---|---|
-| `LevelResult` | Le résultat obtenu sur un niveau. | `title`, `completed`, `instructions_count`, `stars_count` | `calculate_stars()` : attribue les étoiles en comparant le programme à la solution de référence du niveau |
-| `Player` | Permet d'identifié l'enfant par son pseudonyme et de suavegarder ses résultats pour un niveau donnée. | `pseudonyme`, `results` | `record_result(result)`, `get_result_for_level(level)` |
- 
-### L'affichage
- 
-| Classe | Rôle | Attributs principaux | Méthodes principales |
-|---|---|---|---|
-| `GameInterface` | L'interface du MVP : l'affichage console. | `level_name` | `display_grid()`, `display_level()`, `get_grid()` |
- 
-Isoler l'affichage dans `GameInterface` garde le domaine indépendant de l'écran : si on remplace plus tard la console par une interface graphique, seule cette classe changera.
+Toutes les associations sont navigables dans un seul sens. Le programme connaît le robot et le niveau, mais le robot ne connaît ni le programme ni la grille : c'est `Program` qui vérifie les murs et les bords avant de le faire avancer.
 
----
+### Les compositions
 
+Une composition est retenue lorsque la partie n'a pas d'existence propre en dehors du tout : elle lui appartient de façon exclusive et disparaît avec lui.
 
-## Les dépendances
-  
+| Relation | Multiplicités | Justification |
+|---|---|---|
+| `Grid` contient `Cell` (rôle `__grid`) | 1 / 25..100 | Les cases sont créées par `Grid.init_grid()`, qui remplit la grille de cases vides. Une grille fait de 5×5 à 10×10 cases (le constructeur lève `HeightGridDimensionsError` ou `WidthGridDimensionsError` sinon), d'où 25..100. |
+
+### Les associations simples
+
+| Relation | Multiplicités | Justification |
+|---|---|---|
+| `Level` utilise `Cell` (rôle `__grid`) | 0..1 / 0..* | Le niveau garde la grille de cases pour le jeu. Il ne crée pas les cases : il les reçoit de `Grid` par le setter `grid`. La grille par défaut du constructeur est vide (`[[]]`), d'où 0..*. |
+| `Program` commande `Robot` (rôle `__robot`) | 0..1 / 1 | Le robot est un paramètre obligatoire du constructeur de `Program`. Le programme appelle ses méthodes (`move_forward()`, `turn_left()`, `turn_right()`, `collect_gems()`). Le robot existe indépendamment du programme : il n'y a pas de relation tout-partie. |
+| `Program` s'exécute sur `Level` (rôle `__level`) | 0..1 / 1 | Le niveau est un paramètre obligatoire du constructeur. Le programme lit et modifie sa grille pendant l'exécution. `reset(new_Level)` remplace le niveau quand on recommence une partie. |
+| `level_presenter` crée `Level`, met à jour `GameInterface`, construit `Grid`, place `Robot` et teste `Program` (rôles `current_level`, `current_interface`, `grid`, `robot`, `prog`) | 1 / 0..1 | En mode création, ces objets sont gardés dans des variables globales du module, utilisées ensuite par `send_and_run()`, `restart_level()` et `record_level()`. Elles valent 0..1 car elles n'existent qu'après l'appel de `create_level()`. |
+
+### Les dépendances
+
+Une dépendance (flèche en pointillés) indique qu'une classe utilise une autre de façon temporaire (paramètre, variable locale, objet créé puis transmis), sans la conserver comme attribut. Elle ne porte donc ni multiplicité ni rôle.
+
 | Dépendance | Justification |
 |---|---|
-| `LevelResult` utilise `Level` (« attribuer ») | Pour attribuer les étoiles, `calculate_stars()` reçoit le niveau en paramètre et compare le nombre d'instructions utilisées à `reference_solution_instructions`. Le résultat n'a pas besoin de garder le niveau : il ne conserve que le titre et son score. |
-| `Grid` utilise `Cell` (« contient ») | `get_init_grid()` fabrique les cases du plateau et les renvoie sous forme de liste ; `Grid` ne les conserve pas comme attribut. Une grille compte entre 25 cases minimum et 100 cases maximum, soit de 5×5 à 10×10 |
-| `Robot` utilise `dico_type_cells` | `collect_gems()` reçoit en paramètre le type de la case sur laquelle se trouve le robot, pour savoir s'il y a une gemme à ramasser. |
-| `Level` utilise `Position` | `is_position_valid()` reçoit une position en paramètre et renvoie un booléen pour dire si oui ou non la position est valide. Elle n'est pas conservée par cette méthode (en plus de l'association vers les positions de départ et d'arrivée). |
- 
----
+| `Program` modifie `Cell` | Pendant l'exécution, `do_action()` change le `type_cell` des cases du niveau pour déplacer le robot sur la grille, et `check_condition()` lit la case devant le robot. |
+| `Program` traduit avec `dico_instructions` | `set_instructions()` et `count_instructions()` traduisent les lettres des blocs (`a`, `d`, `g`, `c`, `r`, `s`) en actions. |
+| `Robot` consulte `DIRECTION_SYMBOLS` | `get_direction_symbol()` renvoie le symbole de la direction actuelle. |
+| `Instruction` vérifie `dico_instructions` | `add_instructions()` refuse une lettre qui n'est pas une clé de `dico_instructions`. |
+| `Cell` vérifie `TYPE_FOR_CELL` | Le constructeur et le setter de `type_cell` refusent un type qui n'est pas dans la liste. |
+| `LevelResult` utilise `Level` | `calculate_stars()` reçoit le niveau en paramètre et compare le nombre d'instructions à `reference_solution_instructions_count` (RM-02). Le résultat ne garde que le titre. |
+| `result_storage` crée / enregistre `LevelResult` | `load_result()` recrée un résultat avec `from_dict()`. `save_result()` l'enregistre avec `to_dict()` s'il est meilleur que l'ancien (`is_better_than()`). |
+| `GameInterface` affiche `Cell` | `create_grid_main()` reçoit la liste de cases et affiche l'image ou l'emoji de chaque `type_cell`. |
+| `GameInterface` appelle `level_presenter` | En mode création, `send()` appelle `level_presenter.send_and_run()`. En mode joueur, elle appelle `run_callback`, une fonction donnée par `player_presenter`. |
+| `player_presenter` crée `GameInterface`, `Level`, `Grid`, `Robot`, `Program`, `LevelResult` | `build_level()` reconstruit le niveau et la grille depuis `level_record.json`. `start_game()` crée l'interface, le robot, le programme, puis le résultat quand le niveau est réussi. |
+| `player_presenter` utilise `result_storage` | `start_game()` appelle `save_result()` à la fin d'un niveau réussi. |
+| `level_presenter` utilise `player_presenter` | `restart_level()` utilise `build_level()` pour remettre le niveau à zéro. |
+| `level_presenter` utilise `utils` | `parsing()` découpe les saisies (`5x5`, `2,2`) et `construct_dico()` prépare l'export JSON. |
+| `level_presenter` crée `Instruction` | Dans `create_level()`, un objet `Instruction` est créé en variable locale pour vérifier les instructions autorisées saisies avec `add_instructions()`. Sa liste `allowed_instructions` est ensuite copiée dans le niveau. L'objet `Instruction` n'est pas conservé. |
+| `game` lance `player_presenter` | `select_level()` appelle `start_game()` avec le niveau et le pseudo choisis. |
+| `Level`, `Grid`, `Cell`, `Instruction` et `level_presenter` lèvent des exceptions | `Level` lève `NegativeValueError`. `Grid` lève `NegativeValueError`, `HeightGridDimensionsError`, `WidthGridDimensionsError`, `RowPositionError`, `ColPositionError` et `NotAllowedPosition`. `Cell` et `Instruction` lèvent `NotAllowedDomainError`. `level_presenter` lève `NotAvailableCell`. |
 
+### L'héritage
 
-## Les compositions
+Les dix exceptions du fichier `ErrorManage.py` héritent de `Exception`, la classe de base des exceptions de Python. Elles n'ajoutent ni attribut ni méthode : leur nom suffit à décrire l'erreur. Le presenter peut ainsi attraper chaque erreur séparément et afficher un message précis (par exemple « la case est déjà occupée » pour `NotAllowedPosition`).
 
- 
-| Relation | Multiplicités | Justification | En python |
-|---|---|---|---|
-| `Instruction` contient `Instruction` (**sous-instruction dans un repeat**) | 0..1 / 1..* | Une instruction `repeat` contient les instructions à répéter. Une sous-instruction n'a de sens que dans le `repeat` qui la contient : elle n'est jamais partagée et disparaît avec lui. Un `repeat` contient au moins une sous-instruction (1..*), sinon il ne ferait rien. Une instruction simple (avancer, tourner, ramasser) n'en contient aucune. Une instruction peut appartenir à aucun ou plusieurs appartient `repeat` (0..1) ; | Liste `__children_instructions` créée dans le constructeur, alimentée par une méthode d'ajout. | 
----
+| Exception | Levée quand… |
+|---|---|
+| `NegativeValueError` | une valeur est négative ou nulle (`Level`, position dans `Grid`) |
+| `HeightGridDimensionsError` / `WidthGridDimensionsError` | la hauteur ou la largeur de la grille n'est pas entre 5 et 10 |
+| `RowPositionError` / `ColPositionError` | la ligne ou la colonne est en dehors de la grille |
+| `NotAllowedPosition` | la case visée est déjà occupée |
+| `NotAllowedDomainError` | le type de case n'est pas dans `TYPE_FOR_CELL` (`Cell`), ou l'instruction n'est pas dans `dico_instructions` (`Instruction`) |
+| `NotAvailableCell` | on veut placer plus de gemmes ou de murs qu'il n'y a de cases vides |
+| `RowGridDimensionsError` / `ColGridDimensionsError` | définies mais pas utilisées pour l'instant |
 
- 
-## L'agrégation
- 
-| Relation | Multiplicités | Justification | En python |
-|---|---|---|---|
-| `Player` regroupe `LevelResult` (**sauvegarde**) | 0..* / 0..1 | Un joueur sauvegarde le résultat de chaque niveau joué. Un nouveau joueur n'a aucun résultat, d'où 0..*. Le résultat est calculé en fin de partie, **en dehors** du joueur, puis transmis par `record_result()` : la partie est créée à l'extérieur du tout. Avant d'être enregistré, un résultat n'appartient encore à aucun joueur, d'où 0..1 de ce côté. | Liste `__results` initialement vide, alimentée par `record_result(result)`. |
- 
----
+### Les énumérations
 
+Les énumérations représentent les ensembles fermés de valeurs du jeu : les instructions (`dico_instructions`), les directions du robot (`DIRECTION_SYMBOLS`) et les types de case (`TYPE_FOR_CELL`). Dans `TYPE_FOR_CELL`, la case du robot est notée par sa direction (`up`, `down`, `right`, `left`).
 
-## Les associations simples
- 
-| Relation | Multiplicités | Justification | En python |
-|---|---|---|---|
-| `Level` → `Grid` (« possède ») | 1 / 1 | Un niveau possède exactement une grille, et une grille décrit un seul niveau. Le niveau doit connaître sa grille pour l'initialiser et pour valider les positions(ex. le départ,l'arrivée et le placement des gemmes et des murs (**gems_count et walls_count**). Elle est obligatoire (1) : un niveau sans grille sa n'a pas de sens. La navigation se fait dans un seul sens : la grille n'a pas besoin de connaître son niveau. | Attribut `__grid`, paramètre obligatoire du constructeur de `Level` (valeur `None` refusée), car on peut pas créer un niveau sans grille. |
-| `Level` → `Position` (« départ / arrivée » ; rôles : `start_position`, `arrival_position`) | 1 / 1 par rôle(start_positon et arrival_position) | Un niveau possède une position de départ et une position d'arrivée. Ce sont deux rôles distincts vers la même classe, chacun obligatoire. Une `Position` ne connaît pas le niveau : ce n'est qu'une paire de coordonnées. | Deux attributs `__start_position` et `__arrival_position`, paramètres obligatoires du constructeur. |
-| `Cell` → `Position` (« possède ») | 1 / 1 | Chaque case à une position unique sur la grille. La case doit connaître sa position pour être placée sur la grille. | Attribut `__position`, paramètre obligatoire du constructeur de `Cell`. |
-| `GameInterface` → `Level` (« affichage du niveau ») | 1 / 1 | L'interface (console) affiche un niveau à la fois. Elle connaît le niveau en cours grâce à (`level_name`) pour pouvoir afficher la grille et les informations du niveau.| Attribut `level_name`, paramètre obligatoire du constructeur. |
-| `Level` — `Program` | 1 / 1 | Un programme est écrit pour un niveau précis : c'est le niveau qui fixe les instructions autorisées et leur nombre maximal. Les méthodes d'ajout et de suppression reçoivent d'ailleurs le niveau en paramètre pour vérifier ces règles. | Variable d'instance dans la classe d'où part la navigation, paramètre obligatoire du constructeur. |
-| `Robot` → `Position` (« position actuelle ») | 1 / 1 | Le robot connaît la case où il se trouve (`current_position`). | Attribut `__current_position`, paramètre obligatoire du constructeur de `Robot`. |
-| `Program` — `Robot` (« commande le robot ») | 1 / 1 | Un programme commande un seul robot, et un robot est commandé par un seul programme. Aucune relation tout-partie : le robot existe indépendamment des instructions qui le font agir. Le programme appelle ses méthodes (`move_forward`, `turn_left`, `turn_right`, `collect_gems`). | Attribut `__robot` dans `Program`, passé au constructeur. |
-| `Program` → `Instruction` (« contient dans l'ordre ») | 1..* côté `Instruction` / 0..* côté `Program` | Un programme contient au moins une instruction (1..* ) et l'ordre compte : c'est une liste. Une instruction peut exister avant d'avoir été placée dans un programme (0..*) càd qu'un programme peut doit avoir au minimum 1 instruction sinon il n'y a pas de programme et une instruction peut-être associer à 0 ou plusieurs programme. | Liste d'instructions dans `Program`, alimentée par `add_instruction()` qui lève une exception si la borne `max_instructions` du niveau est atteinte. |
- 
----
+### Les attributs
 
-# Les énumérations
-  
-| Énumération | Valeurs | Utilisée par |
-|---|---|---|
-| `instructions_type` | `forward`, `turn_right` (➡️), `turn_left` (⬅️), `collect` (🖐🏼), `repeat` (🔄) | `Level.allowed_instructions`, `Program` |
-| `dico_direction` | `up` (⬆), `down` (⬇), `right` (➡), `left` (⬅) | `Robot.direction` |
-| `dico_type_cells` | `wall` (🪨), `gem` (▪), `robot` (🤖), `arrival` (📍), `empty` (_) | `Cell.type`, `Robot.collect_gems()` |
-
----
-
-
-
-
-
-
-
-
-
-
+- **Encapsulation.** Les attributs du modèle sont privés (`__attribut`) et exposés par des propriétés. Les setters vérifient les valeurs, par exemple `max_instructions` qui lève `NegativeValueError` pour une valeur négative ou nulle.
+- **Attributs ajoutés en dehors du constructeur.** `start_position` et `arrival_position` de `Level` sont ajoutés par `build_level()`, et `count` de `Program` est créé par `count_instructions()`.
+- **Exécution pas à pas.** `__pending_actions` garde les actions des blocs `repeat` et `si / sinon` dépliés, pour que `run_step_by_step()` les exécute une par une (RM-03). `__cell_under_robot` garde le contenu de la case sous le robot (gemme, arrivée) pour `collect` (RM-07) et `reached()`.
+- **Suivi des erreurs.** `__current_step`, `__failed_step` et `__error_message` (`"Hit a wall !"`, `"Out of the bounds !"`) indiquent où et pourquoi l'exécution s'est arrêtée (RM-01, RM-06).
