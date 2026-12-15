@@ -15,9 +15,9 @@ Après le MVP, le projet évolue selon les étapes suivantes :
 - [x] Réorganisation du code en packages (model / view / controller) 
 - [x] Passage à une interface graphique Tkinter (structure header / main / footer) 
 - [x] F-05 : Outil de création de niveau en console (titre, dimensions, départ, arrivée, gemmes, murs) 
-- [x] F-03 : Classe Robot (avancer, tourner à gauche / à droite, ramasser une gemme) ⚠️ branches Hongkun / Robin
-- [x] F-02 : Classe Program (ajouter, supprimer, déplacer une instruction) ⚠️ supprimer et déplacer ne sont plus dans le Program actuel
-- [x] F-04 : is_position_valid(), report_failure(), calculate_stars() et reset() ⚠️ branche Max
+- [x] F-03 : Classe Robot (avancer, tourner à gauche / à droite, ramasser une gemme) 
+- [x] F-02 : Classe Program (ajouter, supprimer, déplacer une instruction) 
+- [x] F-04 : is_position_valid(), report_failure(), calculate_stars() et reset() 
 
 # [DONE] Sprint 2 : Interface de jeu et enregistrement (27/11 → 03/12)
 
@@ -27,28 +27,28 @@ Après le MVP, le projet évolue selon les étapes suivantes :
 - [x] F-05 : Enregistrement des niveaux créés (fichier JSON) 
 - [x] Launcher : choix d'un niveau enregistré pour lancer une partie 
 - [x] Gestion des erreurs de saisie dans l'outil de création (exceptions personnalisées) 
-- [x] F-03 : Classes Robot et Program intégrées au package model ⚠️ branches Hongkun / Robin
-- [x] EF-04.6 : Méthode reset() de Program pour recommencer un essai ⚠️ branches Hongkun / Robin
+- [x] F-03 : Classes Robot et Program intégrées au package model
+- [x] EF-04.6 : Fonction restart_level() utiliser par run_all et run_step_by_step pour remetrre la poisition du robot à 0 
 
-# Sprint 3 : Exécution du programme et retours au joueur
+# Sprint 3 : Exécution du programme et retours au joueur (3/12 → 15/12)
 
-- [ ] Fusion des branches Hongkun, Robin et Max dans `main` 
-- [ ] EF-03.1 : Bouton « Exécution complète » relié à run_all() ⚠️ run_all() écrit, pas relié à l'interface
-- [ ] EF-03.2 : Bouton « Pas suivant » relié à run_step_by_step() ⚠️ run_step_by_step() contient encore `pass`
-- [ ] EF-03.6 : Mise en évidence du bloc en cours d'exécution 
-- [ ] EF-03.7 : Interruption de l'exécution en cours 
-- [ ] EF-04.1 et EF-04.2 : Détection des collisions et des sorties de grille pendant l'exécution ⚠️ is_position_valid() sur la branche Max, pas encore appelée par run_step_by_step()
-- [ ] EF-04.3 et EF-04.4 : Affichage du message d'erreur et de l'étape dans l'interface ⚠️ report_failure() sur la branche Max, pas d'affichage
-- [ ] EF-01.6 : Compteur d'instructions « x / max » mis à jour en direct ⚠️ le maximum est géré, pas le compteur en direct
+- [x] Fusion des branches Hongkun, Robin et Max dans `main` 
+- [x] EF-03.1 : Bouton « Exécution complète » relié à run_all() 
+- [x] EF-03.2 : Bouton « Pas suivant » relié à run_step_by_step() 
+- [x] EF-03.6 : Mise en évidence du bloc en cours d'exécution 
+- [x] EF-03.7 : Interruption de l'exécution en cours 
+- [x] EF-04.1 et EF-04.2 : Détection des collisions et des sorties de grille pendant l'exécution 
+- [x] EF-04.3 et EF-04.4 : Affichage du message d'erreur et de l'étape dans l'interface 
+- [x] EF-01.6 : Compteur d'instructions « x / max » mis à jour en direct 
 
-# Sprint 4 : Résultats et progression des joueurs
+# Sprint 4 : Résultats et progression des joueurs (6/12 → 15/12)
 
-- [ ] RM-02 : Attribution des étoiles en fin de niveau ⚠️ calculate_stars() sur la branche Max, pas reliée au jeu
-- [ ] D-02 : Sélection du profil joueur au démarrage 
-- [ ] D-02 : Enregistrement de la progression (niveaux réussis, étoiles) ⚠️ fichier `player_record.json` créé, contenu à compléter
-- [ ] EF-04.5 et EF-04.6 : Modifier puis relancer son programme après un échec dans l'interface ⚠️ reset() existe, pas relié à l'interface
-- [ ] EF-02.2 et EF-02.3 : Déplacer et supprimer un bloc dans l'interface 
-- [ ] EF-02.5 : Configurer le nombre de répétitions d'un bloc « Répéter » ⚠️ bloc « Répéter » affiché, exécution non gérée
+- [x] RM-02 : Attribution des étoiles en fin de niveau 
+- [x] D-02 : Sélection du profil joueur au démarrage 
+- [x] D-02 : Enregistrement de la progression (niveaux réussis, étoiles) 
+- [x] EF-04.5 et EF-04.6 : Modifier puis relancer son programme après un échec dans l'interface 
+- [x] EF-02.2 et EF-02.3 : Déplacer et supprimer un bloc dans l'interface 
+- [x] EF-02.5 : Configurer le nombre de répétitions d'un bloc « Répéter » 
 
 # Etat d'avancement global
 
@@ -58,14 +58,14 @@ Après le MVP, le projet évolue selon les étapes suivantes :
 - [x] EF-01.3 Le jeu doit afficher toutes les gemmes (D-01.5) et tous les murs (D-01.4) du niveau. 
 - [x] EF-01.4 Le jeu doit afficher le titre du niveau. 
 - [x] EF-01.5 Le jeu doit afficher uniquement les blocs d'instructions autorisées pour le niveau (RM-04, D-01.6). 
-- [ ] EF-01.6 Le jeu indique via un compteur le nombre d'instructions utilisées par l'élève. ⚠️ maximum affiché, compteur pas mis à jour
+- [x] EF-01.6 Le jeu indique via un compteur le nombre d'instructions utilisées par l'élève. 
 
 ## F-02 : Construction du programme
 - [x] EF-02.1 Le jeu doit permettre à l'élève d'ajouter un bloc d'instruction à son programme (RM-04).  
-- [ ] EF-02.2 Le jeu doit permettre à l'élève de déplacer un bloc d'instruction dans son programme. ⚠️ 
-- [ ] EF-02.3 Le jeu doit permettre à l'élève de supprimer un bloc d'instruction de son programme. ⚠️ 
-- [x] EF-02.4 Le jeu doit conserver l'ordre séquentiel des blocs d'instructions défini par l'élève (RM-03). ⚠️ set_instructions() sur la branche Robin
-- [ ] EF-02.5 Le jeu doit permettre à l'élève de définir le nombre de répétitions si c'est un bloc d'instruction de type « Répéter » (RM-04) et de pouvoir insérer des instructions dans ce bloc. ⚠️ bloc affiché dans l'interface, pas géré à l'exécution
+- [x] EF-02.2 Le jeu doit permettre à l'élève de déplacer un bloc d'instruction dans son programme.  
+- [x] EF-02.3 Le jeu doit permettre à l'élève de supprimer un bloc d'instruction de son programme.  
+- [x] EF-02.4 Le jeu doit conserver l'ordre séquentiel des blocs d'instructions défini par l'élève (RM-03). 
+- [x] EF-02.5 Le jeu doit permettre à l'élève de définir le nombre de répétitions si c'est un bloc d'instruction de type « Répéter » (RM-04) et de pouvoir insérer des instructions dans ce bloc. 
 
 ## F-03 : Exécution du programme
 - [ ] EF-03.1 Le jeu doit permettre à l'élève de lancer l'exécution complète de son programme via un bouton « Exécution complète » (RM-03). ⚠️ run_all() écrit, dépend de run_step_by_step()
