@@ -15,6 +15,7 @@
 | v0.3 | 9/11/2026 | Ajustement en fonction du feedback | Relecture par Gemini 3.1 Pro |
 | v0.4 | 5/12/2026 | Modification du cahier suivant le feedback et le développement du projet | Relecture par Claude (Anthropic) Opus 5.5 |
 | v0.5 | 5/12/2026 | Modification du cahier en ajoutant ce qu'il faut pour le bloc conditionnel | Relecture par Claude (Anthropic) Opus 5.5 |
+| v1.0 | 15/12/2026 | Adaptation du cahier en fonction du projet fini | Aucun | 
 
 
 **Date de validation par le client :** En attente de la validation de la version 1.0 par le responsable du club
@@ -25,6 +26,8 @@
 3. Exigences [fonctionnelles](#31-exigences-fonctionnelles) et [non fonctionnelles](#32-exigences-non-fonctionnelles)
 4. [Contraintes](#4-contrainte)
 5. [Livrables et planning](#5-planification-et-livrables)
+6. Validation du projet
+
 
 
 
@@ -102,6 +105,9 @@
         * D-01.4 : Positions des murs.
         * D-01.5 : Positions des gemmes.
         * D-01.6 : Liste des instructions autorisées pour le niveau.
+        * D-01.7 : Le nombre maximal d'instructions autorisé du niveau.
+
+
     * _Volume_ : Variable, défini et enrichi au fil du temps par la formatrice selon la progression des enfants.  
     * _Conservation_ : Stockage permanent par défaut dans l'application, avec possibilité de modification ou de suppression à tout moment par la formatrice.
     * _Opérations_ : Création, modification, consultation et suppression d'un niveau par la formatrice.
@@ -138,10 +144,8 @@
 | F-02 | Construction du programme (assemblage de blocs d'instructions) | Joueur | Indispensable (MVP) |
 | F-03 | Exécution du programme (continu ou pas-à-pas) | Joueur | Indispensable (MVP) |
 | F-04 | Gestion des essais, des erreurs et des retours neutres | Joueur | Indispensable (MVP) |
-| F-05 | Outil de création et de paramétrage des niveaux (grille, murs, gemmes, arrivée) | Formatrice | Indispensable |
-| F-06 | Validation et test de la solution de référence d'un niveau | Formatrice | Secondaire |
 
-### Objectif
+### Objectif du MVP
 
 La première version du jeu permet à la cliente d'**afficher un niveau sur le plateau de jeu, de l'imprimer et de le distribuer à ses élèves**. Les enfants peuvent ainsi découvrir un niveau sur papier avant que le jeu complet ne soit disponible. Le reste du jeu sera ajouté petit à petit, en s'appuyant sur cette base.
 
@@ -160,22 +164,45 @@ Le MVP affiche un plateau de jeu (en console) qui contient :
 
 Le MVP contient un seul niveau, créé par l'équipe. Il n'y a pas d'outil de création de niveaux.
 
-### Ce qui viendra ensuite
+### Objectif de la V1.0
 
-- Le jeu côté enfant : écrire un programme avec les instructions et voir le robot l'exécuter.
-- Le reste des fonctionnalités, ajouté progressivement après le MVP.
+La version v1.0 permet à la cliente de créer et valider un niveau, elle pourra ensuite partager son niveau à ses élèves. Les élèves pourront résoudre le niveaux, adapter son programme, voir ses résultats.
+
+| ID | Fonctionnalité | Acteur(s) | Priorité |
+| ------ | ------ | ------ | ------ |
+| F-01 | Affichage du niveau (grille, robot, obstacles, gemmes) | Joueur | Indispensable |
+| F-02 | Construction du programme (assemblage de blocs d'instructions) | Joueur | Indispensable |
+| F-03 | Exécution du programme (continu ou pas-à-pas) | Joueur | Indispensable |
+| F-04 | Gestion des essais, des erreurs et des retours neutres | Joueur | Indispensable |
+| F-05 | Outil de création et de paramétrage des niveaux (grille, murs, gemmes, arrivée) | Formatrice | Indispensable |
+| F-06 | Validation et test de la solution de référence d'un niveau | Formatrice | indispensable |
+
+### Ce que la version 1.0 livre
+
+La version 1.0 livre l'ensemble des fonctionnalité.
+
+| Élément | Description |
+|---|---|
+| F-01 | affichage du niveau |
+| F-02 | Construction du programme |
+| F-03 | Excécution du programme |
+| F-04 | Gestion essais/erreurs et attribtuion des étoiles |
+| F-05 | Création du niveau |
+| F-06 | Validation du niveau |
+
+
 
 ### F-01 — Affichage du niveau
 
 | | |
 |---|---|
-| **Auteur** | Hongkun |
-| **Acteur(s)** | Joueurs |
+| **Auteur** | Mehdi |
+| **Acteur(s)** | Joueurs, Formatrice |
 | **Priorité** | Indispensable |
 
 **Description**
 
-Cette fonctionnalité permet à l'élève, lorsqu'il démarre le niveau, de visualiser l'ensemble des éléments graphiques et interactifs de ce niveau. Cela comprend la grille aux dimensions configurées (RM-01), la position de départ du robot, la case d'arrivée, les murs, les gemmes ainsi que les instructions autorisées pour l'élève (RM-04).
+Cette fonctionnalité permet à l'élève et la formatrice, lorsqu'ils démarrent le niveau, de visualiser l'ensemble des éléments graphiques et interactifs de ce niveau. Cela comprend la grille aux dimensions configurées (RM-01), la position de départ du robot, la case d'arrivée, les murs, les gemmes ainsi que les instructions autorisées pour l'élève (RM-04).
 
 **Exigences**
 
@@ -205,12 +232,12 @@ Cette fonctionnalité permet à l'élève, lorsqu'il démarre le niveau, de visu
 | | |
 |---|---|
 | **Auteur** | Robin |
-| **Acteur(s)** | Joueurs |
+| **Acteur(s)** | Joueurs, Formatrice |
 | **Priorité** | Indispensable |
 
 **Description**
 
-Cette fonctionnalité permet à l'élève d'assembler, organiser et modifier sa suite d'instructions nécessaire aux déplacements du robot sur la grille (son programme). L'interface permet à l'élève de construire son programme via des blocs d'instructions (RM-04) : il pourra les ajouter, les supprimer, les déplacer et configurer les répétitions au besoin, et ce dans la limite des règles imposées par le niveau.
+Cette fonctionnalité permet à l'élève et la formatrice d'assembler, organiser et modifier leurs suites d'instructions nécessaire aux déplacements du robot sur la grille (son programme). L'interface leurs permettent de construire leurs programmes via des blocs d'instructions (RM-04) : ils pourront les ajouter, les supprimer, les déplacer, configurer les répétitions au besoin et configurer la bloc conditionnel, et ce dans la limite des règles imposées par le niveau.
 
 **Exigences**
 
@@ -228,7 +255,8 @@ Cette fonctionnalité permet à l'élève d'assembler, organiser et modifier sa 
 - **CA-02.1 :** Dans un niveau autorisant les instructions Avancer, Tourner à gauche et Tourner à droite (RM-04), lorsque l'élève ajoute les blocs Avancer, Tourner à droite et Avancer, les trois blocs d'instructions apparaissent dans cet ordre dans son programme (RM-03).
 - **CA-02.2 :** Dans un niveau où il y a trois blocs d'instructions, lorsque l'élève supprime le deuxième bloc, celui-ci disparaît du programme et les deux autres blocs conservent leur position.
 - **CA-02.3 :** Si un niveau autorise le bloc « Répéter » (RM-04), lorsque l'élève configure une répétition de 3 et que ce bloc contient deux instructions « Avancer », le programme répète 3 fois la séquence des 2 instructions « Avancer ».
-- **CA-02.4 :** Si un élève clique sur une instruction non disponible pour le niveau, l'instruction cliquée est bloquée et l'élève ne peut donc pas l'utiliser.
+- **CA-02.4 :** Une instruction non disponible pour le niveaux, n'apparaitra pas dans les instructions autorisées pour ce niveau.
+- **CA-02.5 :** Le joueur pourra imbriquée les instructions répéter et de condition.
 
 **Données impliquées** : D-01.6 (liste des instructions autorisées)
 
@@ -239,12 +267,12 @@ Cette fonctionnalité permet à l'élève d'assembler, organiser et modifier sa 
 | | |
 |---|---|
 | **Auteur** | Hongkun |
-| **Acteur(s)** | Joueurs |
+| **Acteur(s)** | Joueurs, Formatrice |
 | **Priorité** | Indispensable |
 
 **Description**
 
-Cette fonctionnalité permet à l'élève de lancer son programme afin d'observer les déplacements du robot sur la grille. Le jeu permet deux modes de lecture du programme : continue ou pas à pas (RM-03). Le bloc qui est joué est visuellement mis en avant et synchronisé avec les mouvements du robot, ce qui permet à l'élève d'ajuster son programme, si nécessaire, en fonction du résultat.
+Cette fonctionnalité permet à l'élève et la formatrice de lancer leurs programmes afin d'observer les déplacements du robot sur la grille. Le jeu permet deux modes de lecture du programme : continue ou pas à pas (RM-03). Le bloc qui est joué est visuellement mis en avant et synchronisé avec les mouvements du robot, ce qui permet à l'élève d'ajuster son programme, si nécessaire, en fonction du résultat.
 
 **Exigences**
 
@@ -256,8 +284,7 @@ Cette fonctionnalité permet à l'élève de lancer son programme afin d'observe
 | **EF-03.4** | Le jeu doit modifier l'orientation du robot vers la gauche lors de l'exécution d'une instruction « Tourner à gauche » (RM-03, RM-04). |
 | **EF-03.5** | Le jeu doit modifier l'orientation du robot vers la droite lors de l'exécution d'une instruction « Tourner à droite » (RM-03, RM-04). |
 | **EF-03.6** | Le jeu doit montrer visuellement le bloc en cours d'exécution. |
-| **EF-03.7** | Le jeu doit permettre d'interrompre l'exécution en cours à tout moment pour permettre à l'élève de modifier son programme. |
-| **EF-03.8** | Le jeu doit exécuter les instructions de la partie « Si » lorsque la condition est vraie devant le robot (gemme ou mur), et celles de la partie « Sinon » dans le cas contraire (RM-03, RM-04). |
+| **EF-03.7** | Le jeu doit exécuter les instructions de la partie « Si » lorsque la condition est vraie devant le robot (gemme ou mur), et celles de la partie « Sinon » dans le cas contraire (RM-03, RM-04). |
 
 **Critères d'acceptation**
 
@@ -276,7 +303,7 @@ Cette fonctionnalité permet à l'élève de lancer son programme afin d'observe
 | | |
 |---|---|
 | **Auteur** | Maxime |
-| **Acteur(s)** | Élèves |
+| **Acteur(s)** | Joueurs, Formatrice |
 | **Priorité** | Indispensable |
 
 **Description**
@@ -301,7 +328,7 @@ Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors 
 - **CA-04.2 :** Lorsqu'un robot situé sur le bord de la grille (RM-01) et orienté vers l'extérieur exécute une instruction « Avancer » (RM-04), l'exécution s'arrête et un message indique que le robot a tenté de sortir de la grille, en précisant qu'il faut modifier l'instruction à l'étape 5, par exemple.
 - **CA-04.3 :** Lorsqu'un programme provoque une collision, si l'élève supprime le bloc responsable et relance son programme (RM-03), le jeu exécute le programme modifié.
 
-**Données impliquées** : D-01.1, D-01.4 (dimensions de la grille et positions des murs)
+**Données impliquées** : D-01.1, D-01.4, D-01.6 (dimensions de la grille, positions des murs et la liste des instructions autorisées)
 
 
 
@@ -324,7 +351,7 @@ Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors 
 
 ### Jeu d'instructions & Règles d'exécution
 
-- Le jeu d'instructions disponible est strictement limité aux blocs autorisés pour le niveau joué (D-01.6 / D-06), parmi : avancer, tourner à gauche, tourner à droite, ramasser une gemme et répéter un groupe d'instructions un nombre fixe de fois, exécuter un groupe d'instructions selon qu'une gemme ou un mur se trouve devant le robot « Si … devant / Sinon » (RM-04).
+- Le jeu d'instructions disponible est strictement limité aux blocs autorisés pour le niveau joué (D-01.6), parmi : avancer, tourner à gauche, tourner à droite, ramasser une gemme et répéter un groupe d'instructions un nombre fixe de fois, exécuter un groupe d'instructions selon qu'une gemme ou un mur se trouve devant le robot « Si … devant / Sinon » (RM-04).
 
 - Les répétitions s'effectuent sur un nombre de tours fixe (ex. 3 ou 5 fois) (RM-04), sans condition d'arrêt (type « tant que ») ni possibilité d'imbriquer une boucle dans une autre.
 
@@ -337,7 +364,6 @@ Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors 
 ### Commandes de contrôle du robot
 
 - L'interface doit obligatoirement proposer deux modes de lancement : le bouton **exécution complète** (exécution continue) et le bouton **Pas suivant** (exécution étape par étape).
-- Un sélecteur de vitesse d'exécution doit permettre de régler le rythme de déplacement visuel du robot sur la grille.
 
 ### Évaluation du programme
 
@@ -356,21 +382,13 @@ Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors 
 
 ## 5. Planification et livrables
 
-### 5.1. Livrables
-
-| ID | Livrable |
-|---|---|
-| L-01 | Le jeu, accessible via un fichier, avec le niveau du MVP jouable du début à la fin. |
-| L-02 | Le niveau du MVP (grille, positions du robot, de la gemme et de l'arrivée), qui a été validé par la cliente. |
-| L-03 | Le code source sur GitHub, avec un README qui explique comment lancer le jeu. |
-
 ## 5.1. Livrables
 
 | ID | Livrable | Format | Modalité de remise |
 |:---:|---|---|---|
-| **L-01** | Le jeu, accessible via un fichier, avec le niveau du MVP jouable du début à la fin. | Fichiers exécutables / code source zippé (`.zip`, `.tar.gz`) ou lien de téléchargement direct. | Dépôt sur le repository GitHub du groupe (release ou dossier racine). |
-| **L-02** | Le niveau du MVP (grille, positions du robot, de la gemme et de l'arrivée), validé par la cliente. | Fichier de configuration ou de données structurées et aperçu graphique validé. | Intégré dans le code source sur le repository GitHub et validé par la cliente Hélène Vandamme. |
-| **L-03** | Le code source sur GitHub, avec un README qui explique comment lancer le jeu. | Repository GitHub public/privé contenant les fichiers sources du projet et un fichier `README.md` formaté. | URL du repository GitHub du groupe soumise pour la date limite. |
+| **L-01** | code source du jeu pour la formatrice | fichier python | Dépôt sur le repository GitHub du groupe. |
+| **L-02** | Fichier avec l'interface du jeu pour les élèves| Un fichier .exe. | Fichier disponible sur le GitHub du groupe. |
+| **L-03** | Le code source sur GitHub, avec un README qui explique comment lancer le jeu. | Repository GitHub privé contenant les fichiers sources du projet et un fichier `README.md` formaté. | URL du repository GitHub du groupe soumise pour la date limite. |
 
 ### 5.2. Échéances
 
@@ -380,8 +398,9 @@ Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors 
 | 26/10 au 02/11 | Développement du MVP |
 | 03/11 | Remise de la modélisation (Diagramme Use Case et fiches, Diagramme de classes, MVP, Diagramme de séquence) |
 | 05/11 | Présentation du MVP + démo|
-...
-
+| 24/11 | Démo au client|
+| 10/12 | Démo avancement du jeu|
+| 04/01 | Présentation au client|
 
 ### 5.3. Organisation du travail
 
