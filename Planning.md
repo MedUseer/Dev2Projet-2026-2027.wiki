@@ -30,7 +30,7 @@ Après le MVP, le projet évolue selon les étapes suivantes :
 - [x] F-03 : Classes Robot et Program intégrées au package model
 - [x] EF-04.6 : Fonction restart_level() utiliser par run_all et run_step_by_step pour remetrre la poisition du robot à 0 
 
-# Sprint 3 : Exécution du programme et retours au joueur (3/12 → 15/12)
+# [DONE] Sprint 3 : Exécution du programme et retours au joueur (3/12 → 15/12)
 
 - [x] Fusion des branches Hongkun, Robin et Max dans `main` 
 - [x] EF-03.1 : Bouton « Exécution complète » relié à run_all() 
@@ -41,7 +41,7 @@ Après le MVP, le projet évolue selon les étapes suivantes :
 - [x] EF-04.3 et EF-04.4 : Affichage du message d'erreur et de l'étape dans l'interface 
 - [x] EF-01.6 : Compteur d'instructions « x / max » mis à jour en direct 
 
-# Sprint 4 : Résultats et progression des joueurs (6/12 → 15/12)
+# [DONE] Sprint 4 : Résultats et progression des joueurs (6/12 → 15/12)
 
 - [x] RM-02 : Attribution des étoiles en fin de niveau 
 - [x] D-02 : Sélection du profil joueur au démarrage 
