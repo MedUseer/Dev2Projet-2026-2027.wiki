@@ -68,22 +68,21 @@ Après le MVP, le projet évolue selon les étapes suivantes :
 - [x] EF-02.5 Le jeu doit permettre à l'élève de définir le nombre de répétitions si c'est un bloc d'instruction de type « Répéter » (RM-04) et de pouvoir insérer des instructions dans ce bloc. 
 
 ## F-03 : Exécution du programme
-- [ ] EF-03.1 Le jeu doit permettre à l'élève de lancer l'exécution complète de son programme via un bouton « Exécution complète » (RM-03). ⚠️ run_all() écrit, dépend de run_step_by_step()
-- [ ] EF-03.2 Le jeu doit permettre à l'élève d'exécuter son programme instruction par instruction via le bouton « Pas suivant » (RM-03).  run_step_by_step() vide dans Program.py
-- [x] EF-03.3 Le jeu doit déplacer le robot d'une case vers l'avant lors de l'exécution d'une instruction « Avancer » (RM-03, RM-04). ⚠️ Robot.move_forward()
-- [x] EF-03.4 Le jeu doit modifier l'orientation du robot vers la gauche lors de l'exécution d'une instruction « Tourner à gauche » (RM-03, RM-04). ⚠️ Robot.turn_left()
-- [x] EF-03.5 Le jeu doit modifier l'orientation du robot vers la droite lors de l'exécution d'une instruction « Tourner à droite » (RM-03, RM-04). ⚠️ Robot.turn_right()
-- [ ] EF-03.6 Le jeu doit montrer visuellement le bloc en cours d'exécution. 
-- [ ] EF-03.7 Le jeu doit permettre d'interrompre l'exécution en cours à tout moment pour permettre à l'élève de modifier son programme. 
+- [x] EF-03.1 Le jeu doit permettre à l'élève de lancer l'exécution complète de son programme via un bouton « Exécution complète » (RM-03). 
+- [x] EF-03.2 Le jeu doit permettre à l'élève d'exécuter son programme instruction par instruction via le bouton « Pas suivant » (RM-03).  
+- [x] EF-03.3 Le jeu doit déplacer le robot d'une case vers l'avant lors de l'exécution d'une instruction « Avancer » (RM-03, RM-04). 
+- [x] EF-03.4 Le jeu doit modifier l'orientation du robot vers la gauche lors de l'exécution d'une instruction « Tourner à gauche » (RM-03, RM-04). 
+- [x] EF-03.5 Le jeu doit modifier l'orientation du robot vers la droite lors de l'exécution d'une instruction « Tourner à droite » (RM-03, RM-04). 
+- [ ] EF-03.6 Le jeu doit montrer visuellement le bloc en cours d'exécution. ⚠️
 
 ## F-04 : Gestion des essais et des retours au joueur
-- [x] EF-04.1 Le jeu doit détecter lorsqu'une instruction provoque une collision entre le robot et un mur (D-01.4). ⚠️ is_position_valid() sur la branche Max
-- [x] EF-04.2 Le jeu doit détecter lorsqu'une instruction entraîne le robot en dehors des limites de la grille (RM-01). ⚠️ is_position_valid() sur la branche Max
-- [ ] EF-04.3 Le jeu doit afficher un message indiquant la cause de l'échec de l'essai. ⚠️ message construit par report_failure() (branche Max), pas affiché
-- [ ] EF-04.4 Le jeu doit indiquer l'étape à laquelle l'exécution a été interrompue lorsqu'une collision ou une sortie de grille se produit. ⚠️ failed_step calculé par report_failure() (branche Max), pas affiché
-- [ ] EF-04.5 Le jeu doit permettre à l'élève de modifier son programme après un essai non réussi. ⚠️ dépend de EF-02.2 et EF-02.3
-- [x] EF-04.6 Le jeu doit permettre à l'élève de relancer l'exécution après avoir modifié son programme (RM-03). ⚠️ Program.reset(), pas relié à l'interface
-- [x] RM-02 Attribution des étoiles selon le nombre d'instructions. ⚠️ calculate_stars() sur la branche Max, pas relié au jeu
+- [x] EF-04.1 Le jeu doit détecter lorsqu'une instruction provoque une collision entre le robot et un mur (D-01.4). 
+- [x] EF-04.2 Le jeu doit détecter lorsqu'une instruction entraîne le robot en dehors des limites de la grille (RM-01). 
+- [x] EF-04.3 Le jeu doit afficher un message indiquant la cause de l'échec de l'essai. 
+- [x] EF-04.4 Le jeu doit indiquer l'étape à laquelle l'exécution a été interrompue lorsqu'une collision ou une sortie de grille se produit. 
+- [x] EF-04.5 Le jeu doit permettre à l'élève de modifier son programme après un essai non réussi. 
+- [x] EF-04.6 Le jeu doit permettre à l'élève de relancer l'exécution après avoir modifié son programme (RM-03). 
+- [x] RM-02 Attribution des étoiles selon le nombre d'instructions.
 
 ## F-05 : Outil de création et de paramétrage des niveaux
 *(Aucune EF n'est encore définie pour F-05 dans le cahier des charges : les éléments ci-dessous reprennent D-01.)*
@@ -95,12 +94,12 @@ Après le MVP, le projet évolue selon les étapes suivantes :
 - [x] D-01.5 Saisie des positions des gemmes 
 - [x] D-01.6 Choix des instructions autorisées pour le niveau 
 - [x] Saisie du nombre maximal d'instructions 
-- [ ] Saisie du nombre d'instructions de la solution de référence (RM-02) ⚠️ attribut présent, pas demandé à la formatrice
+- [x] Saisie du nombre d'instructions de la solution de référence (RM-02) 
 - [x] RM-05 Refus d'une case déjà occupée exception NotAvailableCell
 - [x] Enregistrement du niveau (stockage permanent, D-01) 
-- [ ] Modification et suppression d'un niveau existant (D-01) 
+- [x] Modification et suppression d'un niveau existant (D-01) 
 
 ## F-06 : Validation et test de la solution de référence d'un niveau
 *(Aucune EF n'est encore définie pour F-06 dans le cahier des charges.)*
-- [ ] La formatrice peut tester la solution de référence d'un niveau avant de l'enregistrer. 
-- [ ] Le niveau n'est enregistré que si la solution de référence atteint l'arrivée. 
+- [x] La formatrice peut tester la solution de référence d'un niveau avant de l'enregistrer. 
+- [x] Le niveau n'est enregistré que si la solution de référence atteint l'arrivée. 
