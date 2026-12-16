@@ -67,7 +67,7 @@
 |Acteur|Description|
 |---|---|
 |Formatrice|Animatrice du club qui crée les niveaux. <br> Niveau informatique : bureautique, notions de programmation.|
-|Joueurs| Enfant accueilli au club, jouant au jeu. <br> Niveau informatique : débutant. <br> lecture difficile pour certains d’entre eux.|
+|Joueur| Enfant accueilli au club, jouant au jeu. <br> Niveau informatique : débutant. <br> lecture difficile pour certains d’entre eux.|
 
 ### 2.3 Périmètre
 **Inclus :** 
@@ -112,7 +112,7 @@
     * _Conservation_ : Stockage permanent par défaut dans l'application, avec possibilité de modification ou de suppression à tout moment par la formatrice.
     * _Opérations_ : Création, modification, consultation et suppression d'un niveau par la formatrice.
 
-* **D-02 Joueurs** : Un joueur est défini par son pseudonyme et sa progression dans les niveaux.
+* **D-02 Joueur** : Un joueur est défini par son pseudonyme et sa progression dans les niveaux.
     * _Contenu_ : Pseudonyme/identifiant du joueur, avancement dans les niveaux(niveaux réussis, étoiles obtenues).
     * _Volume_ :  maximum 12 joueurs par séance (répartis sur 6 ordinateurs).
     * _Conservation_ : Sauvegarde locale conservée pendant toute la durée des ateliers du club.
@@ -197,12 +197,12 @@ La version 1.0 livre l'ensemble des fonctionnalité.
 | | |
 |---|---|
 | **Auteur** | Mehdi |
-| **Acteur(s)** | Joueurs, Formatrice |
+| **Acteur(s)** | Joueur |
 | **Priorité** | Indispensable |
 
 **Description**
 
-Cette fonctionnalité permet à l'élève et la formatrice, lorsqu'ils démarrent le niveau, de visualiser l'ensemble des éléments graphiques et interactifs de ce niveau. Cela comprend la grille aux dimensions configurées (RM-01), la position de départ du robot, la case d'arrivée, les murs, les gemmes ainsi que les instructions autorisées pour l'élève (RM-04).
+Cette fonctionnalité permet à l'élève, lorsqu'il démarre le niveau, de visualiser l'ensemble des éléments graphiques et interactifs de ce niveau. Cela comprend la grille aux dimensions configurées (RM-01), la position de départ du robot, la case d'arrivée, les murs, les gemmes ainsi que les instructions autorisées pour l'élève (RM-04).
 
 **Exigences**
 
@@ -232,12 +232,12 @@ Cette fonctionnalité permet à l'élève et la formatrice, lorsqu'ils démarren
 | | |
 |---|---|
 | **Auteur** | Robin |
-| **Acteur(s)** | Joueurs, Formatrice |
+| **Acteur(s)** | Joueur |
 | **Priorité** | Indispensable |
 
 **Description**
 
-Cette fonctionnalité permet à l'élève et la formatrice d'assembler, organiser et modifier leurs suites d'instructions nécessaire aux déplacements du robot sur la grille (son programme). L'interface leurs permettent de construire leurs programmes via des blocs d'instructions (RM-04) : ils pourront les ajouter, les supprimer, les déplacer, configurer les répétitions au besoin et configurer la bloc conditionnel, et ce dans la limite des règles imposées par le niveau.
+Cette fonctionnalité permet à l'élève d'assembler, organiser et modifier leur suite d'instructions nécessaire aux déplacements du robot sur la grille (son programme). L'interface permet de construire le programme via des blocs d'instructions (RM-04) : il peut les ajouter, les supprimer, les déplacer, configurer les répétitions au besoin et configurer la bloc conditionnel, et ce dans la limite des règles imposées par le niveau.
 
 **Exigences**
 
@@ -267,12 +267,12 @@ Cette fonctionnalité permet à l'élève et la formatrice d'assembler, organise
 | | |
 |---|---|
 | **Auteur** | Hongkun |
-| **Acteur(s)** | Joueurs, Formatrice |
+| **Acteur(s)** | Joueur |
 | **Priorité** | Indispensable |
 
 **Description**
 
-Cette fonctionnalité permet à l'élève et la formatrice de lancer leurs programmes afin d'observer les déplacements du robot sur la grille. Le jeu permet deux modes de lecture du programme : continue ou pas à pas (RM-03). Le bloc qui est joué est visuellement mis en avant et synchronisé avec les mouvements du robot, ce qui permet à l'élève d'ajuster son programme, si nécessaire, en fonction du résultat.
+Cette fonctionnalité permet à l'élève de lancer leur programme afin d'observer les déplacements du robot sur la grille. Le jeu permet deux modes de lecture du programme : continue ou pas à pas (RM-03). Le bloc qui est joué est visuellement mis en avant et synchronisé avec les mouvements du robot, ce qui permet à l'élève d'ajuster son programme, si nécessaire, en fonction du résultat.
 
 **Exigences**
 
@@ -303,7 +303,7 @@ Cette fonctionnalité permet à l'élève et la formatrice de lancer leurs progr
 | | |
 |---|---|
 | **Auteur** | Maxime |
-| **Acteur(s)** | Joueurs, Formatrice |
+| **Acteur(s)** | Joueur |
 | **Priorité** | Indispensable |
 
 **Description**
