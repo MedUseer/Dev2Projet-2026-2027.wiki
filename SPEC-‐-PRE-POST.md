@@ -597,47 +597,58 @@ def count_instruction(level_name: level)
 
 ***
 
-# 1. Méthode `run_all()`
+# Spécifications et tests unitaires – Classe `Program` (partie exécution)
+
+***nb :*** *les collisions avec un mur (RM-06), sorties de grille (RM-01) ou listes d'instructions vides (CA-03.4) font partie des essais normaux de l'élève (EF-04) : ils sont donc signalés par un retour `False` accompagné d'un message d'erreur et de l'étape d'échec, sans interrompre l'application. Les vraies erreurs de type ou d'initialisation (`None`, mauvais type) lèvent quant à elles une exception `TypeError`.*
+
+# 1. Méthode `do_action()`
 
 **Auteur : Hongkun Yu**
 
 **Classe :** `Program`
 
-**Code source :** [run_all()](https://github.com/MedUseer/Dev2Projet-2026-2027/blob/5bb14f0dd010347382c4c5ed25aee55205220f1b/src/main.py#L12)
+**Fichier de la classe :** `src/model/Program.py`  
+**Lien vers la classe :** [do_action()](https://github.com/MedUseer/Dev2Projet-2026-2027/blob/934a2dacd6eb1c4c2bfbcee440296808c6459d41/src/model/Program.py#L116)
 
 ## Spécification PRE/POST
 
 ```python
-def run_all(self) -> bool:
+def do_action(self, action: str) -> bool:
     """
-    Exécute toutes les instructions du programme dans l'ordre jusqu'à la fin ou jusqu'à une erreur.
+    Exécute une action de base du robot sur la grille.
 
-    PRE:
-        - Le programme a au moins un instruction (self.instructions non vide).
-        - Le robot associé et le niveau (grid, murs, gemmes, arrivée) sont correctement initialisés.
-    POST:
-        - Exécute séquentiellement l'intégralité des instructions du programme (RM-03).
-        - Met à jour l'état du robot (position, direction) et l'état d'exécution (current_step, failed_step, error_message).
-        - S'arrête si le robot tape un mur (RM-06) ou sort de la grille (RM-01).
-        - Retourne True si tout réussit, False si une erreur survient.
+    PRE :
+        - Le robot et le niveau sont initialisés.
+
+    POST :
+        - Si action vaut "forward" (EF-03.3, RM-04) : fait avancer le robot d'une case et retourne True.
+        - Si le déplacement sort de la grille (RM-01, EF-04.2) ou heurte un mur (RM-06, EF-04.1) : le robot ne bouge pas, l'erreur et l'étape d'échec sont enregistrées, et retourne False.
+        - Si action vaut "turn_left" (EF-03.4) ou "turn_right" (EF-03.5) : fait pivoter le robot de 90° sur place et retourne True.
+        - Si action vaut "collect" (RM-07) : ramasse la gemme si la case en contient une, et retourne True.
+        - Pour toute autre valeur de action : ne modifie rien sur le robot ni la grille, enregistre l'erreur et l'étape d'échec, et retourne False.
     """
 ```
 
-## tests unitaires
+## Tests unitaires
 
-### 1.1. validation de l'exécution globale
+### 1.1. Exécution des actions atomiques et gestion des obstacles
 
 **Auteur : Hongkun Yu**
 
-**Contexte :** exécution complète d'une liste d'instructions valides ou comportant des obstacles.
+**Contexte :** grille `5 × 5` initialisée avec un robot, des murs, une gemme et une case d'arrivée.
 
-|N°|État du Programme et du Niveau (Input)|Output attendu|
-|---|---|---|
-|1|Liste d'instructions valides menant au succès|`True`|
-|2|Liste contenant un mouvement vers un mur (`RM-06`)|`False`|
-|3|Liste entraînant une sortie de grille (`RM-01`)|`False`|
-|4|Liste d'instructions vide|`False`|
-|5|Robot ou niveau non initialisé (`None`)|`TypeError`|
+[Code du test unitaire pour la méthode do_action(), commence par ligne 32](https://github.com/MedUseer/Dev2Projet-2026-2027/blob/e9551eda533a6a2f4aa9cfb0e9fb04474cd93912/tests/test_Program.py#L32)
+
+| N° | `action` (Input) | Description (Cas testé) | Output (Résultat attendu) |
+|---:|---|---|---|
+| 1 | `"forward"` | Case devant libre (`"empty"`, `"gem"` ou `"arrival"`) | `True`, robot avancé d'une case |
+| 2 | `"forward"` | Robot au bord de la grille orienté vers l'extérieur (RM-01) | `False`, robot immobile, erreur et étape enregistrées |
+| 3 | `"forward"` | Case devant contenant un mur (RM-06) | `False`, robot immobile, erreur et étape enregistrées |
+| 4 | `"turn_left"` | Robot orienté `"up"` | `True`, orientation devient `"left"`, position inchangée |
+| 5 | `"turn_right"` | Robot orienté `"up"` | `True`, orientation devient `"right"`, position inchangée |
+| 6 | `"collect"` | Robot sur une case contenant une gemme (RM-07) | `True`, gemmes collectées +1, gemme retirée |
+| 7 | `"collect"` | Robot sur une case vide | `True`, aucune gemme ajoutée |
+| 8 | `"jump"` / `""` / `None` | Action inconnue ou invalide | `False`, état du robot inchangé, erreur enregistrée |
 
 # 2. Méthode `run_step_by_step()`
 
@@ -645,77 +656,103 @@ def run_all(self) -> bool:
 
 **Classe :** `Program`
 
-**Code source :** [run_step_by_step()](https://github.com/MedUseer/Dev2Projet-2026-2027/blob/5bb14f0dd010347382c4c5ed25aee55205220f1b/src/main.py#L16)
+**Fichier de la classe :** `src/model/Program.py`  
+**Lien vers la classe :** [run_step_by_step()](https://github.com/MedUseer/Dev2Projet-2026-2027/blob/934a2dacd6eb1c4c2bfbcee440296808c6459d41/src/model/Program.py#L183)
 
 ## Spécification PRE/POST
 
 ```python
 def run_step_by_step(self) -> bool:
     """
-    Exécute une seule instruction du programme à l'étape actuelle (current_step).
+    Exécute une seule action de base à partir de l'étape courante du programme (EF-03.2, RM-03).
 
-    PRE:
-        - current_step doit être un entier valide compris entre 0 et len(self.instructions) - 1.
-        - Le robot et le niveau sont initialisés.
-    POST:
-        - Exécute l'instruction pointée par self.current_step (RM-03).
-        - Incrémente self.current_step de 1 si l'exécution de l'instruction réussit.
-        - Met à jour failed_step et error_message si une collision (RM-06) ou une sortie de grille se produit.
-        - Retourne True si l'étape passe, False en cas de blocage ou en cas d'échec.
+    PRE :
+        - Aucune.
+
+    POST :
+        - Si le robot est déjà sur la case d'arrivée (RM-08) : ne modifie rien et retourne False.
+        - Si l'étape courante est négative ou hors de la liste d'instructions : ne modifie rien et retourne False.
+        - Si l'instruction courante est un bloc (répétition ou condition si/sinon, RM-04), exécute une seule action de base à la fois.
+        - Passe à l'étape suivante uniquement lorsque l'instruction ou le bloc courant est terminé (ou vide), puis retourne True.
+        - Si le robot atteint l'arrivée (RM-08), arrête le bloc courant et retourne True.
+        - En cas de bloc invalide, collision avec un mur (RM-06) ou sortie de grille (RM-01) : enregistre l'erreur et l'étape d'échec, ne passe pas à l'étape suivante et retourne False.
+
+    Exceptions :
+        - TypeError si l'étape courante n'est pas un entier (ou est un booléen).
+        - TypeError si le robot ou le niveau vaut None.
     """
 ```
 
-## tests unitaires
+## Tests unitaires
 
-### 2.1. validation de l'exécution pas à pas
+### 2.1. Validation de l'exécution pas à pas et des blocs
 
 **Auteur : Hongkun Yu**
 
-**Contexte :** exécution instruction par instruction via le commande ou le bouton « Pas suivant ».
+**Contexte :** exécution action par action via le bouton « Pas suivant » (EF-03.2).
 
-|N°|État de `current_step` et Programme(Input)|Output attendu|
-|---|---|---|
-|1|`current_step` pointe vers une instruction valide non encore exécutée|`True`|
-|2|`current_step` pointe vers une instruction qui provoque un échec|`False`|
-|3|`current_step` dépasse la longueur de la liste d'instructions `(current_step >= len)`|`False`|
-|4|`current_step` de type non entier (ex: "0", 6.7 et None)|`TypeError`|
+[Code du test unitaire pour la méthode run_step_by_step(), commence par ligne 106](https://github.com/MedUseer/Dev2Projet-2026-2027/blob/e9551eda533a6a2f4aa9cfb0e9fb04474cd93912/tests/test_Program.py#L106)
 
-# 3. Méthode `reached()`
+| N° | État initial (Input) | Description (Cas testé) | Output (Résultat attendu) |
+|---:|---|---|---|
+| 1 | `current_step = 0`, instruction simple valide | Exécution normale d'une action | `True`, `current_step` incrémenté de 1 |
+| 2 | `current_step = 0`, bloc `[2, "forward"]` (1er appel) | Exécution pas à pas d'un bloc répétition | `True`, 1 seul `"forward"` exécuté, `current_step` reste à `0` |
+| 3 | `current_step = 0`, bloc `["wall", ["turn_left"], ["forward"]]` | Exécution d'un bloc conditionnel si/sinon | `True`, 1 action de la branche choisie exécutée |
+| 4 | `current_step = 0`, bloc `[0, "forward"]` | Bloc vide (0 répétition) | `True`, `current_step` incrémenté de 1 |
+| 5 | `current_step = 0`, action vers un mur (RM-06) ou hors grille (RM-01) | Échec en cours d'exécution | `False`, `current_step` inchangé, erreur et étape enregistrées |
+| 6 | `current_step = 0`, bloc invalide (ex. `["wall"]`) | Bloc mal formé | `False`, erreur et étape enregistrées |
+| 7 | Robot déjà sur la case d'arrivée (RM-08) | Programme déjà terminé | `False`, état inchangé |
+| 8 | `current_step = -1` ou `current_step >= len(instructions)` | Étape hors plage (y compris liste vide) | `False`, état inchangé |
+| 9 | `current_step = "0"` / `1.5` / `None` / `True` | Type invalide pour `current_step` | Lève `TypeError` |
+| 10 | `robot = None` ou `level = None` | Robot ou niveau non initialisé | Lève `TypeError` |
+
+# 3. Méthode `run_all()`
 
 **Auteur : Hongkun Yu**
 
 **Classe :** `Program`
 
-**Code source :** [reached()](https://github.com/MedUseer/Dev2Projet-2026-2027/blob/5bb14f0dd010347382c4c5ed25aee55205220f1b/src/main.py#L20)
+**Fichier de la classe :** `src/model/Program.py`  
+**Lien vers la classe :** [run_all()](https://github.com/MedUseer/Dev2Projet-2026-2027/blob/934a2dacd6eb1c4c2bfbcee440296808c6459d41/src/model/Program.py#L293)
 
 ## Spécification PRE/POST
 
 ```python
-def reached(self) -> bool:
+def run_all(self) -> bool:
     """
-    Vérifie si le robot a atteint la position d'arrivée (arrival_position) du niveau.
+    Exécute toutes les instructions du programme dans l'ordre (EF-03.1, RM-03).
 
-    PRE:
-        - Le niveau possède une case d'arrivée définie (arrival_position / RM-08).
-        - La position actuelle du robot (robot.current_position) doit être initialisée.
-    POST:
-        - Compare la position actuelle du robot avec la case d'arrivée du niveau (D-01.3).
-        - Retourne True si les coordonnées correspondent exactement, False dans le cas contraire.
+    PRE :
+        - Aucune.
+
+    POST :
+        - Si la liste d'instructions est vide : ne modifie rien et retourne False.
+        - Exécute les instructions les unes après les autres jusqu'à la fin.
+        - S'arrête immédiatement et retourne False dès qu'une erreur survient (mur RM-06, sortie de grille RM-01, bloc ou action invalide) ; l'erreur et l'étape d'échec sont enregistrées (EF-04.3, EF-04.4).
+        - S'arrête immédiatement et retourne True dès que le robot atteint la case d'arrivée (RM-08).
+        - Retourne True si toutes les instructions se terminent sans erreur.
+
+    Exceptions :
+        - TypeError si le robot ou le niveau vaut None.
+        - TypeError si l'étape courante n'est pas un entier (ou est un booléen).
     """
 ```
 
-## tests unitaires
+## Tests unitaires
 
-### 3.1. validation de la condition d'arrivée
+### 3.1. Validation de l'exécution globale du programme
 
 **Auteur : Hongkun Yu**
 
-**Contexte :** vérification de la position du robot par rapport à l'arrivée (`arrival_position`).
+**Contexte :** exécution complète d'une liste d'instructions via le bouton « Exécution complète » (EF-03.1).
 
-|N°|Position du Robot vs Arrivée (Input)|Output attendu|
-|---|---|---|
-|1|`robot.current_position == level.arrival_position`|`True`|
-|2|`robot.current_position != level.arrival_position`|`False`|
-|3|Position du robot non définie|`TypeError`|
-|4|Niveau sans `arrival_position` configurée|`ValueError`|
+[Code du test unitaire pour la méthode `run_all()`, commence par ligne 233](https://github.com/MedUseer/Dev2Projet-2026-2027/blob/e9551eda533a6a2f4aa9cfb0e9fb04474cd93912/tests/test_Program.py#L233)
 
+| N° | État du programme et du niveau (Input) | Description (Cas testé) | Output (Résultat attendu) |
+|---:|---|---|---|
+| 1 | Liste d'instructions valides (simples, répétitions, conditions) | Exécution complète sans erreur | `True`, toutes les instructions exécutées |
+| 2 | Liste d'instructions atteignant l'arrivée avant la fin (RM-08) | Arrêt dès l'arrivée | `True`, arrêt immédiat sur la case d'arrivée |
+| 3 | Liste contenant un déplacement vers un mur (RM-06) | Collision en cours de route | `False`, arrêt immédiat, erreur et étape enregistrées |
+| 4 | Liste entraînant une sortie de grille (RM-01) | Sortie des limites de la grille | `False`, arrêt immédiat, erreur et étape enregistrées |
+| 5 | Liste d'instructions vide (`[]`) | Programme vide (CA-03.4) | `False`, robot immobile |
+| 6 | `robot = None` ou `level = None` | Robot ou niveau non initialisé | Lève `TypeError` |
