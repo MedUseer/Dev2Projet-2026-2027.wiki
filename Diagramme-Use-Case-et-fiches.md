@@ -1,21 +1,25 @@
 # Diagamme Use Case
 
-<img width="532" height="492" alt="jeu_de_programmation_use_case drawio" src="https://github.com/user-attachments/assets/89abbf01-05c1-4430-b667-cf92cbc0924f" />
+<img width="602" height="552" alt="jeu_de_programmation_use_case drawio (1)" src="https://github.com/user-attachments/assets/1b154d53-7c44-40f5-8358-2d4a858e089a" />
 
 | Version | Date | Modification | Usage IA |
 | ------ | ------ | ------ | ------ |
 | v0.1 | 26/10/2026 | Version initiale | Aucun |
+| v1.0 | 18/12/2026 | Mise en conformité avec le CdC v1.0 | Aucun |
 
-Fichier source : [jeu_de_programmation_use_case.drawio](https://github.com/user-attachments/files/34276155/jeu_de_programmation_use_case.drawio)
+Fichier source : [jeu_de_programmation_use_case.drawio](https://github.com/user-attachments/files/36589122/jeu_de_programmation_use_case.1.drawio)
+
 
 # Fiches Use Case
-> **Remarque**: Ce fiche décrit le processus métier cible complet de ce projet de jeu pédagogique, certaines interactions avancées (telles que la configuration des blocs de boucles et les variables de direction) étant réservées aux versions ultérieures dans le code de base actuel (MVP) main.py.
 
 * [F-01 - Affichage du niveau](#f-01--affichage-du-niveau)
 * [F-02 - Construction du programme](#f-02--construction-du-programme)
-* [F-03 - Exécution du programme](#f-03--exécution-du-programme)
-* [F-04 - Gestion des essais et des retours au joueur](#f-04--gestion-des-essais-et-des-retours-au-joueur)
-* F-05 - Création du niveau : non développés
+* F-03 - Exécution du programme
+    * [F-03a : Exécuter le programme](#f-03a--exécuter-le-programme)
+    * [F-03b : Exécuter une étape du programme](#f-03b--exécuter-une-étape-du-programme)
+* F-04 - Gestion des essais/erreurs et attribution des étoiles
+* F-05 - Création du niveau
+* F-06 - Validation du niveau
 
 ## F-01 : Affichage du niveau
 
@@ -114,13 +118,15 @@ Le joueur assemble, organise et modifie une suite d’instructions destinée à 
 
 ## F-03 : Exécution du programme
 
+## F-03a : Exécuter le programme
 | Version | Auteur | Date | Modification | Usage IA |
 | ------ | ------ | ------ | ------ | ------ |
 | v0.1 | Hongkun |26/10/2026 | Version initiale F-03 | Aide à la redaction: Reformulation des phrases par Gemini 3 |
+| v1.0 | Hongkun | 19/12/2026 | Prise en compte du feedback : distinction entre l'exécution complète (F-03a) et l'exécution pas-à-pas (F-03b), ajout des blocs « Répéter » / « Si … devant / Sinon » et alignement avec le CdC v1.0 | Aide à la rédaction : Reformulation des phrases par Gemini 4 Hydrogen |
 
 ### Résumé
 
-Le joueur lance son programme pour observer les déplacements du robot sur la grille, soit en continu, soit instruction par instruction.
+Le joueur lance l'exécution complète de son programme afin d'enchaîner en une seule fois toutes les instructions dans l'ordre défini et d'observer immédiatement l'état final du robot et de la grille, jusqu'à la fin du programme, l'atteinte de la case d'arrivée ou une erreur.
 
 ### Acteurs
 
@@ -129,33 +135,86 @@ Le joueur lance son programme pour observer les déplacements du robot sur la gr
 
 ### Précondition
 
-* Le niveau est affiché à l’écran (F-01).
-* Le joueur a construit le programme à exécuter (F-02).
+* Le niveau est chargé et affiché à l'écran, avec une position de départ pour le robot et une case d'arrivée définie (F-01, D-01.2, D-01.3).
+* L'espace de construction du programme est disponible (F-02) ; le programme peut être vide (cas traité dès l'étape 1.a).
 
 ### Postconditions
 
-* **En cas de succès** : Les instructions sont exécutées dans l’ordre et les mouvements du robot sont représentés visuellement, le bloc en cours d’exécution est mis en évidence.
-* **En cas d’échec** : Si le programme est vide, aucun déplacement n’est effectué. En cas d’obstacle ou de sortie de grille, l’exécution est interrompue et le cas est traité dans F-04.
+* **En cas de succès** : Toutes les instructions ont été exécutées dans l'ordre défini jusqu'à la fin du programme ou jusqu'à l'atteinte de la case d'arrivée (RM-08). La position et l'orientation du robot ainsi que l'état des gemmes ramassées sont mis à jour à l'écran, et l'état de la tentative est enregistré (D-04). Si la case d'arrivée est atteinte, l'extension F-04 attribue les étoiles (RM-02).
+* **En cas d'échec** : Si le programme est vide ou si le robot est déjà sur la case d'arrivée, aucun déplacement n'est effectué. En cas de collision (RM-06), de sortie de grille (RM-01) ou de bloc invalide, l'exécution s'interrompt immédiatement, l'étape et la cause de l'échec sont enregistrées (D-04) et l'extension F-04 informe le joueur de manière neutre (ENF-03).
 
 ### Scénario nominal
 
-1. Le joueur choisit l’exécution complète ou le mode « Pas suivant ».
-2. Le système exécute les instructions dans l’ordre défini, sans correction automatique (RM-03, ENF-02).
-3. Le système déplace ou oriente le robot selon l'instruction jouée (avancer, tourner à gauche, tourner à droite).
-4. Le système met visuellement en évidence le bloc en cours d’exécution et synchronise sa mise en évidence avec les mouvements du robot.
-5. En mode pas à pas, une seule instruction est exécutée à chaque pression sur « Pas suivant ».
+1. Le joueur lance l'exécution complète de son programme (« Exécution complète », EF-03.1, RM-03).
+2. Le système parcourt et exécute en une seule fois les instructions dans l'ordre défini par le joueur, sans animation ni correction automatique (RM-03, ENF-02).
+3. Pour chaque instruction, le système applique l'action correspondante en interne (avancer, tourner à gauche ou à droite, ramasser une gemme, bloc « Répéter » ou bloc « Si … devant / Sinon » ; EF-03.3 à EF-03.5, EF-03.7, RM-04, RM-07).
+4. Une fois toutes les instructions achevées (ou dès que la case d'arrivée est atteinte, RM-08), le système met à jour l'affichage du plateau avec l'état final et enregistre l'état de la tentative (D-04).
 
 ### Scénarios alternatifs
 
-* **2.a. Programme vide** : le système ne déplace pas le robot (CA-03.4).
-* **2.b. Collision ou sortie de grille** : l’exécution s’arrête et le traitement du retour au joueur est décrit dans F-04.
-* **4.a. Programme vide** : Si le programme ne contient aucune instruction, l'exécution est refusée et aucun déplacement du robot n'est effectué.
+* **1.a. Programme vide** : à l'étape 1, le programme ne contient aucune instruction (CA-03.4). Le système n'effectue aucun déplacement et le cas d'utilisation s'arrête immédiatement.
+* **1.b. Robot déjà sur la case d'arrivée** : à l'étape 1, le robot se trouve déjà sur la case d'arrivée (RM-08). Aucune nouvelle action n'est lancée ; le cas d'utilisation s'arrête immédiatement.
+* **3.a. Bloc invalide (ex. bloc « Répéter » vide)** : à l'étape 3, un bloc mal formé est détecté (voir F-02, alternative 6.b). Le système interrompt immédiatement l'exécution, enregistre l'étape d'échec (D-04) et déclenche l'extension F-04.
+* **3.b. Collision avec un mur** : à l'étape 3, une instruction « Avancer » dirige le robot vers un mur (RM-06, D-01.4). Le système interrompt immédiatement l'exécution, enregistre l'erreur et l'étape (D-04) et déclenche l'extension F-04.
+* **3.c. Sortie des limites de la grille** : à l'étape 3, une instruction « Avancer » tente de faire sortir le robot de la grille (RM-01, D-01.1). Le système interrompt immédiatement l'exécution, enregistre l'erreur et l'étape (D-04) et déclenche l'extension F-04.
+* **4.a. Case d'arrivée atteinte avant la fin du programme** : dès que le robot atteint la case d'arrivée (RM-08), les instructions restantes sont ignorées, l'affichage final est mis à jour et le système déclenche l'extension F-04 pour le calcul des étoiles (RM-02).
 
 ### Traçabilité
 
-* **Exigences couvertes** : EF-03.1 à EF-03.7.
-* **Règles métier appliquées** : RM-03 et RM-04.
-* **Données impliquées** : programme du joueur et données de niveau nécessaires à l’exécution.
+* **Exigences couvertes** : EF-03.1, EF-03.3 à EF-03.5 et EF-03.7 (critères d'acceptation CA-03.2, CA-03.4, CA-03.5).
+* **Règles métier appliquées** : RM-01, RM-02 (via F-04), RM-03, RM-04, RM-06, RM-07 et RM-08.
+* **Exigences non fonctionnelles liées** : ENF-02 et ENF-03.
+* **Données impliquées** : D-01.1 à D-01.5 (lecture), D-03 Programmes (lecture), D-04 Tentatives / Essais (écriture).
+
+## F-03b : Exécuter une étape du programme
+
+| Version | Auteur | Date | Modification | Usage IA |
+| ------ | ------ | ------ | ------ | ------ |
+| v1.0 | Hongkun | 19/12/2026 | Création suite au feedback demandant de distinguer l'exécution pas-à-pas (EF-03.2) de l'exécution complète (F-03a) | Aide à la rédaction : Reformulation des phrases par Gemini 4 Hydrogen |
+
+### Résumé
+
+Le joueur exécute son programme une seule action élémentaire à la fois (« Pas suivant ») afin d'observer précisément l'effet de chaque instruction et de repérer plus facilement ses erreurs.
+
+### Acteurs
+
+* **Acteur principal** : Joueur
+* **Acteurs secondaires** : Aucun
+
+### Précondition
+
+* Le niveau est chargé et affiché à l'écran, avec une position de départ pour le robot et une case d'arrivée définie (F-01, D-01.2, D-01.3).
+* L'espace de construction du programme est disponible (F-02) ; le programme peut être vide (cas traité dès l'étape 1.a).
+
+### Postconditions
+
+* **En cas de succès** : Une seule action élémentaire a été exécutée, le bloc concerné est mis en évidence (EF-03.6), la grille et l'avancement du programme sont mis à jour (D-04), et l'exécution reste en attente de la prochaine demande du joueur. Si la case d'arrivée est atteinte, l'extension F-04 attribue les étoiles (RM-02).
+* **En cas d'échec** : Si le programme est vide, déjà terminé ou si le robot est sur la case d'arrivée, aucun déplacement n'est effectué. En cas de collision (RM-06), de sortie de grille (RM-01) ou de bloc invalide, l'exécution s'arrête et l'extension F-04 informe le joueur de manière neutre (ENF-03).
+
+### Scénario nominal
+
+1. Le joueur déclenche l'exécution d'une étape (« Pas suivant », EF-03.2, RM-03).
+2. Le système identifie la prochaine action élémentaire à exécuter dans l'ordre du programme (en dépliant un bloc « Répéter » ou en évaluant la condition d'un bloc « Si … devant / Sinon » si nécessaire ; RM-04, EF-03.7).
+3. Le système met visuellement en évidence le bloc correspondant (EF-03.6) et exécute cette unique action (avancer, tourner à gauche ou à droite, ramasser une gemme ; EF-03.3 à EF-03.5, RM-07) sans correction automatique (ENF-02).
+4. Le système met à jour l'affichage du plateau et l'état de la tentative (D-04), puis fait avancer l'indicateur de progression lorsque l'instruction ou le bloc courant est terminé. Le système s'arrête ensuite en attente de l'appui suivant.
+
+### Scénarios alternatifs
+
+* **1.a. Programme vide** : à l'étape 1, le programme ne contient aucune instruction (CA-03.4). Le système n'effectue aucun déplacement et le cas d'utilisation s'arrête immédiatement.
+* **1.b. Fin du programme atteinte** : à l'étape 1, toutes les instructions ont déjà été exécutées. Aucune action n'est effectuée ; le cas d'utilisation s'arrête immédiatement.
+* **1.c. Robot déjà sur la case d'arrivée** : à l'étape 1, le robot se trouve déjà sur la case d'arrivée (RM-08). Aucune action n'est effectuée ; le cas d'utilisation s'arrête immédiatement.
+* **2.a. Branche conditionnelle vide** : à l'étape 2, la branche « Si » ou « Sinon » retenue ne contient aucune instruction (EF-03.7). Le système passe à l'instruction suivante sans erreur ni déplacement.
+* **2.b. Bloc invalide (ex. bloc « Répéter » vide)** : à l'étape 2, un bloc mal formé est détecté (voir F-02, alternative 6.b). Le système interrompt l'exécution, enregistre l'étape d'échec (D-04) et déclenche l'extension F-04.
+* **3.a. Collision avec un mur** : à l'étape 3, l'action « Avancer » dirige le robot vers un mur (RM-06, D-01.4). Le système interrompt l'exécution, enregistre l'erreur et l'étape (D-04) et déclenche l'extension F-04.
+* **3.b. Sortie des limites de la grille** : à l'étape 3, l'action « Avancer » tente de faire sortir le robot de la grille (RM-01, D-01.1). Le système interrompt l'exécution, enregistre l'erreur et l'étape (D-04) et déclenche l'extension F-04.
+* **4.a. Case d'arrivée atteinte** : à l'étape 4, l'action amène le robot sur la case d'arrivée (RM-08). L'exécution s'arrête immédiatement et l'extension F-04 attribue les étoiles (RM-02).
+
+### Traçabilité
+
+* **Exigences couvertes** : EF-03.2 à EF-03.7 (critères d'acceptation CA-03.1 à CA-03.5).
+* **Règles métier appliquées** : RM-01, RM-02 (via F-04), RM-03, RM-04, RM-06, RM-07 et RM-08.
+* **Exigences non fonctionnelles liées** : ENF-02 et ENF-03.
+* **Données impliquées** : D-01.1 à D-01.5 (lecture), D-03 Programmes (lecture), D-04 Tentatives / Essais (écriture).
 
 
 
