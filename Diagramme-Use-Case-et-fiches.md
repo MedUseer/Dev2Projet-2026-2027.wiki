@@ -25,11 +25,14 @@ Fichier source : [jeu_de_programmation_use_case.drawio](https://github.com/user-
 
 | Version | Auteur | Date | Modification | Usage IA |
 | ------ | ------ | ------ | ------ | ------ |
-| v0.1 | Mehdi |26/10/2026 | Version initiale F-01 | Aide à la redaction: Reformulation des phrases par Gemini 3 |
+| v0.1 | Mehdi | 26/10/2026 | Version initiale F-01 | Aide à la rédaction : reformulation des phrases par Gemini 3 |
+| v0.2 | Mehdi | 05/12/2026 | Adaptation de la fiche en fonction de l'évolution du projet | Reformulation des phrases par Claude (Anthropic, modèle Opus 5.5) |
+| v0.3 | Mehdi | 10/12/2026 | Alignement sur la grille d'évaluation et sur le code de `main` | Reformulation par Claude (Anthropic, modèle Opus 5.5), relue par l'auteur |
+| v0.4 | Mehdi | 16/12/2026 | Mise à jour selon le code de `main` du 16/12 | Reformulation par Claude (Anthropic, modèle Opus 5.5), relue par l'auteur |
 
 ### Résumé
 
-Le joueur souhaite démarrer un niveau et visualiser les éléments graphiques et interactifs nécessaires à sa résolution.
+Le joueur saisit son pseudo et choisit un niveau enregistré dans le launcher, puis le système reconstruit ce niveau et ouvre la fenêtre de jeu qui affiche le titre, le compteur d'instructions, la grille avec tous ses éléments, les instructions autorisées et les boutons d'exécution.
 
 ### Acteurs
 
@@ -38,31 +41,38 @@ Le joueur souhaite démarrer un niveau et visualiser les éléments graphiques e
 
 ### Précondition
 
-* Le système a initialisé un niveau de jeu (ou un niveau par défaut est chargé).
+* Le jeu est installé sur un ordinateur de la bibliothèque (ENF-08) et le launcher (`game.py`) est lancé depuis le dossier `src`, qui contient le fichier `data/level_record.json`.
 
 ### Postconditions
 
-* **En cas de succès** : Le niveau est affiché avec la grille, le robot à sa position de départ, la case d’arrivée, les murs, les gemmes, le titre et les instructions autorisées. Le compteur d’instructions est initialisé.
-* **En cas d’échec** : Le niveau ne peut pas être affiché correctement, le système informe le joueur de l’échec du chargement.
+* **En cas de succès** : la fenêtre de jeu est ouverte et affiche le titre du niveau choisi, le compteur d'instructions « 0/maximum », la grille aux dimensions du niveau avec le robot orienté vers le haut à sa position de départ, la case d'arrivée, les murs et les gemmes à leurs positions, uniquement les blocs d'instructions autorisés, et les boutons « lancement complet » et « pas suivant ». Le pseudo du joueur est transmis au jeu, pour enregistrer son résultat s'il réussit le niveau (F-04, D-02).
+* **En cas d'échec** : aucune fenêtre de jeu n'est ouverte et le joueur reste sur le launcher.
 
 ### Scénario nominal
 
-1. Le joueur sélectionne et lance un niveau.
-2. Le système affiche la grille aux dimensions configurées, comprises entre 5×5 et 10×10 (RM-01, D-01.1).
-3. Le système affiche le robot à sa position de départ, la case d’arrivée, les murs et les gemmes (D-01.2 à D-01.5).
-4. Le système affiche le titre du niveau et uniquement les blocs d’instructions autorisés (EF-01.4, EF-01.5, RM-04).
-5. Le système affiche le compteur d’instructions utilisées et la limite applicable au programme (EF-01.6 et contraintes du niveau).
+1. Le joueur ouvre le launcher (`game.py`).
+2. Le système lit les niveaux enregistrés dans `data/level_record.json` et affiche la liste de leurs titres (D-01).
+3. Le joueur saisit son pseudo (D-02).
+4. Le joueur sélectionne un niveau dans la liste et clique sur « Jouer » (`select_level()`).
+5. Le système retrouve le niveau dont le titre correspond à la sélection et lance la partie avec ce niveau et le pseudo (`player_presenter.start_game(level_data, pseudo)`).
+6. Le système reconstruit le niveau et sa grille à partir des données enregistrées (`player_presenter.build_level(level_data)` → `Level`, `Grid`), puis place le robot sur sa case de départ, orienté vers le haut (`Robot(start_position, "up")`).
+7. Le système affiche le titre du niveau et le compteur d'instructions « 0/maximum » (`GameInterface.create_header(title, False, None, max_instructions, 0)`, EF-01.4, EF-01.6).
+8. Le système affiche la grille aux dimensions du niveau, avec le robot et sa direction, la case d'arrivée, les murs et les gemmes (`create_grid_main(grid)`, RM-01, EF-01.1 à EF-01.3).
+9. Le système affiche uniquement les blocs d'instructions autorisés pour le niveau (`create_instructions_allowed_main(instructions_allowed)`, RM-04, EF-01.5).
+10. Le système affiche les boutons « lancement complet » et « pas suivant » (`create_start_program_footer()`). Le joueur peut construire son programme (F-02).
 
 ### Scénarios alternatifs
 
-* **2.a.** : Si le niveau ne peut pas être chargé, le joueur est informé de l’erreur. Le comportement exact de l’erreur de chargement n’est pas détaillé dans les exigences.
-* **5.a.** : Le niveau n’autorise qu’un sous-ensemble des instructions : seuls les blocs autorisés sont proposés.
+* **2.a. Aucun niveau enregistré (échec)** : à l'étape 2, le fichier `data/level_record.json` contient une liste vide (D-01). La liste des niveaux reste vide : le joueur ne peut sélectionner aucun niveau et le clic sur « Jouer » n'a aucun effet. Fin du cas d'utilisation : la formatrice doit d'abord créer un niveau (F-05).
+* **2.b. Fichier des niveaux absent ou illisible (échec)** : à l'étape 2, le fichier `data/level_record.json` n'existe pas ou ne contient pas un JSON valide. Le launcher s'arrête sur une erreur Python (`FileNotFoundError` ou `JSONDecodeError`), sans message pour le joueur. Fin du cas d'utilisation.
+* **4.a. Aucun niveau sélectionné ou pseudo vide (échec)** : à l'étape 4, le joueur clique sur « Jouer » sans avoir sélectionné de niveau, ou sans avoir saisi de pseudo (les espaces seuls ne comptent pas). Le système ne lance aucune partie, car la progression doit être associée à un nom (D-02). Retour à l'étape 3.
 
 ### Traçabilité
 
 * **Exigences couvertes** : EF-01.1 à EF-01.6.
-* **Règles métier appliquées** : RM-01 et RM-04.
-* **Données impliquées** : D-01.1 à D-01.6 (lecture).
+* **Règles métier appliquées** : RM-01 (dimensions de la grille), RM-04 (instructions autorisées).
+* **Données impliquées** : D-01.1 à D-01.6 (lecture, `data/level_record.json`), D-02 Joueurs (pseudo transmis au jeu ; le résultat est enregistré dans `data/player_record.json` à la réussite du niveau, voir F-04).
+* **Classes et méthodes impliquées** : `game.py` (`select_level()`), `player_presenter` (`start_game(level_data, pseudo)`, `build_level(level_data)`), `Level`, `Grid`, `Robot`, `GameInterface` (`create_header()`, `create_grid_main()`, `create_instructions_allowed_main()`, `create_start_program_footer()`).
 
 
 
