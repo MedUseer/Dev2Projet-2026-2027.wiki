@@ -72,7 +72,7 @@ Le joueur souhaite démarrer un niveau et visualiser les éléments graphiques e
 | ------ | ------ | ------ | ------ | ------ |
 | v0.1 | Maxime |28/10/2026 | Version initiale F-02 | Aide à la redaction: Reformulation des phrases par Gemini 3 |
 | v0.2 | Maxime |05/12/2026| Modification suivant le feedback | Aide à la redaction: Reformulation des phrases par Claude (Anthropic) Opus 5.5 |
-| v1.0 | Maxime | 20/12/2026 | Vérification avec la grille d'évaluation et le code final (`GameInterface`, `player_presenter`, `Program`) : préconditions et postconditions vérifiables, ajout des blocs « Répéter » et « Si … devant / Sinon » (EF-02.5, EF-02.6), alternatives rattachées à leur étape avec retour, correction des cas « programme vide », « Répéter vide » et « trop d'instructions », ajout des écarts avec le CdC | Vérification et reformulation par Claude (Anthropic) Opus 5.5 |
+| v1.0 | Maxime | 20/12/2026 | Vérification avec la grille d'évaluation et le code final | Reformulation par Claude (Anthropic) Opus 5.5 |
 
 ### Résumé
 
