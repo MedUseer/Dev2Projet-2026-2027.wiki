@@ -253,6 +253,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 **Classe :** `LevelResult`
 
 **Fichier de la classe :** `src/model/LevelResult.py`
+
 **Lien vers la méthode :** [calculate_stars()](https://github.com/MedUseer/Dev2Projet-2026-2027/blob/d7714dd70686a2ba562d235aa36a840de0a62f23/src/model/LevelResult.py#L37)
 
 ### Spécification PRE/POST
@@ -319,6 +320,7 @@ def calculate_stars(self, level: Level) -> int:
 **Classe :** `LevelResult`
 
 **Fichier de la classe :** `src/model/LevelResult.py`
+
 **Lien vers la méthode :** [is_better_than()](https://github.com/MedUseer/Dev2Projet-2026-2027/blob/d7714dd70686a2ba562d235aa36a840de0a62f23/src/model/LevelResult.py#L83)
 
 **Rôle dans F-04 :** quand un élève réussit un niveau qu'il avait déjà réussi, `save_result()` (module `result_storage`) appelle cette méthode pour savoir s'il faut remplacer l'ancien résultat. Ainsi, la progression enregistrée (D-02) garde toujours le meilleur essai, et un essai moins bon ne fait jamais perdre d'étoiles à l'élève (ENF-03).
@@ -375,6 +377,7 @@ def is_better_than(self, other: "LevelResult") -> bool:
 **Classe :** `LevelResult` (méthode statique)
 
 **Fichier de la classe :** `src/model/LevelResult.py`
+
 **Lien vers la méthode :** [from_dict()](https://github.com/MedUseer/Dev2Projet-2026-2027/blob/d7714dd70686a2ba562d235aa36a840de0a62f23/src/model/LevelResult.py#L97)
 
 **Rôle dans F-04 :** les résultats des joueurs sont enregistrés dans `data/player_record.json` sous forme de dictionnaires (`to_dict()`). Pour comparer un nouvel essai avec l'ancien, `save_result()` et `load_result()` recréent l'ancien résultat avec `from_dict()`, puis appellent `is_better_than()`.
