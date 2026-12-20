@@ -239,11 +239,6 @@ Les tests unitaires sont implémentés dans le fichier `tests/test_Grid.py`. Pou
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-
-
-# Maxime Bauduin
-
-
 | Version | Auteur | Date | Modification | Usage IA |
 | ------ | ------ | ------ | ------ | ------ |
 | v0.1 | Maxime | 25/11/2026 | Version initiale : `is_position_valid()`, `report_failure()`, `calculate_stars()` | Aide à la rédaction : Claude (Anthropic) Opus 5.5 |
