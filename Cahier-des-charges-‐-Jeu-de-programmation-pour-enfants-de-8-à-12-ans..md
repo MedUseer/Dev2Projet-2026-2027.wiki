@@ -330,6 +330,46 @@ Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors 
 
 **Données impliquées** : D-01.1, D-01.4, D-01.6 (dimensions de la grille, positions des murs et la liste des instructions autorisées)
 
+---
+
+### F-06 — Validation et test de la solution de référence d'un niveau
+
+| | |
+|---|---|
+| **Auteur** | Mehdi - Robin - Hongkun - Maxime |
+| **Acteur(s)** | Formatrice |
+| **Priorité** | Indispensable |
+
+**Description**
+
+Cette fonctionnalité permet à la formatrice de vérifier qu'un niveau qu'elle vient de créer (F-05) est faisable avant de le partager à ses élèves. Une fois le niveau paramétré, elle construit un programme avec les blocs d'instructions (F-02) et l'exécute en continu ou pas à pas (F-03), exactement comme un élève. Les mêmes messages d'erreur neutres sont affichés en cas de mur ou de sortie de grille (F-04). Lorsque le robot atteint l'arrivée, ce programme devient la solution de référence : son nombre d'instructions sert au calcul des étoiles (RM-02). Si la formatrice réussit plusieurs fois, le jeu garde la solution la plus courte. Le niveau ne peut être enregistré que s'il a été réussi au moins une fois ; il est alors ajouté à la liste des niveaux proposés aux élèves.
+
+**Exigences**
+
+| ID | Exigence |
+|---|---|
+| **EF-06.1** | Après le paramétrage du niveau, le jeu doit permettre à la formatrice de construire un programme et de l'exécuter avec les boutons « Exécution complète » et « Pas suivant » (RM-03). |
+| **EF-06.2** | Le jeu doit refuser l'exécution d'un programme de test qui dépasse le nombre maximal d'instructions du niveau (D-01.7). |
+| **EF-06.3** | Le jeu doit afficher le résultat du test : arrivée atteinte, collision avec un mur ou sortie de grille avec l'étape concernée, ou robot non arrivé (RM-06, RM-08). |
+| **EF-06.4** | Le jeu doit remettre le niveau dans son état initial avant chaque nouveau test. |
+| **EF-06.5** | Lorsque le test réussit, le jeu doit retenir le nombre d'instructions du programme comme solution de référence ; si un test plus court réussit ensuite, cette valeur est remplacée (RM-02, D-01.9). |
+| **EF-06.6** | Le jeu doit permettre à la formatrice d'enregistrer le niveau via le bouton « enregistrer le niveau ». |
+| **EF-06.7** | Le jeu doit refuser l'enregistrement si le paramétrage du niveau n'est pas terminé. |
+| **EF-06.8** | Le jeu doit refuser l'enregistrement si le niveau n'a jamais été réussi en test. |
+| **EF-06.9** | Le jeu doit refuser l'enregistrement si un niveau avec le même titre existe déjà. |
+| **EF-06.10** | Le jeu doit enregistrer le niveau dans son état initial (et non dans l'état laissé par le dernier test) dans le fichier des niveaux (D-01), afin qu'il apparaisse dans la liste des niveaux du lanceur. |
+
+**Critères d'acceptation**
+
+- **CA-06.1 :** Si le niveau autorise 10 instructions maximum et que la formatrice lance un programme de 12 instructions, alors l'exécution ne démarre pas et le jeu affiche « Ton programme dépasse la limite de 10 instructions. »
+- **CA-06.2 :** Si le programme de test fait avancer le robot dans un mur à la 3e instruction, alors l'exécution s'arrête et le jeu affiche que le robot s'est cogné dans un mur à l'étape 3 (RM-06).
+- **CA-06.3 :** Après un test qui s'est terminé, lorsque la formatrice relance un programme, alors le robot repart de sa case de départ, et les gemmes et les murs sont à leur position initiale.
+- **CA-06.4 :** Si la formatrice réussit le niveau avec 7 instructions puis avec 5 instructions, alors la solution de référence est de 5 instructions ; un élève qui réussit avec 5 instructions obtiendra 3 étoiles (RM-02).
+- **CA-06.5 :** Si la formatrice clique sur « enregistrer le niveau » sans avoir réussi un test, alors le niveau n'est pas enregistré et le jeu affiche « Réussis ton niveau au moins une fois avant de l'enregistrer (ça définit les étoiles). »
+- **CA-06.6 :** Si un niveau intitulé « Niveau 1 » existe déjà et que la formatrice enregistre un nouveau niveau avec le même titre, alors le jeu affiche « Un niveau avec ce titre existe déjà, impossible d'enregistrer. »
+- **CA-06.7 :** Si le niveau a été réussi en test et que son titre est nouveau, lorsque la formatrice clique sur « enregistrer le niveau », alors le jeu affiche « enregistrement réussi !!! » et le niveau apparaît dans la liste du lanceur au prochain démarrage du jeu, avec le robot sur sa case de départ.
+
+**Données impliquées** : D-01 (niveau complet, dont D-01.9 : nombre d'instructions de la solution de référence), D-03 (programme de test de la formatrice), D-04 (résultat des essais de test)
 
 
 ### 3.2 Exigences non fonctionnelles 
