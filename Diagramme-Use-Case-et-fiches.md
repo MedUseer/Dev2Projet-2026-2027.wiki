@@ -71,50 +71,55 @@ Le joueur souhaite démarrer un niveau et visualiser les éléments graphiques e
 | Version | Auteur | Date | Modification | Usage IA |
 | ------ | ------ | ------ | ------ | ------ |
 | v0.1 | Maxime |28/10/2026 | Version initiale F-02 | Aide à la redaction: Reformulation des phrases par Gemini 3 |
-| v0.2 | Maxime |05/12/2026| Modification suivant le feedback | Aide à la redaction: Reformulation des phrases par Claude (Antrhopic) Opus 5.5 |
+| v0.2 | Maxime |05/12/2026| Modification suivant le feedback | Aide à la redaction: Reformulation des phrases par Claude (Anthropic) Opus 5.5 |
+| v1.0 | Maxime | 20/12/2026 | Vérification avec la grille d'évaluation et le code final (`GameInterface`, `player_presenter`, `Program`) : préconditions et postconditions vérifiables, ajout des blocs « Répéter » et « Si … devant / Sinon » (EF-02.5, EF-02.6), alternatives rattachées à leur étape avec retour, correction des cas « programme vide », « Répéter vide » et « trop d'instructions », ajout des écarts avec le CdC | Vérification et reformulation par Claude (Anthropic) Opus 5.5 |
 
 ### Résumé
 
-Le joueur assemble, organise et modifie une suite d’instructions destinée à déplacer le robot sur la grille.
+Le joueur assemble, organise et modifie, par glisser-déposer, la suite de blocs d'instructions qui déplacera le robot sur la grille.
 
 ### Acteurs
 
 * **Acteur principal** : Joueur
 * **Acteurs secondaires** : Aucun
 
-### Précondition
+### Préconditions
 
-* Le niveau est affiché à l’écran (F-01).
+* Le niveau est affiché à l'écran (F-01) : la zone « instructions autorisées » contient uniquement les blocs autorisés du niveau (D-01.6).
+* La zone « programme » contient au moins un emplacement vide.
 
 ### Postconditions
 
-* **En cas de succès** : Le programme du joueur est mis à jour avec les blocs autorisés, dans l’ordre choisi.
-* **En cas d’échec** : Le programme reste inchangé si l’action demandée ne peut pas être effectuée.
+* **En cas de succès** : la zone « programme » contient les blocs déposés par le joueur, dans l'ordre choisi. Au lancement, `get_instructions()` retourne la liste correspondante, par exemple `["a", [3, "a", "d"], ["mur", ["g"], ["a"]]]` (D-03).
+* **En cas d'échec** : la zone « programme » est inchangée (le bloc relâché au mauvais endroit n'est pas ajouté), ou le programme est conservé mais pas exécuté (programme vide ou trop d'instructions).
 
 ### Scénario nominal
 
-1. Le système affiche les blocs d'instructions disponible pour le niveau (RM-04, EF-01.5).
-2. Le joueur sélectionne et fait glisser un bloc d’instruction parmi ceux autorisés pour le niveau (RM-04, EF-01.5).
-3. Le joueur ajoute le bloc ou il le souhaite à son programme. (EF-02.1).
-4. Le système conserve l’ordre séquentiel défini par le joueur (RM-03, EF-02.4).
-5. Le système actualise l’affichage du programme et le compteur d’instructions.
-6. Le joueur lance l'exécution (F-03): le système lit les blocs de la zone "programme" dans l'ordre choisit par le joueur. 
+1. Le système affiche les blocs autorisés du niveau dans la zone « instructions autorisées » (RM-04, EF-01.5, D-01.6).
+2. Le joueur maintient le clic gauche sur un bloc autorisé et le fait glisser ; une copie du bloc suit la souris.
+3. Le joueur relâche le bloc sur un emplacement vide de la zone « programme » (EF-02.1).
+4. Le système place le bloc dans cet emplacement. Si c'était le dernier emplacement, il ajoute un nouvel emplacement vide en dessous : l'ordre des blocs de haut en bas est l'ordre d'exécution (RM-03, EF-02.4).
+5. Le joueur répète les étapes 2 à 4 jusqu'à ce que son programme soit complet.
+6. Le joueur lance l'exécution (F-03). Le système lit les blocs de haut en bas (`get_instructions()`), compte les instructions (`count_instructions()`) et met à jour le compteur « instructions en cours x/max » (EF-01.6).
 
 ### Scénarios alternatifs
 
-* **2.a. Le nombre maximal d’instructions du niveau est atteint** : le système doit empêcher le joueur de pouvoir ajouter autant d’instructions qu’il le souhaite.
-* **3.a. Bloc relâché en dehors d'une zone de dépôt : à l'étape 3, le joueur relâche le bloc ailleurs que sur la zone « programme » ou sur l'intérieur d'un bloc « Répéter ». Le système supprime la copie du bloc et n'ajoute rien : le programme reste inchangé. Retour à l'étape 2.
-* **5.a. Supprimer un bloc : à l'étape 5, le joueur fait un clic droit sur un bloc du programme. Le système supprime ce bloc, avec tout son contenu s'il s'agit d'un bloc « Répéter » ou « Si ». Les autres blocs conservent leur ordre (EF-02.3, CA-02.2). Reprise à l'étape 5.
-* **6.a. Programme vide : à l'étape 6, la zone « programme » ne contient aucun bloc. Program.set_instructions() renvoie False et aucune instruction n'est exécutée (CA-03.4). Retour à l'étape 2.
-* **6.b. Bloc « Répéter » vide : à l'étape 6, un bloc « Répéter » ne contient aucune instruction. Il est transmis sous la forme [nombre_de_répétitions], puis refusé à l'exécution avec le message « Invalid block » (F-03, F-04). Retour à l'étape 2 pour compléter le bloc.
+* **3.a. Bloc relâché en dehors d'une zone de dépôt** : à l'étape 3, le joueur relâche le bloc ailleurs que sur un emplacement de la zone « programme » ou de l'intérieur d'un bloc « Répéter » ou « Si ». Le système supprime la copie et n'ajoute rien : le programme reste inchangé. Retour à l'étape 2.
+* **3.b. Emplacement déjà occupé** : à l'étape 3, le joueur relâche le bloc sur un emplacement qui contient déjà un bloc (un seul bloc par emplacement). Le système supprime la copie et n'ajoute rien. Retour à l'étape 2.
+* **4.a. Bloc « Répéter »** : à l'étape 4, le bloc déposé est « Répéter » (RM-04). Le système crée un bloc avec un compteur (de 1 à 99, valeur 1 par défaut) et une zone intérieure vide. Le joueur choisit le nombre de répétitions et dépose des blocs dans la zone intérieure en reprenant les étapes 2 à 4 (EF-02.5, CA-02.3). Une valeur qui n'est pas un nombre est lue comme 1. Retour à l'étape 5.
+* **4.b. Bloc « Si … devant / Sinon »** : à l'étape 4, le bloc déposé est « Si … devant / Sinon » (RM-04). Le système crée un bloc avec une liste de conditions (« gemme » par défaut, ou « mur »), une zone « Si » et une zone « Sinon ». Le joueur choisit la condition et dépose des blocs dans chaque zone en reprenant les étapes 2 à 4 (EF-02.6). Les blocs « Répéter » et « Si » peuvent être placés l'un dans l'autre (CA-02.5). Retour à l'étape 5.
+* **5.a. Supprimer un bloc** : à l'étape 5, le joueur fait un clic droit sur un bloc du programme (sur le titre pour un bloc « Répéter » ou « Si »). Le système supprime ce bloc avec tout son contenu ; son emplacement redevient vide et les autres blocs gardent leur position (EF-02.3, CA-02.2). Retour à l'étape 5.
+* **5.b. Déplacer un bloc** : à l'étape 5, le joueur veut changer la place d'un bloc (EF-02.2). Un bloc du programme ne peut pas être glissé directement : le joueur le supprime (5.a) puis dépose le même bloc à la nouvelle place, par exemple dans l'emplacement resté vide. Retour à l'étape 2.
+* **6.a. Programme vide** : à l'étape 6, la zone « programme » ne contient aucun bloc. `get_instructions()` retourne `[]`, le système ne lance rien et n'affiche aucun message ; le robot ne bouge pas (CA-03.4). Retour à l'étape 2.
+* **6.b. Trop d'instructions** : à l'étape 6, le nombre d'instructions dépasse le maximum du niveau (D-01.7). Le système affiche « Ton programme dépasse la limite de {max} instructions. » et n'exécute pas le programme, qui reste inchangé. Retour à l'étape 5 pour supprimer des blocs (5.a).
+* **6.c. Bloc « Répéter » vide** : à l'étape 6, un bloc « Répéter » ne contient aucune instruction. Il est transmis sous la forme `[nombre_de_répétitions]` et compte pour 1 instruction ; à l'exécution, il est ignoré sans message d'erreur et le robot ne bouge pas pour ce bloc (F-03). Le cas d'utilisation se poursuit normalement.
 
 ### Traçabilité
 
-* **Exigences couvertes** : EF-02.1, EF-02.3, EF-02.4
+* **Exigences couvertes** : EF-02.1 à EF-02.6,EF-01.5 et EF-01.6.
 * **Règles métier appliquées** : RM-03 et RM-04.
-* **Données impliquées** : D-01.6 (lecture), D-03 Programmes (écriture).
-
-
+* **Exigences non fonctionnelles liées** : ENF-01 et ENF-04.
+* **Données impliquées** : D-01.6 et D-01.7, D-03 Programmes.
 
 ## F-03 : Exécution du programme
 
