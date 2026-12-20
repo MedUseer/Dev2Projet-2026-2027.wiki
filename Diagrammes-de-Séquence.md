@@ -1,22 +1,135 @@
-# Diagramme de séquence — F-01 « Affichage du niveau »
+# Diagramme de séquence — F-05 « Création d'un niveau »
 
-### Auteur: Mehdi
+### Auteur : Mehdi
+
+| Version | Date | Modification | Usage IA |
+| ------ | ------ | ------ | ------ |
+| v0.1 | 05/12/2026 | Version initiale | Mise au format Mermaid et reformulation de certaines phrases par Claude (Anthropic, modèle Opus 5.5) |
+| v0.2 | 10/12/2026 | Explications complétées selon la grille d'évaluation | Mise au format Mermaid et reformulation de certaines phrases par Claude (Anthropic, modèle Opus 5.5) |
+| v0.3 | 16/12/2026 | Mise à jour selon le code du main | Mise au format Mermaid et reformulation de certaines phrases par Claude (Anthropic, modèle Opus 5.5) |
+
+Le diagramme ci-dessous (au format Mermaid) décrit le cas d'utilisation **F-05 « Outil de création et de paramétrage des niveaux »**, dont l'acteur principal est la formatrice. Il vérifie que l'architecture du projet permet de réaliser ce scénario : chaque message correspond à une méthode, une propriété ou une fonction existante des classes `Level`, `Grid`, `Instruction` et `GameInterface`, ou du présentateur `level_presenter`, telles qu'elles figurent dans le diagramme de classes.
+
+Il illustre aussi la répartition des responsabilités du modèle MVP (Modèle - Vue - Présentateur) : le modèle vérifie les règles métier, la vue affiche, et le présentateur fait le lien entre les deux et avec la formatrice.
+
+## Scénario nominal : création, test et enregistrement d'un niveau
+
+Ce diagramme suit le scénario nominal de F-05 : la formatrice répond aux questions de l'outil une par une, voit le niveau se construire à l'écran, le teste, puis l'enregistre.
+
+**Déroulement.** Le présentateur (`level_presenter`) pose successivement chaque question dans la console : le titre, les dimensions de la grille, la case de départ du robot, la case d'arrivée, les instructions autorisées, le nombre maximal d'instructions, puis la position de chaque gemme et de chaque mur. La formatrice tape sa réponse, que le présentateur récupère et transmet au modèle (`Level`, `Grid` ou `Instruction`), par exemple avec `set_element_grid(row, col, "wall")` pour placer un mur. Si la réponse est valide, le modèle est mis à jour et le présentateur demande à la vue (`GameInterface`) de redessiner la grille avec `create_grid_main()`. La formatrice voit alors l'élément apparaître immédiatement (EF-05.13). Si la réponse est invalide, le modèle lève une exception, que le présentateur attrape pour afficher un message explicatif et reposer la même question (EF-05.12).
+
+Une fois toutes les informations saisies, la formatrice **teste son niveau** dans la même fenêtre : elle construit un programme et le lance avec les boutons d'exécution (`send_and_run()`), et peut recommencer avec `restart_level()`. Le premier test réussi, puis chaque test réussi avec moins d'instructions, fixe le nombre d'instructions de la solution de référence (`Level.reference_solution_instructions_count`), qui sert au calcul des étoiles (RM-02). Ce test relève de F-06 et n'est pas détaillé dans ce diagramme.
+
+Enfin, la formatrice clique sur le bouton « enregistrer le niveau » de la vue, qui appelle `record_level()`. Le présentateur vérifie que le niveau est complet, qu'il a été réussi au moins une fois en test, et qu'aucun niveau ne porte déjà ce titre, puis il ajoute le niveau au fichier `level_record.json` (EF-05.14).
+
+## Correspondance entre les messages et le code
+
+Le diagramme utilise des messages génériques pour rester lisible. Le tableau ci-dessous indique, pour chaque message, la méthode réelle appelée dans le code de la branche `main`, avec ses paramètres et son retour, telle qu'elle figure dans le diagramme de classes.
+
+| N° | Message du diagramme | Méthode réelle (paramètres → retour) |
+|---|---|---|
+| 1 | `input(question)` | `input("Titre du niveau : ")`, `input("Dimensions pour la grille (ex. 5x5) : ")`, `input("Position de départ du robot (ex. 2,2) : ")`, etc. → `str` |
+| 4 | `answer` | réponse découpée par `utils.parsing(element, spliter)` → `tuple` (`(height, width)` ou `(row, col)`) |
+| 5 | `update the level` | selon la question : `Level.title(value)` ; `Grid(height, width)` puis `Grid.init_grid()` ; `Grid.set_element_grid(row, col, type_cell)` avec `type_cell` valant `"up"` (le robot, orienté vers le haut), `"arrival"`, `"gem"` ou `"wall"` ; `Instruction.add_instructions(instruction)` puis `Level.allowed_instructions(value)` ; `Level.max_instructions(value)` ; `Grid.get_count_cell_available("empty")` → `int` |
+| 6 | `raise an exception` | exception levée par le modèle (voir les cas d'échec ci-dessous) |
+| 9 | `level updated` | `Level.grid(value)` avec `grid.grid` |
+| 10 | `window.after(0, create_grid_main, grid)` | `GameInterface.create_grid_main(grid, mode)` ; pour les autres questions : `create_header(title, True, record_level, max_instructions)` et `create_instructions_allowed_main(instructions_allowed)` |
+| 13 | `record_level()` | `level_presenter.record_level()` → `None` |
+| 14-15 | `check the level` / `initial_grid, reference_count` | lecture de `initial_grid` (grille initiale, sans les déplacements du test) et de `reference_count` (nombre d'instructions du meilleur test réussi) |
+| 18 | `read data/level_record.json` | `json.loads()` → liste des niveaux déjà enregistrés, pour vérifier le titre |
+| 21-22 | `read the level data` / `level data` | `utils.construct_dico(name_mangling_format)` appliqué à `current_level.__dict__` → `dict` |
+| 23 | `write the level in level_record.json` | `json.dumps(data_level)` écrit dans `data/level_record.json` |
+
+## Cas d'échec représentés par les fragments `alt`
+
+### Pendant la saisie (fragment `alt invalid answer`)
+
+Chaque cas correspond à une règle du cahier des charges et à une exception levée par le code :
+
+| Cas d'échec | Règle | Exception levée | Réaction du présentateur |
+|---|---|---|---|
+| Dimensions hors de 5 à 10 | RM-01 | `HeightGridDimensionsError`, `WidthGridDimensionsError` | message, puis la question est reposée |
+| Valeur non numérique pour une position ou un nombre | EF-05.12 | `ValueError` | message, puis la question est reposée |
+| Position en dehors de la grille ou négative | RM-01 | `RowPositionError`, `ColPositionError`, `NegativeValueError` | message, puis la question est reposée |
+| Case déjà occupée | RM-05 | `NotAllowedPosition` | message, puis la question est reposée |
+| Instruction autorisée inconnue | RM-04 | `NotAllowedDomainError` | message, puis la question est reposée |
+| Nombre maximal d'instructions inférieur ou égal à 0 | EF-05.6 | `NegativeValueError` | message, puis la question est reposée |
+| Plus de gemmes ou de murs que de cases libres | EF-05.11 | `NotAvailableCell` | message, aucun élément de ce type n'est placé |
+
+### Pendant l'enregistrement (fragment `alt` de la partie 2)
+
+| Cas d'échec | Règle | Condition vérifiée | Réaction du présentateur |
+|---|---|---|---|
+| Niveau pas encore terminé | EF-05.14 | `initial_grid is None` | message « Le niveau n'est pas encore terminé », rien n'est enregistré |
+| Niveau jamais réussi en test | RM-02, F-06 | `reference_count is None` | message « Réussis ton niveau au moins une fois avant de l'enregistrer », rien n'est enregistré |
+| Titre déjà utilisé | D-01 | un niveau de `level_record.json` porte le même titre | message « Un niveau avec ce titre existe déjà », rien n'est enregistré |
+
+## Justification des choix
+
+**Participants.** La formatrice est l'acteur principal de F-05, comme dans le diagramme Use Case. La console est représentée à part, car c'est par elle que passent toutes les saisies (`input()`) et tous les messages d'erreur (`print()`) ; ce n'est pas une classe du projet, c'est pourquoi elle n'apparaît pas dans le diagramme de classes. `Level`, `Grid` et `Instruction` sont regroupés en un seul participant « modèle », car le présentateur s'adresse à l'un ou à l'autre selon la question, et ils jouent le même rôle dans ce scénario : stocker le niveau et vérifier les règles métier.
+
+**Fragment `loop`.** Toutes les questions suivent la même séquence : question, réponse, mise à jour du modèle, puis affichage ou message d'erreur. Une seule boucle les représente toutes, plutôt que de répéter huit fois les mêmes messages. Dans le code, chaque question est posée dans sa propre boucle `while True` : une saisie refusée ne fait reposer que la question en cours, et les éléments déjà placés restent sur la grille.
+
+**Fragments `alt`.** Le premier distingue les deux issues de chaque saisie : la réponse est refusée par le modèle, ou elle est acceptée et affichée. Le second distingue les deux issues de l'enregistrement : le niveau est refusé (incomplet, jamais réussi, ou titre déjà utilisé), ou il est enregistré. Le détail des cas est donné dans les tableaux ci-dessus.
+
+**Le modèle vérifie, le présentateur réagit.** Chaque règle métier est vérifiée par la classe qui détient l'information : `Grid` refuse des dimensions hors de 5 à 10 (RM-01) ou une case déjà occupée (RM-05), `Instruction` refuse une instruction inconnue (RM-04), et `Level` refuse un nombre maximal d'instructions inférieur ou égal à 0. Chaque refus est signalé par une exception personnalisée du fichier `ErrorManage.py`. Le présentateur ne refait pas ces vérifications : il attrape les exceptions avec `try / except` et décide quoi dire à la formatrice. *Alternative écartée* : vérifier les règles dans le présentateur. Elle a été écartée, car une même règle (par exemple RM-05) aurait dû être recopiée à chaque endroit où l'on place un élément, et le modèle aurait pu être mis dans un état invalide par un autre appelant.
+
+**Enregistrement conditionné au test.** Un niveau ne peut être enregistré qu'après avoir été réussi au moins une fois. Cela garantit que chaque niveau proposé aux élèves est faisable, et fixe automatiquement la solution de référence utilisée pour les étoiles (RM-02). *Alternative écartée* : demander à la formatrice de saisir elle-même le nombre d'instructions de sa solution. Elle a été écartée, car rien n'aurait garanti que ce nombre corresponde à une solution qui fonctionne réellement.
+
+**La vue n'accède jamais directement au modèle.** C'est le présentateur qui lui transmet la grille à afficher. La vue se contente de dessiner ce qu'on lui donne.
+
+**Deux threads travaillent en parallèle.** La fenêtre Tkinter tourne dans le thread principal (`window.mainloop()`), tandis que `create_level()` s'exécute dans un thread secondaire, car `input()` bloque le programme en attendant la réponse de la formatrice. Le présentateur passe donc par `window.after()` pour demander à la fenêtre de se redessiner. *Alternative écartée* : appeler les méthodes de `GameInterface` directement depuis le thread secondaire. Elle a été écartée, car Tkinter n'est pas prévu pour être manipulé par plusieurs threads, ce qui provoquerait des plantages ou un affichage corrompu.
+
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Player
+    actor Trainer as Formatrice
     participant Console as :Console
+    participant Presenter as :level_presenter
+    participant Model as :Level / :Grid / :Instruction
     participant GameInterface as :GameInterface
 
-    Player->>Console: the player start a level
-    Console->>GameInterface: display_level()
-    activate GameInterface
-    GameInterface-->>Console: level data
-    GameInterface->>GameInterface: display_grid()
-    GameInterface-->>Console: level grid
-    deactivate GameInterface
-    Console-->>Player: displays the level
+    %% 1. Each entry of the level (title, dimensions, start, arrival, instructions, max, gems, walls)
+    loop for each information of the level
+        Presenter->>Console: input(question)
+        Console->>Trainer: ask the question
+        Trainer-->>Console: types the answer
+        Console-->>Presenter: answer
+        Presenter->>Model: update the level (ex. set_element_grid(row, col, "wall"))
+        alt invalid answer
+            Model-->>Presenter: raise an exception
+            Presenter->>Console: print(error message)
+            Console-->>Trainer: displays the error and asks again
+        else valid answer
+            Model-->>Presenter: level updated
+            Presenter->>GameInterface: window.after(0, create_grid_main, grid)
+            GameInterface-->>Trainer: displays the updated level
+        end
+    end
+
+    %% 2. Saving the level (after a successful test of the level, F-06)
+    Trainer->>GameInterface: clicks on "enregistrer le niveau"
+    GameInterface->>Presenter: record_level()
+    Presenter->>Presenter: check the level
+    Presenter-->>Presenter: initial_grid, reference_count
+    alt level not finished or never succeeded in test
+        Presenter->>Console: print(error message)
+        Console-->>Trainer: displays why the level cannot be saved
+    else level ready
+        Presenter->>Presenter: read data/level_record.json
+        alt title already used
+            Presenter->>Console: print("Un niveau avec ce titre existe déjà ...")
+            Console-->>Trainer: displays the error
+        else new title
+            Presenter->>Model: read the level data
+            Model-->>Presenter: level data
+            Presenter->>Presenter: write the level in level_record.json
+            Presenter->>Console: print("enregistrement réussi !!!")
+            Console-->>Trainer: confirms the level is saved
+        end
+    end
 ```
+
 
 # Diagramme de séquence — F-02 « Construction du programme »
 
