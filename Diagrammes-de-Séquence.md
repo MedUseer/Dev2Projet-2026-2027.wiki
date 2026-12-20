@@ -528,3 +528,113 @@ sequenceDiagram
 | `Robot.move_forward()` | Position avancée *(toujours `True`)* | - |
 | `Robot.turn_left()` / `turn_right()` | Pivot de 90° effectué | Direction invalide |
 | `Robot.collect_gems()` | Gemme ramassée (+1) | Pas de gemme sur la case |
+
+
+# Diagramme de séquence — F-04 « Gestion des essais, des erreurs et des retours neutres »
+
+| Version | Auteur | Date | Modification | Usage IA |
+| ------ | ------ | ------ | ------ | ------ |
+| v1.0 | Maxime | 20/12/2026 | Version basée sur le code de `main` | Claude (Anthropic) Opus 5.5 — détail ci-dessous |
+
+## Déclaration d'usage de l'IA
+
+| Élément | Détail |
+| ------ | ------ |
+| **Outil / Modèle** | Claude (Anthropic) Opus 5.5 |
+| **Date** | 20/12/2026 |
+| **Contexte fourni** | Fichiers Python du projet (`model/`, `presenter/`, `view/`), diagramme de classes du wiki, diagrammes de séquence des coéquipiers et grille d'évaluation |
+| **Contenu généré par l'IA** | Code Mermaid et du tableau de correspondance |
+| **Vérification par l'auteur** | Chaque message a été comparé à une méthode du diagramme de classes (même nom, mêmes paramètres) et au code de `player_presenter.send_and_run()` et de `result_storage.save_result()` |
+
+---
+
+## Ce que montre ce diagramme
+
+Le diagramme 3a de F-03 (Hongkun) montre **une** exécution complète et le détail de `run_all()`. Ce diagramme-ci montre ce que F-04 ajoute : **la suite des essais** d'un même joueur sur un niveau. L'élève lance un essai, reçoit un retour neutre (mur, sortie de grille, robot non arrivé ou trop d'instructions), corrige son programme et relance ; le niveau est alors remis à zéro avec `reset()`. Quand il réussit, ses étoiles sont calculées et **seul son meilleur résultat est gardé**. Pour rester lisible, le diagramme ne montre que les messages propres à F-04 : le détail de l'exécution est remplacé par une note qui renvoie aux diagrammes 3a et 3b, et l'affichage de la grille et du compteur n'est pas répété.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Joueur
+    participant GI as :GameInterface
+    participant PP as player_presenter
+    participant P as :Program
+    participant LR as :LevelResult
+    participant RS as result_storage
+
+    loop chaque essai du joueur (EF-04.5, EF-04.6)
+        Joueur->>GI: clic sur « Exécution complète » ou « Pas suivant »
+        GI->>PP: run_callback(mode)
+
+        opt essai précédent terminé
+            PP->>P: reset(level)
+            P-->>PP: None (robot au départ, programme gardé)
+        end
+
+        PP->>P: count_instructions(program)
+        P-->>PP: nb_instructions : int
+
+        alt nb_instructions > max_instructions (D-01.7)
+            PP->>GI: show_too_many_instructions(max_instructions)
+            GI-->>Joueur: message « trop d'instructions »
+        else nombre accepté
+            PP->>P: run_all() ou run_step_by_step()
+            Note over P: Détail de l'exécution : diagrammes 3a et 3b (F-03)
+            P-->>PP: ok : bool
+
+            alt robot arrivé : reached() == True (RM-08)
+                PP->>LR: calculate_stars(level)
+                LR-->>PP: stars : int (1, 2 ou 3, RM-02)
+                PP->>RS: save_result(pseudo, result)
+                RS->>LR: is_better_than(old_result)
+                LR-->>RS: is_better : bool
+                RS-->>PP: None (meilleur résultat gardé)
+                PP->>GI: show_level_complete(stars)
+                GI-->>Joueur: « Bravo ! » + étoiles
+            else mur : error_message == "Hit a wall !" (RM-06)
+                PP->>GI: show_wall_hit(failed_step + 1)
+                GI-->>Joueur: « Aïe ! » mur + n° de l'étape
+            else sortie : error_message == "Out of the bounds !" (RM-01)
+                PP->>GI: show_out_of_bounds(failed_step + 1)
+                GI-->>Joueur: « Aïe ! » sortie de grille + n° de l'étape
+            else programme fini sans arrivée
+                PP->>GI: show_not_arrived()
+                GI-->>Joueur: « Réessaie ! »
+            end
+        end
+    end
+```
+
+---
+
+## Correspondance avec la fiche Use Case F-04 et le code
+
+| N° message | Message | Étape de la fiche F-04 | Code |
+|---|---|---|---|
+| 1-2 | `run_callback(mode)` | 1. Le joueur lance l'exécution | `GameInterface.send()` → `send_and_run()` |
+| 3-4 | `reset(level)` | 5. Le joueur relance un essai | `Program.reset()` |
+| 5-6 | `count_instructions(program)` | 1. Le joueur lance l'exécution | `Program.count_instructions()` |
+| 7-8 | `show_too_many_instructions(max)` | Alternative « trop d'instructions » (à ajouter dans la fiche) | `GameInterface.show_too_many_instructions()` |
+| 9-10 | `run_all()` / `run_step_by_step()` | 2. Le système exécute les instructions | `Program` (détail en F-03) |
+| 11-12 | `calculate_stars(level)` | Fin du niveau : attribution des étoiles (EF-04.7, RM-02) | `LevelResult.calculate_stars()` |
+| 13-16 | `save_result()`, `is_better_than()` | Fin du niveau : sauvegarde du meilleur résultat (D-02) | `result_storage.save_result()` |
+| 17-18 | `show_level_complete(stars)` | 4. Le système affiche le retour au joueur | `GameInterface.show_level_complete()` |
+| 19-20 | `show_wall_hit(failed_step + 1)` | 3.a Collision avec un mur | `GameInterface.show_wall_hit()` |
+| 21-22 | `show_out_of_bounds(failed_step + 1)` | 3.b Sortie de la grille | `GameInterface.show_out_of_bounds()` |
+| 23-24 | `show_not_arrived()` | Alternative « programme fini sans arrivée » (à ajouter dans la fiche) | `GameInterface.show_not_arrived()` |
+---
+
+#### Explications et justification des choix de modélisation (F-04)
+
+* **Un fragment `loop` autour de tout le diagramme :** F-04 n'est pas un seul essai mais la **suite des essais** d'un élève (EF-04.5, EF-04.6). La boucle montre que le même `Program` est réutilisé d'un essai à l'autre, ce qui distingue ce diagramme de ceux de F-03.
+* **Un fragment `opt` pour la remise à zéro :** `reset()` n'est appelé que si l'essai précédent est terminé (`finished == True`). En pas à pas, tant que l'essai continue, on ne remet rien à zéro. C'est pour cela que ce n'est pas un `alt`.
+* **Un fragment `alt` à quatre branches pour le résultat :** un essai se termine d'une seule façon parmi quatre, qui viennent des règles métier : arrivée (RM-08), mur (RM-06), sortie de grille (RM-01) ou programme fini sans arrivée. En pas à pas, tant que le programme n'est pas fini, aucune de ces branches n'est prise et aucun message ne s'affiche.
+* **`save_result()` appelle `is_better_than()` :** c'est la partie propre à F-04. Le nouveau résultat n'est enregistré que s'il est meilleur que l'ancien (ou si c'est le premier), donc un essai moins bon ne fait jamais perdre d'étoiles à l'élève (ENF-03). Cela justifie la méthode `is_better_than()` dans `LevelResult` : c'est cette classe qui connaît les étoiles et le nombre d'instructions.
+* **`result_storage` est un module, pas un objet :** il n'a pas de `:` devant son nom, comme `player_presenter`. Il garde la lecture et l'écriture du fichier JSON en dehors des classes du domaine.
+* **Messages neutres (ENF-03) :** les textes affichés sont ceux du code. Aucun ne contient « Perdu » ou « Game over », et l'étape est donnée en partant de 1 (`failed_step + 1`).
+
+#### Alternatives écartées
+
+* **Créer un nouvel objet `Program` à chaque essai** au lieu d'appeler `reset()` : écarté, car le programme de l'élève (ses instructions) serait perdu, alors que EF-04.5 demande de pouvoir le **modifier** et non le refaire.
+* **Afficher le message d'erreur depuis `Program`** (par exemple avec `print()` ou une fenêtre) : écarté, car `Program` est une classe du domaine. Il enregistre seulement `failed_step` et `error_message`. C'est `player_presenter` qui choisit la fenêtre à afficher, ce qui respecte l'architecture MVP.
+* **Enregistrer chaque essai réussi dans le fichier** : écarté, car D-02 ne demande que la progression (niveaux réussis et étoiles), et le fichier grossirait à chaque essai.
