@@ -331,6 +331,51 @@ Cette fonctionnalité garantit un accompagnement pédagogique bienveillant lors 
 **Données impliquées** : D-01.1, D-01.4, D-01.6 (dimensions de la grille, positions des murs et la liste des instructions autorisées)
 
 ---
+---
+
+### F-05 — Outil de création et de paramétrage des niveaux
+
+| | |
+|---|---|
+| **Auteur** | Mehdi |
+| **Acteur(s)** | Formatrice |
+| **Priorité** | Indispensable |
+
+**Description**
+
+Cette fonctionnalité permet à la formatrice de créer un nouveau niveau adapté au rythme de ses élèves. Le jeu lui pose les questions une par une dans la console : le titre, les dimensions de la grille (RM-01), la position de départ du robot, la case d'arrivée (RM-08), les instructions autorisées (RM-04), le nombre maximal d'instructions, puis les gemmes (RM-07) et les murs (RM-06). Chaque réponse est vérifiée : si elle est invalide, un message explique le problème et la question est reposée. Après chaque réponse valide, la grille affichée dans la fenêtre du jeu est mise à jour, ce qui permet à la formatrice de voir son niveau se construire au fur et à mesure.
+
+**Exigences**
+
+| ID | Exigence |
+|---|---|
+| **EF-05.1** | Le jeu doit permettre à la formatrice de donner un titre au niveau et doit l'afficher dans l'en-tête de la fenêtre (D-01.8). |
+| **EF-05.2** | Le jeu doit permettre à la formatrice de choisir les dimensions de la grille au format « lignes x colonnes » (ex. 5x5) et doit refuser les dimensions en dehors de 5 à 10 (RM-01, D-01.1). |
+| **EF-05.3** | Le jeu doit permettre à la formatrice de placer la case de départ du robot ; le robot y est placé orienté vers le haut (D-01.2). |
+| **EF-05.4** | Le jeu doit permettre à la formatrice de placer la case d'arrivée (RM-08, D-01.3). |
+| **EF-05.5** | Le jeu doit permettre à la formatrice de choisir les instructions autorisées parmi : avancer (a), tourner à droite (d), tourner à gauche (g), répéter (r), condition « Si … devant / Sinon » (s) et ramasser une gemme (c) (RM-04, D-01.6). |
+| **EF-05.6** | Le jeu doit permettre à la formatrice de définir le nombre maximal d'instructions du niveau, qui doit être un entier supérieur à 0 (D-01.7). |
+| **EF-05.7** | Le jeu doit permettre à la formatrice de choisir un nombre de gemmes puis de placer chacune d'elles sur la grille (RM-07, D-01.5). |
+| **EF-05.8** | Le jeu doit permettre à la formatrice de choisir un nombre de murs puis de placer chacun d'eux sur la grille (RM-06, D-01.4). |
+| **EF-05.9** | Le jeu doit refuser une position en dehors de la grille, négative ou sur une case déjà occupée (RM-05). |
+| **EF-05.10** | Le jeu doit refuser un nombre de gemmes ou de murs supérieur au nombre de cases encore libres (RM-05). |
+| **EF-05.11** | En cas de saisie invalide, le jeu doit afficher un message expliquant l'erreur (ENF-09). |
+| **EF-05.12** | Le jeu doit mettre à jour l'affichage de la grille après chaque élément placé. |
+
+**Critères d'acceptation**
+
+- **CA-05.1 :** Lorsque la formatrice saisit les dimensions « 7x7 » (RM-01), alors une grille de 7 lignes et 7 colonnes (49 cases) s'affiche dans la fenêtre du jeu.
+- **CA-05.2 :** Lorsque la formatrice saisit les dimensions « 4x12 », alors le jeu affiche un message indiquant que les dimensions doivent être comprises entre 5 et 10, et redemande les dimensions.
+- **CA-05.3 :** Sur une grille 5x5, lorsque la formatrice place le robot en « 2,2 », alors le robot apparaît sur la case de la ligne 2 et de la colonne 2, orienté vers le haut.
+- **CA-05.4 :** Si le robot est en « 2,2 » et que la formatrice place la case d'arrivée en « 2,2 » (RM-05), alors le jeu affiche « Attention la case est déjà occupée, veuillez choisir un autre emplacement. » et redemande la position.
+- **CA-05.5 :** Sur une grille 5x5, lorsque la formatrice place un mur en « 7,1 », alors le jeu indique que le numéro de ligne est en dehors de la grille et propose la valeur maximale possible (4).
+- **CA-05.6 :** Lorsque la formatrice saisit les instructions « adg », alors seuls les blocs Avancer, Tourner à droite et Tourner à gauche apparaissent dans la zone des instructions autorisées (RM-04). Si elle saisit une lettre inconnue (ex. « x »), alors le jeu lui demande une instruction valide (a, d, g, r, c, s).
+- **CA-05.7 :** Lorsque la formatrice saisit « 0 » ou « -3 » comme nombre maximal d'instructions, alors le jeu demande un entier supérieur à 0. Lorsqu'elle saisit « 10 », alors l'en-tête affiche « instructions en cours 0/10 ».
+- **CA-05.8 :** Si la grille ne contient plus que 20 cases libres et que la formatrice demande 25 murs, alors le jeu affiche qu'il n'y a que 20 cases disponibles.
+
+**Données impliquées** : D-01 (D-01.1 à D-01.8 : titre, dimensions, départ, arrivée, murs, gemmes, instructions autorisées, nombre maximal d'instructions)
+
+---
 
 ### F-06 — Validation et test de la solution de référence d'un niveau
 
