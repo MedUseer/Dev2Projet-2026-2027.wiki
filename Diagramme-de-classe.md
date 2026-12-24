@@ -269,7 +269,7 @@ classDiagram
     }
     class TYPE_FOR_CELL {
         <<enumeration>>
-        empty
+        None
         gem
         wall
         arrival
