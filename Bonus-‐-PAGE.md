@@ -28,7 +28,8 @@ L'élève n'a donc pas besoin de lancer manuellement le programme depuis un envi
 
 L'objectif est de rendre le jeu facilement accessible et de simplifier son utilisation.
 
-Pour la réfléxion, l'idée : Mehdi, Robin, Hongkun et Maxime
+**Pour la réfléxion, l'idée : Mehdi, Robin, Hongkun et Maxime**
+
 **Pour la réalisation (techniques ) : Mehdi**
 
 [Lien vers le code de création de l'exécutable](À compléter)
