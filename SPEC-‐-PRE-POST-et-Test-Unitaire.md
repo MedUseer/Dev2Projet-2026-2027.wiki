@@ -68,7 +68,7 @@ def __init__(self, height: int = 5, width: int = 5) -> None:
 
 ***nb: la fonction [setUp() ](https://github.com/MedUseer/Dev2Projet-2026-2027/blob/d16db9b8f8e0396747505e4bc6e3d65bdfb11a46/tests/test_Grid.py#L8) permet  de préparer et réinitialise automatiquement les données de base avant chaque test pour éviter les répétitions et garder que chaque test soit indépendant.***
 
-# 2. Méthode `init_grid()`
+# 2. Méthode `reset_grid()`
 
 **Auteur : Mehdi Ennaciri**
 
@@ -80,7 +80,7 @@ def __init__(self, height: int = 5, width: int = 5) -> None:
 ## Spécification PRE/POST
 
 ```python
-def init_grid(self) -> None:
+def reset_grid(self) -> None:
     """
     Initialise la grille avec des cellules vides.
 
@@ -120,7 +120,7 @@ def init_grid(self) -> None:
 [code du test unitaire pour la méthode init_grid() commencant de la ligne 55 à 73](https://github.com/MedUseer/Dev2Projet-2026-2027/blob/541bc6ff33bda7471c8e6c83a00477bd54d2b067/tests/test_Grid.py#L55)
 
 
-# 3. Méthode `set_element_grid()`
+# 3. Méthode `put_element_at_element_position()`
 
 **Auteur : Mehdi Ennaciri**
 
@@ -131,7 +131,7 @@ def init_grid(self) -> None:
 ## Spécification PRE/POST
 
 ```python
-def set_element_grid(self, row: int, col: int, type_cell: str) -> None:
+def put_element_at_element_position(self, row: int, col: int, type_cell: str | None) -> None:
     """
     Place un élément dans la grille.
 
