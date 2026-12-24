@@ -35,8 +35,8 @@ classDiagram
         +height() int
         +width() int
         +grid() list
-        +init_grid() None
-        +set_element_grid(row: int, col: int, type_cell: str) None
+        +reset_grid() None
+        +put_element_at_element_position(row: int, col: int, type_cell: str | None) None
         +get_count_cell_available(cell_type: str) int
     }
     class Cell {
