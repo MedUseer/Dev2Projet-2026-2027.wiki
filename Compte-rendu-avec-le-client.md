@@ -22,8 +22,8 @@ La première rencontre client était celle du **MVP**. Le client était satisfai
 Le client était tout aussi satisfait. Le projet avait déjà beaucoup avancé et était bien différent du MVP.
  
 * **Demande du client :** l'ajout d'un **bloc d'instructions supplémentaire**.
-* **Notre réaction :** nous avons bien reçu ce changement. Comme nous avions une bonne vision du projet, nous nous sommes rendu compte que cette instruction était similaire à une autre instruction déjà présente.
-* **Résultat :** son implémentation a bien pu aboutir.
+* **Notre réaction :** nous avons bien reçu ce changement. Comme nous avions une bonne vision du projet, nous nous sommes rendu compte que cette instruction était similaire à une autre déjà présente.
+* **Résultat :** son implémentation a bien abouti.
  
 ---
  
